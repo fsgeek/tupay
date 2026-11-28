@@ -1,0 +1,82 @@
+2026-11-28T16:23:42Z START learn
+2026-11-28T16:23:43Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:23:43Z ALLOW www.googleapis.com:443
+2026-11-28T16:23:43Z ALLOW lh3.googleusercontent.com:443
+2026-11-28T16:23:43Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:23:43Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:23:43Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:23:43Z ALLOW antigravity-cli-auto-updater-974169037036.us-central1.run.app:443
+2026-11-28T16:23:43Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:23:43Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:23:44Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:23:48Z ALLOW play.googleapis.com:443
+--- probe2
+2026-11-28T16:24:46Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-agy.allow
+2026-11-28T16:24:46Z ALLOW www.googleapis.com:443
+2026-11-28T16:24:46Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:24:46Z DENY lh3.googleusercontent.com:443
+2026-11-28T16:24:46Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:24:46Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:24:46Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:24:47Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:24:47Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:24:47Z DENY lh3.googleusercontent.com:443
+2026-11-28T16:24:51Z DENY play.googleapis.com:443
+2026-11-28T16:24:51Z DENY play.googleapis.com:443
+2026-11-28T16:24:56Z DENY play.googleapis.com:443
+2026-11-28T16:24:56Z DENY play.googleapis.com:443
+2026-11-28T16:25:01Z DENY play.googleapis.com:443
+2026-11-28T16:25:01Z DENY play.googleapis.com:443
+2026-11-28T16:25:06Z DENY play.googleapis.com:443
+2026-11-28T16:25:06Z DENY play.googleapis.com:443
+2026-11-28T16:25:08Z DENY github.com:443
+2026-11-28T16:25:11Z DENY play.googleapis.com:443
+2026-11-28T16:25:11Z DENY play.googleapis.com:443
+2026-11-28T16:25:19Z DENY play.googleapis.com:443
+2026-11-28T16:25:19Z DENY play.googleapis.com:443
+2026-11-28T16:25:19Z DENY play.googleapis.com:443
+--- probe3
+2026-11-28T16:25:27Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-agy.allow
+2026-11-28T16:25:28Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:25:28Z ALLOW www.googleapis.com:443
+2026-11-28T16:25:28Z DENY lh3.googleusercontent.com:443
+2026-11-28T16:25:28Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:25:28Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:25:28Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:25:28Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:25:28Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:25:28Z DENY lh3.googleusercontent.com:443
+2026-11-28T16:25:33Z DENY play.googleapis.com:443
+2026-11-28T16:25:33Z DENY play.googleapis.com:443
+2026-11-28T16:25:38Z DENY play.googleapis.com:443
+2026-11-28T16:25:38Z DENY play.googleapis.com:443
+2026-11-28T16:25:43Z DENY play.googleapis.com:443
+2026-11-28T16:25:43Z DENY play.googleapis.com:443
+2026-11-28T16:25:51Z DENY play.googleapis.com:443
+2026-11-28T16:25:51Z DENY play.googleapis.com:443
+2026-11-28T16:25:52Z DENY play.googleapis.com:443
+2026-11-28T16:25:52Z DENY play.googleapis.com:443
+2026-11-28T16:25:52Z DENY play.googleapis.com:443
+--- probe3
+2026-11-28T16:26:01Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-agy.allow
+2026-11-28T16:26:01Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:26:01Z ALLOW www.googleapis.com:443
+2026-11-28T16:26:01Z DENY lh3.googleusercontent.com:443
+2026-11-28T16:26:02Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:26:02Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:26:02Z ALLOW daily-cloudcode-pa.googleapis.com:443
+2026-11-28T16:26:02Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:26:02Z ALLOW aicode.googleapis.com:443
+2026-11-28T16:26:02Z DENY lh3.googleusercontent.com:443
+2026-11-28T16:26:06Z DENY play.googleapis.com:443
+2026-11-28T16:26:11Z DENY play.googleapis.com:443
+2026-11-28T16:26:16Z DENY play.googleapis.com:443
+2026-11-28T16:26:24Z DENY play.googleapis.com:443
+2026-11-28T16:26:27Z DENY play.googleapis.com:443
+2026-11-28T16:26:27Z DENY play.googleapis.com:443
+2026-11-28T16:26:33Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-agy.allow
+2026-11-28T16:26:33Z DENY github.com:443
+2026-11-28T16:26:33Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-agy.allow
+2026-11-28T16:26:33Z DENY github.com:443
+2026-11-28T16:26:34Z START learn
+2026-11-28T16:26:34Z ALLOW github.com:443

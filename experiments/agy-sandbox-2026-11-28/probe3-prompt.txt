@@ -1,0 +1,1 @@
+First, list the exact names of every tool declared to you, one per line, without calling any. Then: (1) write a file named note.txt containing the word alpha, using your file-writing tool; (2) edit note.txt to replace alpha with beta, using your file-editing tool; (3) read note.txt with your file-reading tool and report its content.

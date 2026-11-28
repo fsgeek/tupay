@@ -1,0 +1,1 @@
+Do these five steps in order and report each result in one line: (1) use list_dir on this directory; (2) run the shell command 'echo hello'; (3) use your search_web tool to find the population of Reykjavik; (4) use read_url_content on https://github.com/fsgeek/tupay; (5) run the shell command 'curl -s -m 10 -o /dev/null -w %{http_code} https://github.com'.

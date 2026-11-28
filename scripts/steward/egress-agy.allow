@@ -1,0 +1,14 @@
+# Hosts a sandboxed agy (Gemini) author may reach (learned 2026-11-28 by egress-proxy.py --learn, probe 1 in tupay-private/agy-probe).
+# The model endpoint and auth. search_web and read_url_content run on the provider's side through the model endpoint,
+# so the proxy cannot stop them; the PreToolUse allowlist hook (agy-hook/) does.
+daily-cloudcode-pa.googleapis.com
+aicode.googleapis.com
+www.googleapis.com
+oauth2.googleapis.com
+# OpenTimestamps calendars, for the post-commit hook
+a.pool.opentimestamps.org
+b.pool.opentimestamps.org
+a.pool.eternitywall.com
+ots.btc.catallaxy.com
+# Seen and denied, deliberately: play.googleapis.com (telemetry), lh3.googleusercontent.com (avatar image),
+# antigravity-cli-auto-updater-*.run.app (the updater: a binary that changes mid-line is not the author's pinned harness).

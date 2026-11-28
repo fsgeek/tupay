@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run an author's harness in a bubblewrap sandbox that sees only its checkout, the toolchains, and the harness's own
-# credential. usage: [PROBE=1] [EGRESS=<allowlist>|--learn] [EXTRA_RO=<path>] author-sandbox.sh <checkout> <codex|grok> [harness args...]
+# credential. usage: [PROBE=1] [EGRESS=<allowlist>|--learn] [EXTRA_RO=<path>] author-sandbox.sh <checkout> <codex|grok|agy> [harness args...]
 # derives: AGENTS.md rule 4; docs/steward-practice.md "Author isolation"; log 2026-10-22 "what reaches an author's harness"
 # Two separate guards. Configuration: HOME is a per-author directory, so none of Tony's Claude, Codex or Grok
 # configuration (MCP servers, plugins, hooks, memories, history) loads. Access: only the paths bound below exist
@@ -22,7 +22,7 @@ set -euo pipefail
 CO=$(realpath "$1"); H=$2; shift 2
 U=/home/tony; MAIN=$U/projects/tupay
 AH=$(dirname "$CO")/tupay-homes/$(basename "$CO")   # the author's HOME; its transcripts land here
-mkdir -p "$AH/.codex" "$AH/.grok" "$AH/.cache" "$AH/go"
+mkdir -p "$AH/.codex" "$AH/.grok" "$AH/.gemini/antigravity-cli/bin" "$AH/.cache" "$AH/go"
 NODE=$(dirname "$(dirname "$(readlink -f "$(command -v node)")")")
 GROKBIN=$(readlink -f "$U/.grok/bin/grok")
 SD=$(dirname "$(realpath "$0")"); EG=${EGRESS:-$SD/egress-$H.allow}
@@ -70,9 +70,19 @@ case $H in
          # and workflows run on xAI's side, past the proxy, and a denylist by shown name removed nothing (2026-10-23)
          cmd=(/opt/grok --trust --disable-web-search --tools \
            run_terminal_cmd,read_file,write,search_replace,list_dir,grep,todo_write,task,get_task_output,wait_tasks,kill_task) ;;
-  *) echo "harness: codex|grok" >&2; exit 2 ;;
+  agy)   # agy (Gemini). Its web tools (search_web, read_url_content, browser) run on the provider's side, past the proxy,
+         # and headless permissions do not stop them (log 2026-10-25), so a workspace PreToolUse hook allows only an
+         # allowlist of tool names (agy-hook/allow.sh). The hook files are bound read-only over the checkout's .agents/,
+         # so the author cannot edit them. agy writes its own helper (bin/agentapi) into the author home, so that stays
+         # writable (probe 2026-11-28: a read-only bin/ broke run_command). The model is pinned by the caller (--model); agy also offers Claude models.
+         mkdir -p "$CO/.agents"
+         args+=(--ro-bind "$(readlink -f "$U/.local/bin/agy")" /opt/agy
+                --ro-bind "$SD/agy-hook" "$CO/.agents" --ro-bind "$SD/agy-hook" /opt/agy-hook)
+         cmd=(/opt/agy) ;;
+  *) echo "harness: codex|grok|agy" >&2; exit 2 ;;
 esac
-CRED=$U/.$H/auth.json; ACRED=$AH/.$H/auth.json
+case $H in agy) CREL=.gemini/antigravity-cli/antigravity-oauth-token ;; *) CREL=.$H/auth.json ;; esac
+CRED=$U/$CREL; ACRED=$AH/$CREL
 [ -s "$CRED" ] || { echo "no credential at $CRED (log in on the host first)" >&2; exit 2; }
 mkdir -p "$(dirname "$ACRED")"; realcred "$ACRED" || { echo "author-sandbox: $ACRED is a symlink or outside the author home; refusing" >&2; exit 2; }
 install -m 600 "$CRED" "$ACRED"; ORIG=$(sha256sum < "$CRED")

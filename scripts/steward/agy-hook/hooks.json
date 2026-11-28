@@ -1,0 +1,7 @@
+{
+  "tupay-author-allowlist": {
+    "PreToolUse": [
+      { "matcher": ".*", "hooks": [ { "command": "/opt/agy-hook/allow.sh" } ] }
+    ]
+  }
+}

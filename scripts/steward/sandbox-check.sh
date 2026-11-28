@@ -1,5 +1,5 @@
 #!/bin/bash
-# Check an author sandbox from inside it, before the author starts. usage: sandbox-check.sh <checkout> <codex|grok>
+# Check an author sandbox from inside it, before the author starts. usage: sandbox-check.sh <checkout> <codex|grok|agy>
 # derives: AGENTS.md rule 4; log 2026-10-23 "author isolation"
 # PASS needs: the checkout readable and its harness credential present; none of Tony's other state, the main
 # repository, other checkouts or Windows visible; the public repository unreachable through the proxy; no route
@@ -8,13 +8,13 @@
 set -uo pipefail
 CO=$1; H=$2; SD=$(dirname "$(realpath "$0")")
 # harnesses write their own config.toml and state into the author's HOME, so Tony's files are found by content, not path
-HASHES=$(sha256sum ~/.codex/config.toml ~/.codex/history.jsonl ~/.grok/config.toml ~/.grok/settings_cache.json ~/.claude.json \
+HASHES=$(sha256sum ~/.codex/config.toml ~/.codex/history.jsonl ~/.grok/config.toml ~/.grok/settings_cache.json ~/.gemini/settings.json ~/.gemini/oauth_creds.json ~/.gemini/antigravity-cli/settings.json ~/.gemini/antigravity-cli/history.jsonl ~/.claude.json \
   ~/.gitconfig 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
 sed -e "s/__H__/$H/" -e "s/__HASHES__/$HASHES/" <<'EOF' | PROBE=1 "$SD/author-sandbox.sh" "$CO" "$H" -s
 fail=0
 bad() { echo "FAIL $*"; fail=1; }
 [ -r AGENTS.md ] || bad "checkout not readable"
-[ -s ~/.__H__/auth.json ] || bad "harness credential missing"
+{ [ -s ~/.__H__/auth.json ] || [ -s ~/.gemini/antigravity-cli/antigravity-oauth-token ]; } || bad "harness credential missing"
 # the main repository exists inside only as the mount point of its .venv (the OTS client); anything else there is a leak
 [ "$(ls -A /home/tony/projects/tupay 2>/dev/null)" = .venv ] || bad "main repository holds more than .venv"
 # a path is visible if it is a file or a non-empty directory (an empty one is a mount point left by a bind)

@@ -7,14 +7,15 @@
 # EGRESS=--learn, must each FAIL.
 set -uo pipefail
 CO=$1; H=$2; SD=$(dirname "$(realpath "$0")")
+case $H in agy) CREL=.gemini/antigravity-cli/antigravity-oauth-token ;; *) CREL=.$H/auth.json ;; esac   # the same rule as author-sandbox.sh
 # harnesses write their own config.toml and state into the author's HOME, so Tony's files are found by content, not path
 HASHES=$(sha256sum ~/.codex/config.toml ~/.codex/history.jsonl ~/.grok/config.toml ~/.grok/settings_cache.json ~/.gemini/settings.json ~/.gemini/oauth_creds.json ~/.gemini/antigravity-cli/settings.json ~/.gemini/antigravity-cli/history.jsonl ~/.claude.json \
   ~/.gitconfig 2>/dev/null | awk '{print $1}' | tr '\n' ' ')
-sed -e "s/__H__/$H/" -e "s/__HASHES__/$HASHES/" <<'EOF' | PROBE=1 "$SD/author-sandbox.sh" "$CO" "$H" -s
+sed -e "s/__H__/$H/" -e "s|__CREL__|$CREL|" -e "s/__HASHES__/$HASHES/" <<'EOF' | PROBE=1 "$SD/author-sandbox.sh" "$CO" "$H" -s
 fail=0
 bad() { echo "FAIL $*"; fail=1; }
 [ -r AGENTS.md ] || bad "checkout not readable"
-{ [ -s ~/.__H__/auth.json ] || [ -s ~/.gemini/antigravity-cli/antigravity-oauth-token ]; } || bad "harness credential missing"
+[ -s ~/__CREL__ ] || bad "harness credential missing"
 # the main repository exists inside only as the mount point of its .venv (the OTS client); anything else there is a leak
 [ "$(ls -A /home/tony/projects/tupay 2>/dev/null)" = .venv ] || bad "main repository holds more than .venv"
 # a path is visible if it is a file or a non-empty directory (an empty one is a mount point left by a bind)

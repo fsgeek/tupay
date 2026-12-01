@@ -2328,3 +2328,11 @@ PREREG §5's controls are met. The suite detects the flushed-data loss and the f
 
 ## 2026-12-01: the Neon author (E1) stopped on the same quota; resume scheduled (2026-12-01T16:18Z)
 `model-neon` hit the same Gemini quota ("Resets in 4h13m20s"). Before that it had committed one signed commit, `pre-register:` (`a3c78ab`): its specification, executable model, schedules, mutants and predictions. That is not yet a first version. Its launcher exited 2 without writing `end.txt` or `exit.txt`; the cause is not established. The sandbox did not write back its rotated agy credential, because Carbon's run had written back first and Tony's file had changed since Neon's copy. The guard worked as designed, and the stale copy stays in Neon's author home until the next launch overwrites it. **Resume scheduled for 20:42Z**, as the same conversation (`RUNTAG=resume1`).
+
+## 2026-12-01: amendment 4: exploratory arms yield the Gemini quota; E3 (a second implementation) launched (2026-12-01T17:56Z)
+- **Tony:** the Codex subscription permits more use than Gemini's, and Gemini's models were substandard until the latest refresh.
+- **Amendment 4** (private `0ce10b7`, sha256 `7c2ebb0bf8f1767fe9b68dfeed1cbfbe7986fbd5904588128df7b469e2cdab89`) is exploratory and changes no confirmatory rule. **It was informed by** the quota stops and by the first implementation's completion and summary. It was not informed by any hold-out run, judgement or schedule content.
+  - (A4.1) **E1 (Neon) yields the Gemini quota to the registered model.** Its 20:42Z resume was cancelled before it ran, and it resumes after Carbon's first version, as amendment 2 already required.
+  - (A4.2) **E3:** a second Codex implementation from the same brief and pin, to measure instance variance on the implementation side. It is launched now (checkout `tupay-smr-impl-codex2`, its own key, `inputcheck` OK).
+- **Context, not a change:** if the registered model is weak, divergences should be mostly class (a), model defects, and the judges' classes will show it.
+- Carbon's resume stays scheduled for 20:40Z.

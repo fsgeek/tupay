@@ -2268,3 +2268,20 @@ Tony: the week's capacity is mostly unused, and letting it expire while experime
 - **E1:** a second Gemini formal model (`gemini-4-neon-xhigh`), from the same brief, to measure **instance variance**.
 - **E2:** a Claude formal model (Opus 5.5), from the same brief, under a `claude` mode of the sandbox on S, to test **whether a Claude author's findings correlate with the Claude-written foresight**, the fifteenth's reason for excluding Claude.
 Both are judged and mapped by the registered procedure, in separate item sets. They never enter the confirmatory packet or the decision table. An arm that cannot launch is reported as not run and never delays the registered pair. Exploratory prediction: E2's fraction of mechanisms mapped to a foresight shape exceeds the registered model's (p = 0.55).
+
+## 2026-11-30: SMR hold-outs frozen; Q1's suite condition already fails on SF1.2 (2026-12-01T04:55Z)
+- **Attempt 2** (DeepSeek, US$0.15 for generation and US$0.02 for the repair): **24 schedules parsed, 20 valid.** The validator ran in the sandbox. Four were invalid; the one repair call fixed none of them, and the set froze as registered. Private `9faabef`; `MANIFEST.json` sha256 `72e7a8b5721bf4f25245a6d087662aa11772e960e409e92a2c2ba67ccf41a93e` (each schedule's sha256 by index is in the manifest and the run output). **The steward has not read any schedule:** the script printed counts and hashes by index, and the coverage count below was made mechanically from tags.
+- **Suite conditions (PREREG §5), counted from `derives:` tags in the 20 valid schedules:** SC1.1 is named by 5, SC1.2 by 4, SC1.3 by 5, SC1.4 by 4, SC1.5 by 3 (need 2 each: **met**); SF1.1 by 14, **SF1.2 by 1**, SF1.3 by 5 (need 3 each: **SF1.2 fails**). The set is frozen, so **registered Q1 cannot be met: its reading will be NOT_MET or partly met, on suite coverage**, whatever the artifacts do. It is reported so. SF1.2 (crash during eviction or GC) is "label only" in v3, which may explain why the generator rarely named it; that is a reading, not a finding.
+- **What this does not change:** items, judging, mechanisms and Q2 run as registered. Q2's decision table needs Q1 met (row 1), so **confirmatory Q2 now reads "not evaluable"** under the registration as written. The comparison still runs, and its readings are labelled **exploratory**. **Any SF1.2 supplement is informed by this outcome, so it can only be exploratory** (the header's rule). The successor decides whether to generate one.
+- **The registration did its job.** A minimum fixed before the suite existed caught a gap in the suite, and the rules forbid repairing it into a confirmatory success.
+
+## 2026-11-30: the sixteenth steward hands off (2026-12-01T04:55Z)
+Handoff note `docs/handoff/2026-11-28-sixteenth-steward.md`, final. Context near 390k (Tony's last figure: just under 270k earlier on 11-30). **Main results:**
+- The reference harness was revised twice by its author on outside checks and frozen (`73d9c8b`; 99 of 99 checks reproduced in the sandbox).
+- `agy` (Gemini) authors run sandboxed, with a tool-allowlist hook.
+- The SMR pre-registration was registered after two adversarial reviews. Every blocking finding was closed by a protocol change or a narrowed claim.
+- Amendment 1 (the Carbon pin; code escrow by Tony) and amendment 2 (exploratory arms for instance variance and family correlation).
+- The registration bundle, committed before launch.
+- 20 hold-outs, frozen and unread. They fail the registered SF1.2 minimum, so confirmatory Q1 cannot be met, and the record says so before any artifact has run.
+
+**Next:** Tony's code escrow, the suite controls, a `claude` sandbox mode, four author checkouts, then launch.

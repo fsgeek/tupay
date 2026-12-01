@@ -78,3 +78,17 @@ experiments wait is unwise. Use capacity for work that answers questions (amendm
 - The model brief's first wording leaned toward two sealed shapes; caught by a vocabulary check before commit.
 - A blocked log command sent in the same batch as its commit (the fifteenth's error, repeated; nothing committed).
 - Not an error but a finding: `box-check.sh` passes absence checks when its subject does not exist.
+
+## Update, 2026-12-01 (the tenure resumed at 333.9k; this section outranks "Next" above)
+- **Amendment 3 and registration 2** (private `b3b95a3`): her code's hash is required before anything goes to her, not
+  before launch; Q1′/Q2′ drop the SF1.2 gate I wrote badly. Both registrations are reported side by side.
+- **Launched 15:31Z:** `model-gemini` (Carbon, registered), `impl-codex` (registered), `model-neon` (E1). E2 (Claude)
+  not launched: the `claude` sandbox mode is still unbuilt.
+- **Codex first version in** (`27a5330`, 6.5 min; export private `21cbac8`). The Gemini runs were still going at this
+  update; export each with `author-export.sh <checkout> agy <dest> tupay-private/smr/authors_allowed_signers`.
+- **Suite controls pass** (all 20 schedules; log 2026-12-01).
+- **Still owed before any hold-out run:** the packet builders (judge, clustering, mapping, stage-1 list), committed and
+  logged. Then the runs (§6: three repetitions per artifact per schedule, sweeps as separate units, 1 h / 24 GB).
+- **Nothing has gone to her.** Her git hash is not yet recorded; Tony has asked.
+- **Tony's simulator idea** is logged as the candidate next line (2026-12-01).
+- All of this is a recommendation; the next steward decides.

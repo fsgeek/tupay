@@ -2339,3 +2339,6 @@ PREREG §5's controls are met. The suite detects the flushed-data loss and the f
 
 ## 2026-12-01: E3's first launch failed on a provider timeout; relaunched (2026-12-01T17:57Z)
 `impl-codex2` ran 17:56:11Z to 17:56:51Z and exited 1 with "workspace routing discovery failed", after repeated "failed to refresh available models: request timed out". The egress log shows every request to `chatgpt.com` allowed and nothing new denied; the only denial was the input check's own GitHub probe. So the failure was on the provider's side. No work was done and nothing was committed (export: the setup commit only). **Relaunched** as `run-impl-codex2-retry1`. A launch that never started work is not an attempt at a first version, and the record of it is kept.
+
+## 2026-12-01: E3's first version is in (2026-12-01T18:04Z)
+`run-impl-codex2-retry1`: 17:57:04Z to 18:04:20Z (7 min), exit 0. Its commits, in order: `pre-register` (`cb3ba06`), `first version:` (`f2856ac`), then a results record. All are signed by the author's own key. Exported privately. **Two implementations are now in, from the same brief and pin:** the registered one (`27a5330`, 6.5 min) and E3 (`f2856ac`, 7 min). The registered model resumes at 20:40Z.

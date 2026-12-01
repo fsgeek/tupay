@@ -2248,3 +2248,12 @@ An automated security review of `83a3953` flagged it. `sandbox-check.sh` accepte
   - (A1.2) **Code escrow by Tony.** Before any author launches, Tony receives her code and records its sha256 or commit id in this log, through the steward. The steward does not read the code until the comparison begins. This answers review 2's point that the code version was unverified.
   - (A1.3) Traces from executing the cells against her code count as **evidence** only if she confirms that the run reflects her code.
   - (A1.4) Still owed for a confirmatory Q2: her agreement to answer every item in both stages, and to let her answers be published.
+
+## 2026-11-30: the SMR registration bundle is committed (2026-12-01T04:43Z)
+Private commit `5738f1e`. Full sha256:
+- `prereg/BRIEF-model.md` `f63f4195314451fb0215cbda7e221a6d87eb0926695023386cb45000ede7942d`
+- `prereg/BRIEF-impl.md` `726f0216c241a79658b46835808bc477fbee9082841310e58b9410ea21385c85`
+- `prereg/PROMPTS.md` `0c3140c7a3b06819c088f5ebde817ed3ab7b1423e8dd9a78aac73777e9cdbc2f` (hold-out generation and repair, judge prompt and schema, clustering, mapping, the stage-1 template, the control prompt, the seeds)
+- `prereg/controls/controls.json` `b687b80b8db33ad091ca15e9ff091fe24d842f5ce25322d44e56b0df76e37087` (two known-answer controls by Kimi, `scripts/steward/smr-controls.py` sha256 `7675bbf14d2685e3…`. The first attempt's quotes were not verbatim in the paper, so the script retried once, as registered. US$0.08)
+**The briefs are symmetric.** Each names the same inputs and carries the candour sentence, the unseen-schedule sentence, a request for declared limitations, and a capability declaration committed with the first version. The model brief asks for TLA+ with TLC checks plus an executable model that follows it step for step; the implementation brief asks for Go or Python. **One leak was caught before commit:** the model brief's first wording named "the checkpoint or log" and restated SE1.4's reordering. The first leans toward a sealed shape. The second is in v3, but emphasising it in one brief only would have been steering. Both briefs now use the same neutral wording, and the voice scan finds no hit.
+**Still owed before launch:** Tony's code escrow (amendment 1, A1.2); for a confirmatory Q2, her agreement (A1.4); the two author checkouts and their launchers. The packet builders are owed before any hold-out run.

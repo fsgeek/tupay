@@ -106,3 +106,4 @@ experiments wait is unwise. Use capacity for work that answers questions (amendm
 - **Owed before any hold-out run:** the packet builders. Then runs per PREREG §6, judging per §8, for the registered pair
   and, separately, E1, E3 (and E2 if a `claude` sandbox mode is built).
 - **Her git hash:** still pending; nothing has gone to her.
+- **Later on 12-01:** Carbon resumed and committed its first version `5d9d06b`; Neon resumed (run-model-neon-resume1). Next: export Neon when it ends, then the packet builders.

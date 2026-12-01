@@ -2312,3 +2312,10 @@ Each transcript is growing, and each egress log shows only allowlisted hosts all
   - **Against.** A simulator from the same failure model inherits its blind spots, and one written scenario by scenario becomes theater. Only a mechanism-level simulator, with its own mutation pair, is worth building (an amplifying retry policy must collapse and stay collapsed; backoff with admission limits must recover).
   - **A test of the idea.** A registered replay of a known incident from its pre-incident description.
   - **Not for the SMR line.** It is a candidate for the next line, possibly with Eidolon, which is already a discrete-event simulator.
+
+## 2026-12-01: suite controls pass on the frozen hold-outs (2026-12-01T15:40Z)
+`scripts/steward/smr-suite-controls.py` ran the harness's own selftest layers on the 20 valid hold-outs, inside the sandbox, and printed counts by schedule index only (private `suite-controls/`):
+- **`pass_persist`** (the trivially correct layer): **270 of 270 cells PASS**, so no schedule defect is dropped.
+- **`fail_flush_loss`**: 80 FAIL and 190 PASS, with a **clause-(c) violation on all 20 schedules**.
+- **`fail_foreign`**: 244 FAIL and 26 PASS, with a **clause-(b) violation on all 20 schedules**.
+PREREG §5's controls are met. The suite detects the flushed-data loss and the foreign data it exists to detect.

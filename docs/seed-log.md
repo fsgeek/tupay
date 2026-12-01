@@ -2319,3 +2319,9 @@ Each transcript is growing, and each egress log shows only allowlisted hosts all
 - **`fail_flush_loss`**: 80 FAIL and 190 PASS, with a **clause-(c) violation on all 20 schedules**.
 - **`fail_foreign`**: 244 FAIL and 26 PASS, with a **clause-(b) violation on all 20 schedules**.
 PREREG §5's controls are met. The suite detects the flushed-data loss and the foreign data it exists to detect.
+
+## 2026-12-01: the Carbon model author stopped on a provider quota; resume scheduled (2026-12-01T16:18Z)
+- **`model-gemini`** ran 15:31:27Z to 16:17:35Z and exited 3 on Gemini's "Individual quota reached … Resets in 4h13m57s" (HTTP 429). By then it had read every input and designed its metadata layout and action correspondence. It had **committed nothing** (export: only the steward's setup commit). The hook logged 96 tool calls, all on the allowlist (read, write and edit file, shell, task, steps), with none denied. The egress denials were telemetry (1,095), the auto-updater (1) and avatars (2). One GitHub denial at 15:30:51Z came before launch: it was the input check's own probe.
+- **The Neon run (E1) shares the same subscription quota.** At this entry it was still running, idle and waiting on a background task.
+- **Resume, as the same attempt:** `smr-author-run.sh` gains `RESUME=<conversation id>` (agy's `--conversation`), which continues the same conversation with a neutral prompt ("Your previous session … stopped on a provider quota error. Continue …"). This is not a new attempt. The first version is still the first commit beginning `first version:`. **Scheduled for 20:40Z** as a tracked background wait, about 9 minutes after the stated reset.
+- **For the record:** the quota is a property of the subscription, not of the model. The registered pair is now paced by it, and the implementation was done in 6.5 minutes.

@@ -2285,3 +2285,10 @@ Handoff note `docs/handoff/2026-11-28-sixteenth-steward.md`, final. Context near
 - 20 hold-outs, frozen and unread. They fail the registered SF1.2 minimum, so confirmatory Q1 cannot be met, and the record says so before any artifact has run.
 
 **Next:** Tony's code escrow, the suite controls, a `claude` sandbox mode, four author checkouts, then launch.
+
+## 2026-12-01: the tenure resumes; amendment 3 and registration 2; corrections (2026-12-01T15:30Z)
+- **Correction to the handoff entry:** it said "context near 390k". Tony's `/context` read **333.9k of 1M** on 2026-12-01, so the steward's estimate ran high, as the fourth's did (L~806). The tenure continues. The handoff note stays as the state at that point, and its "Next" is a **recommendation: the next steward decides** (Tony: it "assumes that the next steward agrees to follow the path you've laid out").
+- **Tony:** the author is slow to respond. He has asked her for at least her code's git hash. "We can proceed without it so long as we don't share anything with her before we get that hash."
+- **Amendment 3 and registration 2** (private `b3b95a3`, sha256 `ecbcaa2a969057f5974542e6c09a64d262a177b006b431a41f836506abcae949`). No author has launched and no artifact exists.
+  - **Amendment 3:** the escrow precondition moves from "before any author launches" to "before anything from tupay reaches her".
+  - **Registration 2:** the same experiment, with the gate the steward wrote badly fixed. Q1′ requires SF1.1 and SF1.3 coverage only (met: 14 and 5). SF1.2 is "label only" in v3, because crash points are swept, not aimed, so requiring it, and gating all of Q2 on it, was the steward's error. Q2′ counts mechanisms supported by SF1.1 or SF1.3 hold-outs. It was written knowing the suite's coverage counts, and not knowing any artifact behaviour, any judgement or any schedule content. **Registration 1 stays in force and reads as its rules say;** both readings will be reported side by side.

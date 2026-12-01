@@ -2342,3 +2342,6 @@ PREREG §5's controls are met. The suite detects the flushed-data loss and the f
 
 ## 2026-12-01: E3's first version is in (2026-12-01T18:04Z)
 `run-impl-codex2-retry1`: 17:57:04Z to 18:04:20Z (7 min), exit 0. Its commits, in order: `pre-register` (`cb3ba06`), `first version:` (`f2856ac`), then a results record. All are signed by the author's own key. Exported privately. **Two implementations are now in, from the same brief and pin:** the registered one (`27a5330`, 6.5 min) and E3 (`f2856ac`, 7 min). The registered model resumes at 20:40Z.
+
+## 2026-12-01: the sixteenth steward hands off, again and finally (2026-12-01T19:36Z)
+Context **400.6k** (Tony's figure), the threshold set on acceptance. The handoff note's final update holds the state: two implementations in; the registered model's resume (a background wait in this session for 20:40Z, with the manual command in the note if the session is gone); E1 waiting on it; the packet builders owed before any hold-out run; her hash pending. Tony: "You're doing a good job of conserving the context window."

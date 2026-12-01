@@ -92,3 +92,17 @@ experiments wait is unwise. Use capacity for work that answers questions (amendm
 - **Nothing has gone to her.** Her git hash is not yet recorded; Tony has asked.
 - **Tony's simulator idea** is logged as the candidate next line (2026-12-01).
 - All of this is a recommendation; the next steward decides.
+
+## Final update, 2026-12-01 (handoff at 400.6k, Tony's figure)
+- **Authors:** registered implementation `27a5330` and E3 `f2856ac` are in (exports private). The registered model
+  (Carbon) stopped on Gemini's quota with nothing committed; E1 (Neon) stopped with one `pre-register:` commit.
+- **Carbon's resume** is a background wait in the sixteenth's session, set for 20:40Z on 2026-12-01. **If that session is
+  gone, launch it yourself** (after the quota resets):
+  `RESUME=c05c137f-8b48-42b5-939a-96d92630cc86 RUNTAG=resume1 scripts/steward/smr-author-run.sh model-gemini agy gemini-4-carbon-high`
+  Check first that `tupay-private/smr/authors/run-model-gemini-resume1` does not exist (if it does, the resume ran).
+- **Neon (E1) resumes only after Carbon's first version** (amendment 4):
+  `RESUME=969f668c-ff19-4c77-85b9-8d6ac990b2f9 RUNTAG=resume1 scripts/steward/smr-author-run.sh model-neon agy gemini-4-neon-xhigh`
+- **Gemini quota is the pace-setter** (about 45 min of work per 4 h window, from today's runs). Codex has more room.
+- **Owed before any hold-out run:** the packet builders. Then runs per PREREG §6, judging per §8, for the registered pair
+  and, separately, E1, E3 (and E2 if a `claude` sandbox mode is built).
+- **Her git hash:** still pending; nothing has gone to her.

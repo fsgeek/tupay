@@ -2239,3 +2239,12 @@ An automated security review of `83a3953` flagged it. `sandbox-check.sh` accepte
 - **Pins:** Codex CLI 0.171.0 with `-m gpt-6.2-sol`; agy 1.4.12 with the Gemini model fixed in the brief; DeepSeek v4-pro-0813; judges Xiaomi MiMo v2.6 pro and Tencent HY4; mapper Kimi.
 - **No third review (the stop rule, as revised).** An adversarial review of prose asked for "every way" it fails has not converged in either line (11, then 10, while the protocol tightened). The defence is closure by protocol or by narrowed claim, plus publication of the whole history by 2027-01-31 (§12).
 - **Owed before any author launches (the bundle, §3):** the two briefs, the hold-out generation and repair prompts, the judge prompt and schema, the clustering and mapping prompts, the author-packet template, the known-answer controls, and the seeds. Then her consent, if it is to be confirmatory.
+
+## 2026-11-30: Tony's answers; amendment 1 (outcome-uninformed); a recommendation that did not survive a question (2026-12-01T04:40Z)
+- **From Tony:** the paper's author **agreed to share her code**. He expects no difficulty with her sharing it before tupay shares anything. He has no objection to publishing the steward's records by 2027-01-31. Context: **just under 270k** (his figure, 2026-11-30).
+- **The model pin.** The steward had recommended Argon High, on familiarity alone. Tony asked why ("do you think the chemical intoxicants will improve a noble gas?"). The public descriptions of the Gemini 4 lineup place **Carbon** as the most capable tier and Argon as the efficient one. The recommendation did not survive the question. **What holds:** a recommendation names its evidence, and familiarity is not evidence.
+- **Amendment 1** (private `a3b9d09`, sha256 `958a590dbfee2a6ab502a5341a70e5fe3e16672cb2ab1791a8fa187818ecac5d`). No author has launched, no hold-out exists, nothing has run.
+  - (A1.1) The model is pinned to `gemini-4-carbon-high`.
+  - (A1.2) **Code escrow by Tony.** Before any author launches, Tony receives her code and records its sha256 or commit id in this log, through the steward. The steward does not read the code until the comparison begins. This answers review 2's point that the code version was unverified.
+  - (A1.3) Traces from executing the cells against her code count as **evidence** only if she confirms that the run reflects her code.
+  - (A1.4) Still owed for a confirmatory Q2: her agreement to answer every item in both stages, and to let her answers be published.

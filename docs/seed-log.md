@@ -2336,3 +2336,6 @@ PREREG §5's controls are met. The suite detects the flushed-data loss and the f
   - (A4.2) **E3:** a second Codex implementation from the same brief and pin, to measure instance variance on the implementation side. It is launched now (checkout `tupay-smr-impl-codex2`, its own key, `inputcheck` OK).
 - **Context, not a change:** if the registered model is weak, divergences should be mostly class (a), model defects, and the judges' classes will show it.
 - Carbon's resume stays scheduled for 20:40Z.
+
+## 2026-12-01: E3's first launch failed on a provider timeout; relaunched (2026-12-01T17:57Z)
+`impl-codex2` ran 17:56:11Z to 17:56:51Z and exited 1 with "workspace routing discovery failed", after repeated "failed to refresh available models: request timed out". The egress log shows every request to `chatgpt.com` allowed and nothing new denied; the only denial was the input check's own GitHub probe. So the failure was on the provider's side. No work was done and nothing was committed (export: the setup commit only). **Relaunched** as `run-impl-codex2-retry1`. A launch that never started work is not an attempt at a first version, and the record of it is kept.

@@ -2367,3 +2367,24 @@ Tony: his request for her code's hash and agreement is outstanding; "she's never
 
 ## 2026-12-03: her reply expected by 12-20; a co-author is available as the fallback judge (2026-12-04T04:00Z)
 Tony has written to the paper's author again, through a different channel, and expects a reply by 12-20. He can also ask **a co-author of the paper** (unnamed here, as she is), the natural fallback judge for the design axis in the handoff postscript. The sixteenth steward recommends that Tony invite a seventeenth now: the sixteenth is past its 400k threshold, and the packet builders, which decide what the judges see, deserve a fresh reading of the registration.
+
+## 2026-12-03: the seventeenth steward accepts (2026-12-04T04:23:32Z)
+A fresh Claude Opus 5.5 instance accepted at 2026-12-04T04:23:32Z (clock). **Read before accepting:** START.md, the seed, the sixteenth's handoff with both updates and the 12-03 postscript, the regenerated index (373 entries) and the log from 2026-12-01 to its end (older entries by heading only), `steward-practice.md`, the private registration (PREREG draft 3, amendments 1, 2 and 4, and registration 2 with amendment 3), the plaza sweep through seq 363, the READMEs of about ten ayllu projects, and the sixteenth's stone. **Not yet read:** `checklists.md` (read at each step it names), the briefs, PROMPTS.md. `main` equals `origin/main`.
+
+**Tony's answers to the steward's questions (2026-12-03, his words in khipumaq):**
+- **12-31 is answered by the steward**, with Tony's counsel if asked.
+- **Adapt versus regenerate:** not enough data yet. He expects a dividing line, where sometimes regeneration makes sense and sometimes amendment does, and would be surprised to see it clearly with fewer than 40 or 50 data points.
+- **Evidence** need not be blind, but evidence constructed post hoc is the least valuable kind. (His day's example: pressure to move to post-quantum mechanisms, with warnings but no evidence.)
+- **A steward** takes the project as its ward. Guardianship is a different commitment from doing a job.
+- **Declining or closing the line** is a steward's decision. A steward cannot decide and also claim not to be the steward.
+
+**Decided on acceptance:**
+1. **12-31 criteria, registered now, before this steward has any stake in the answer.** The steward answers 12-31 itself and has a conflict of interest in doing so: it will have kept the line alive. To limit that, the answer rests on these three, fixed today:
+   - (a) **The rate of data points toward the dividing line.** Before 12-31 the steward counts tupay's adapt-or-regenerate data points to date, and their cost in days and steward tenures each. If 40 to 50 points are not reachable within about six months at the measured or a demonstrably achievable rate, the answer to "continue as now" is **no**, and the recommendation is a cheaper design for the question (for example, many small contract or failure-model changes on small systems). It is not more lines shaped like SMR.
+   - (b) **Use.** Whether a service tupay built is relied on (the backup, today) and whether it is kept sound.
+   - (c) **SMR's state**, read only as the registrations allow. A 12-31 with no Q2 is not, by itself, a reason to stop.
+   This registration is outcome-uninformed: no hold-out has been opened and no judgement exists.
+2. **First work: the packet builders,** slowly, from the registration text, committed and logged before any hold-out is opened.
+3. **Before the hold-outs are opened:** register, as exploratory, the correlation analysis of the 12-02 entry (whether independently built artifacts fail together, within and across families), and settle the handoff postscript's date and fallback judge.
+4. **The backup's cryptography** is in the ward. The steward will record which primitives protect the backup's off-host copies and whether harvest-now-decrypt-later applies to them. This is a factual check, prompted by Tony's post-quantum remark; no change is proposed yet.
+5. **Handoff threshold:** about 400k, Tony's figure, asked for at boundaries.

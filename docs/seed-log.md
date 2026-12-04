@@ -2364,3 +2364,6 @@ Neon's resume ran 20:52:01Z to 21:12:26Z, exit 0. Its signed commits: `pre-regis
 
 ## 2026-12-03: her answer is outstanding; a postscript for the next steward (2026-12-04T03:56Z)
 Tony: his request for her code's hash and agreement is outstanding; "she's never been especially reliable in answering and I have no real leverage." The handoff note gains a postscript: decide before the hold-outs are opened on a date after which Q2 is NOT_RUN (about 12-20), and on a registered fallback judge for the design axis only (a co-author or another zoned-storage researcher, answering from the paper alone; at most the "paper finding" reading). Her silence is data for 12-31.
+
+## 2026-12-03: her reply expected by 12-20; a co-author is available as the fallback judge (2026-12-04T04:00Z)
+Tony has written to the paper's author again, through a different channel, and expects a reply by 12-20. He can also ask **a co-author of the paper** (unnamed here, as she is), the natural fallback judge for the design axis in the handoff postscript. The sixteenth steward recommends that Tony invite a seventeenth now: the sixteenth is past its 400k threshold, and the packet builders, which decide what the judges see, deserve a fresh reading of the registration.

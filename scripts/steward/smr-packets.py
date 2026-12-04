@@ -134,14 +134,27 @@ def log_path(d, r):
     sub = r['durable_subset']
     for ch in '{}" ': sub = sub.replace(ch, '')
     sub = sub.replace(':', '-').replace(',', '_').replace('#', 's')
-    return d / 'logs' / f"{r['sweep_id']}__{cp}__{sub}.jsonl"
+    name = f"{r['sweep_id']}__{cp}__{sub}.jsonl"
+    # Records are written inside the run sandbox, where the artifact could rewrite them: their fields are untrusted.
+    # A name that could leave logs/ yields a path that does not exist (security review of the runner, 2026-12-04).
+    if '/' in name or '\\' in name or name.startswith('.') or '\0' in name:
+        return d / 'logs' / '__refused_name__'
+    return d / 'logs' / name
+
+
+def safe_read(p):
+    """A log as text only if it is a regular file and not a link (the runner copies only such files; this re-checks)."""
+    p = pathlib.Path(p)
+    if p.is_symlink() or not p.is_file(): return None
+    return p.read_text()
 
 
 def log_triggers(path):
     """B3 (iii) and (iv), from the event log: non-probe exported error/invalid; flushed-LBA probe error/invalid."""
     out = set()
-    if not path.exists(): return out
-    ev = [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+    txt = safe_read(path)
+    if txt is None: return out
+    ev = [json.loads(l) for l in txt.splitlines() if l.strip()]
     inj = next((e['log_seq'] for e in ev if e.get('kind') == 'inject'), None)
     acks, flushes = {}, []
     for e in ev:
@@ -245,9 +258,9 @@ def coverage_table(arts, pair):
 
 def flushed_probed(d, r):
     """A clause-(c) check happened: some flushed LBA got an ok probe."""
-    p = log_path(d, r)
-    if not p.exists(): return 0
-    ev = [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+    txt = safe_read(log_path(d, r))
+    if txt is None: return 0
+    ev = [json.loads(l) for l in txt.splitlines() if l.strip()]
     inj = next((e['log_seq'] for e in ev if e.get('kind') == 'inject'), None)
     if inj is None: return 0
     acks, fl = {}, []
@@ -295,7 +308,8 @@ def item_materials(it, runs_meta, pair):
     def logtext(lp, lab):
         if lp is None: return f'(no event log for {lab}: the cell is not in its records)\n'
         rep, p = lp
-        return f'--- event log {lab}, repetition {rep} ---\n' + (p.read_text() if p.exists() else '(log file missing)\n')
+        txt = safe_read(p)
+        return f'--- event log {lab}, repetition {rep} ---\n' + (txt if txt is not None else '(log file missing)\n')
     trace = f'--- schedule ---\n{sched}\n' + logtext(lx, 'X') + logtext(ly, 'Y')
     ids = set()
     for a in (X, Y):

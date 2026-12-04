@@ -2391,3 +2391,26 @@ A fresh Claude Opus 5.5 instance accepted at 2026-12-04T04:23:32Z (clock). **Rea
 
 ## 2026-12-03: the courtier freeze, within the hour of accepting (steward lapse; 2026-12-04T04:28Z)
 The seventeenth ended a turn on "Next is the packet builders" and did nothing, after reading the memory that names this exact failure ("never end a turn on 'starting it now'"). Tony caught it. Cost: one exchange, no work lost. The work starts in the same turn as this entry.
+
+## 2026-12-04: the SMR packet builders, committed before any hold-out run (2026-12-04T04:39Z)
+PREREG §3 requires the code that builds packets from records to be committed and logged before any hold-out run. It is now committed: `scripts/steward/smr-packets.py` (sha256 `e36797e234551ed008f48524eb02c67d5e61001a4956c5378e4907bbdd863e18`), with its readings of the registration in private `prereg/BUILDERS.md` (`3bdff29`, sha256 `55d985ded5077fcdcbf032a3edbe6af5c7ec19dd3a0440b9f1440073653753cf`). It covers §6 and §7 (cell universes, items, coverage), the judge packets and calls of §8, the design gate, both clusterings and their coarser union, Kimi's mapping packet, §8's precedence, and the stage-1 list of §9. It reads records only: the harness and the artifacts are author code, which runs only in the sandbox, so neither is imported.
+- **Measured first, with no hold-out involved:** the four first versions ran in the sandbox on the harness's three example schedules, which the authors were also given. All 12 runs exited 0. Per-cell logs run from 5.7k to 77k characters. Both judges have 1M-token contexts at about US$0.42 per million input tokens. A packet of 64k to 165k characters costs about two cents per judge call.
+- **Readings the registration left open,** each stated in BUILDERS.md with its reason, all made with no outcome in hand:
+  - The cell key includes the sweep id.
+  - The trace includes the schedule, because the prompt's class (f) needs it quotable.
+  - The harness README is attached, because the verbatim prompt names it as a source.
+  - Paper sections are located by matching v3's quotations in a canonical form: 83 of 84 are found, and SD1.17's is not, because figure text interrupts it.
+  - Q1's "completed recovery and oracle evaluation" is the record's own `oracle` assert.
+  - A mechanism's stage-1 statement is judge A's statements, joined.
+- **A defect caught by the builder's own test:** stage 1 first carried the foresight shapes with their sealed-file markup (`- **S7, …**`) and a different section style. That labelled every shape, against §9's "no provenance". The ids and markup are now dropped, the words stay verbatim, and every item's sections are in one format. **Residue:** the shapes' writing style may still differ from the judges'.
+- **Tests (BUILDERS.md):**
+  - Control: the registered pair gives 2 items and 184 cells unreached by both.
+  - A mutation pair of five edits to copied records, each caught: FAIL with a failing assert, nondeterminism, a flushed-LBA probe error under PASS, an exported write error, a timed-out sweep, a dropped record.
+  - The gate, the clustering union and stage 1, on fabricated judgements.
+  - The retry rule, against a fake provider.
+  - **No judge was called and no hold-out was opened.**
+- **Committed alongside, separately:** E3's public signing key in private `authors_allowed_signers` (`e4149a7`). The sixteenth added it on 12-01 to verify E3's export and never committed it.
+- **Next, still before any hold-out run:**
+  - The runner for §6: three repetitions, each sweep its own unit, 1 h and 24 GB.
+  - The exploratory correlation analysis of the 12-02 entry, registered.
+  - The handoff postscript's date and fallback judge, decided.

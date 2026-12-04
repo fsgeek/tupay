@@ -107,3 +107,14 @@ experiments wait is unwise. Use capacity for work that answers questions (amendm
   and, separately, E1, E3 (and E2 if a `claude` sandbox mode is built).
 - **Her git hash:** still pending; nothing has gone to her.
 - **Later on 12-01:** Carbon resumed and committed its first version `5d9d06b`; Neon resumed (run-model-neon-resume1). Next: export Neon when it ends, then the packet builders.
+
+## Postscript, 2026-12-03: if she does not answer
+Tony: his request for her hash and agreement is outstanding; she has never been especially reliable, and he has no
+leverage. Recommendations, to decide **before the hold-outs are opened** (so no outcome informs them):
+1. **A date** (about 12-20): no hash by then, Q2 is NOT_RUN, and 12-31 weighs the line without it.
+2. **A fallback judge for the design axis only:** a co-author of the paper or another zoned-storage researcher answers
+   stage 1's *design* question from the paper alone. At most the "paper finding" reading; never "endorsed" or
+   "evidenced". Register it as a separate, labelled fallback.
+3. **Ask little:** stage 1 is a short list of statements with two checkboxes each; say so to her.
+Her silence is itself data for 12-31: a judge with no stake may not engage; judges with their own stake (the ayllu's
+services and the people who rely on them) may be the durable kind.

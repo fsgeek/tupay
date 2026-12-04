@@ -2424,3 +2424,25 @@ PREREG §3 requires the code that builds packets from records to be committed an
   - A defect found and fixed in testing: this systemd needs `-E NAME=VALUE`. Every unit of the first try failed to start, and that is now recorded as `not-started` and rerun on resume.
 - **Disclosed, because it could inform what is registered next:** on these author-visible schedules the steward saw item counts of **2 (R), 16 (E1: Neon with the registered implementation) and 32 (E3: the registered model with the second implementation)**. They are not hold-out outcomes and score nothing. The exploratory correlation analysis, still to be registered, is therefore **informed by these counts**, and will say so.
 - The three test trees held copies of the private artifacts outside the private repository, so they are deleted.
+
+## 2026-12-04: the runner's sandbox, rebuilt after a security review; a deletion not looked at first (steward lapse; 2026-12-04T04:48Z)
+An automated security review of `56eeffe` raised three findings against the runner. All three were real. No hold-out had run on that runner.
+1. **Credential exposure:** artifact runs went through `author-sandbox.sh ... grok`, which copies Tony's Grok credential into the box where author code runs.
+2. **Symlink following on the host:** the host wrote `unit.json` and read `.rc` inside a directory the artifact could write. A planted link could redirect the write. Worse, the builder reads from that tree, so a planted link could pull a host file into a packet sent to OpenRouter.
+3. **A shared writable root:** every unit could read the hold-outs, and could rewrite the harness, the other artifacts and their results.
+
+**Fixed** (`smr-runs.py`, sha256 `57605209e6530404386430a87d2ddc4a53975fee6787d6fc7fd0db6e1740c063`). The runner no longer uses `author-sandbox.sh`, which is left unchanged, since its hash is in the authors' registration bundle. Each unit now runs in its own bubblewrap box:
+- no network, no credential, and an empty HOME;
+- read-only: the harness, this artifact, and this one sweep's schedule;
+- writable: a fresh scratch directory.
+
+The host copies that directory out as data. It takes regular files with the harness's own names only, never follows a link, and opens each file with O_NOFOLLOW. Anything else is refused, and the unit is marked `refused-output`. Records and `unit.json` live in host-only directories that no box sees.
+
+**Mutation pair** (a hostile process in exactly that box). Every attempted escape was blocked:
+- reading the hold-outs, another artifact, the Grok credential or the private repository;
+- writing the harness, its own code or the schedule;
+- network and DNS.
+
+Two planted symlinks (at `results.jsonl` and in `logs/`) and an unexpected file were refused, and only the expected file was copied. **Control:** the full example-schedule run gives the same counts as before: 60 of 60 units, and 2, 16 and 32 items for R, E1 and E3. A timeout is still recorded as `timeout`.
+
+**Lapse.** While removing my own test homes, I also deleted `tupay-homes/tupay-smr-suite-controls`, the sixteenth's sandbox home from the suite controls, without looking inside it. No record references it. The suite controls' evidence is private `suite-controls/` (summary and raw output), which is intact. The home could have held only that run's egress log and scratch HOME. The cost is probably nil, but the rule was broken: look before deleting.

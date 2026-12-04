@@ -15,7 +15,7 @@ The steward never reads a hold-out: `setup` copies the files and splits each int
 mechanics, and the runs print counts only. `--holdouts` lets the same code run on the author-visible example
 schedules, for testing.
 """
-import concurrent.futures, datetime, json, os, pathlib, re, subprocess, sys, tarfile
+import concurrent.futures, datetime, json, os, pathlib, re, shutil, stat, subprocess, sys, tarfile, tempfile
 
 S = pathlib.Path('/home/tony/projects/tupay-private/smr'); MAIN = pathlib.Path('/home/tony/projects/tupay')
 ARTS = {  # label: (export repository, first-version commit, directory, role); BUILDERS.md, runs layout
@@ -36,13 +36,14 @@ def now(): return datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%
 
 def setup(runs, holdouts=None):
     runs = pathlib.Path(runs); runs.mkdir(parents=True, exist_ok=False)
-    with tarfile.open(S / 'harness/rev2-73d9c8b.tar') as t: t.extractall(runs)
+    (runs / 'base').mkdir()
+    with tarfile.open(S / 'harness/rev2-73d9c8b.tar') as t: t.extractall(runs / 'base', filter='data')
     for lab, (repo, commit, d, _) in ARTS.items():
         (runs / 'art' / lab).mkdir(parents=True)
         tar = subprocess.run(['git', '-C', str(S / 'authors' / repo), 'archive', commit, d], capture_output=True,
                              check=True).stdout
         subprocess.run(['tar', '-x', '-C', str(runs / 'art' / lab)], input=tar, check=True)
-    (runs / 'holdouts').mkdir(); (runs / 'units').mkdir()
+    (runs / 'holdouts').mkdir(); (runs / 'units').mkdir(); (runs / 'scratch').mkdir(mode=0o700)
     if holdouts:
         src = sorted(pathlib.Path(holdouts).glob('*.json'))
     else:
@@ -59,30 +60,72 @@ def setup(runs, holdouts=None):
     print(f'{len(src)} schedules, {n} sweep units per artifact per repetition')
 
 
+def bwrap(runs, lab, unit, outdir):
+    """The run sandbox (security review of 56eeffe, 2026-12-04): no network, no credential, an empty HOME. It sees only
+    the harness and this artifact (read-only), this one sweep's schedule (read-only), and a fresh output directory
+    that the host never trusts in place. It sees no other artifact, hold-out or record."""
+    _, _, d, role = ARTS[lab]
+    return ['bwrap', '--unshare-all', '--die-with-parent', '--new-session', '--clearenv',
+            '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/sbin', '/sbin',
+            '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64', '--ro-bind', '/etc', '/etc',
+            '--proc', '/proc', '--dev', '/dev', '--tmpfs', '/tmp', '--tmpfs', '/home', '--dir', '/home/run',
+            '--ro-bind', str(runs / 'base' / 'harness'), '/w/harness',
+            '--ro-bind', str(runs / 'art' / lab), f'/w/art/{lab}',
+            '--ro-bind', str(unit), '/w/unit.json',
+            '--bind', str(outdir), '/w/out', '--chdir', '/w',
+            '--setenv', 'HOME', '/home/run', '--setenv', 'PATH', '/usr/bin', '--setenv', 'LANG', 'C.UTF-8',
+            '--setenv', 'PYTHONDONTWRITEBYTECODE', '1',
+            '/usr/bin/python3', '-m', 'harness', 'run', '--artifact', f'art/{lab}/{d}/host_hybrid.py',
+            '--schedule', 'unit.json', '--out', 'out/r', '--role', role]
+
+
+ALLOWED = re.compile(r'^(results\.jsonl|summary\.json|logs/[^/]+\.jsonl|stderr/[^/]+\.txt)$')
+CAP = 256 * 1024 * 1024
+
+
+def copy_out(src, dst):
+    """Copy the sandbox's output as data: regular files only, expected names only, never following a link, each
+    opened with O_NOFOLLOW. Anything else is listed, not copied."""
+    refused, n = [], 0
+    for root, dirs, files in os.walk(src, followlinks=False):
+        for name in dirs + files:
+            p = pathlib.Path(root) / name; rel = str(p.relative_to(src))
+            st = os.lstat(p)
+            if stat.S_ISDIR(st.st_mode) and rel in ('logs', 'stderr'): continue
+            if not stat.S_ISREG(st.st_mode) or not ALLOWED.match(rel) or st.st_size > CAP:
+                refused.append(rel); continue
+            fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW)
+            with os.fdopen(fd, 'rb') as fh: data = fh.read(CAP + 1)
+            (dst / rel).parent.mkdir(parents=True, exist_ok=True)
+            (dst / rel).write_bytes(data); n += 1
+    return n, refused
+
+
 def one(runs, lab, rep, unit, runtime=RUNTIME):
     h, sweep = unit.stem.split('__', 1)
-    out = runs / lab / f'rep{rep}' / h / sweep
+    out = runs / lab / f'rep{rep}' / h / sweep           # host-only: the sandbox never sees this directory
     if (out / 'unit.json').exists() and rj(out / 'unit.json').get('result') != 'not-started': return 'skip'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    _, _, d, role = ARTS[lab]
-    rel = out.relative_to(runs)
-    sh = (f'rm -rf {rel}; python3 -m harness run --artifact art/{lab}/{d}/host_hybrid.py --schedule units/{unit.name} '
-          f'--out {rel} --role {role} > {rel}.harness.txt 2>&1; echo $? > {rel}.rc\n')
+    shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
+    scratch = pathlib.Path(tempfile.mkdtemp(dir=runs / 'scratch'))
     t0 = now()
-    p = subprocess.run(['systemd-run', '--user', '--wait', '--pipe', '--collect', *LIMITS, '-p', f'RuntimeMaxSec={runtime}', '-E', f"PATH={os.environ['PATH']}", '-E', f"HOME={os.environ['HOME']}",
-                        f'--working-directory={MAIN}', 'env', 'PROBE=1', str(MAIN / 'scripts/steward/author-sandbox.sh'),
-                        str(runs), 'grok', '-s'], input=sh.encode(), capture_output=True)
+    p = subprocess.run(['systemd-run', '--user', '--wait', '--pipe', '--collect', *LIMITS, '-p', f'RuntimeMaxSec={runtime}',
+                        f'--working-directory={runs}', *bwrap(runs, lab, unit, scratch)],
+                       stdin=subprocess.DEVNULL, capture_output=True)
     err = p.stderr.decode(errors='replace')
     started = 'Running as unit' in err or 'Finished with result' in err
     m = re.search(r'Finished with result: (\S+)', err)
     sysres = m.group(1) if m else ('success' if p.returncode == 0 else f'rc{p.returncode}')
-    rcf = runs / f'{rel}.rc'
-    hrc = rcf.read_text().strip() if rcf.exists() else None
-    result = 'success' if sysres == 'success' and hrc == '0' else (sysres if sysres != 'success' else f'harness-exit-{hrc}')
+    hrc = p.returncode if sysres in ('success', 'exit-code') else None
+    n, refused = copy_out(scratch / 'r', out) if (scratch / 'r').is_dir() and not (scratch / 'r').is_symlink() else (0, [])
+    shutil.rmtree(scratch, ignore_errors=True)
+    result = 'success' if sysres == 'success' and hrc == 0 else (sysres if sysres not in ('success', 'exit-code')
+                                                                    else f'harness-exit-{hrc}')
+    if refused: result = 'refused-output'           # the output held something other than the harness's own files
     if not started: result = 'not-started'          # the unit never ran: a resume runs it again
-    out.mkdir(parents=True, exist_ok=True)
-    (out / 'unit.json').write_text(json.dumps({'result': result, 'systemd': sysres, 'harness_rc': hrc, 'runtime_max': runtime,
-        'start': t0, 'end': now(), 'stderr_tail': err[-2000:]}, indent=1))
+    (out / 'harness.txt').write_bytes(p.stdout[-200000:])
+    (out / 'unit.json').write_text(json.dumps({'result': result, 'systemd': sysres, 'harness_rc': hrc,
+        'runtime_max': runtime, 'files': n, 'refused': refused[:50], 'start': t0, 'end': now(),
+        'stderr_tail': err[-2000:]}, indent=1))
     return result
 
 

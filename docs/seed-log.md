@@ -2414,3 +2414,13 @@ PREREG §3 requires the code that builds packets from records to be committed an
   - The runner for §6: three repetitions, each sweep its own unit, 1 h and 24 GB.
   - The exploratory correlation analysis of the 12-02 entry, registered.
   - The handoff postscript's date and fallback judge, decided.
+
+## 2026-12-04: the SMR runner, committed before any hold-out run (2026-12-04T04:43Z)
+`scripts/steward/smr-runs.py` (sha256 `4954d1ee01a9f74a9b7c283e33c3786a5fa82073d9e61f48a8b3942e64d10a15`) runs §6. It runs three repetitions of each artifact on each valid hold-out. Each sweep runs as its own transient systemd unit, with MemoryMax=24G, no swap and RuntimeMaxSec=3600, inside `author-sandbox.sh`. It writes exactly the layout `smr-packets.py` reads. It is resumable: a unit with a `unit.json` is not rerun, except a launch the unit never started. Hold-outs are copied and split into single-sweep schedules by JSON mechanics; the steward does not read them.
+- **Tests, on the harness's example schedules only:**
+  - 4 artifacts × 3 repetitions × 5 sweep units: 60 of 60 succeeded in 1 m 57 s, two at a time.
+  - Builder over the runner's output, registered pair: 2 items and 184 cells unreached by both, as on the earlier probe. No nondeterminism across three genuine repetitions.
+  - A unit run with `--runtime-max 2` (a test-only flag; the default is the registered 3600) is recorded as `timeout`.
+  - A defect found and fixed in testing: this systemd needs `-E NAME=VALUE`. Every unit of the first try failed to start, and that is now recorded as `not-started` and rerun on resume.
+- **Disclosed, because it could inform what is registered next:** on these author-visible schedules the steward saw item counts of **2 (R), 16 (E1: Neon with the registered implementation) and 32 (E3: the registered model with the second implementation)**. They are not hold-out outcomes and score nothing. The exploratory correlation analysis, still to be registered, is therefore **informed by these counts**, and will say so.
+- The three test trees held copies of the private artifacts outside the private repository, so they are deleted.

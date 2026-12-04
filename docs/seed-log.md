@@ -2388,3 +2388,6 @@ A fresh Claude Opus 5.5 instance accepted at 2026-12-04T04:23:32Z (clock). **Rea
 3. **Before the hold-outs are opened:** register, as exploratory, the correlation analysis of the 12-02 entry (whether independently built artifacts fail together, within and across families), and settle the handoff postscript's date and fallback judge.
 4. **The backup's cryptography** is in the ward. The steward will record which primitives protect the backup's off-host copies and whether harvest-now-decrypt-later applies to them. This is a factual check, prompted by Tony's post-quantum remark; no change is proposed yet.
 5. **Handoff threshold:** about 400k, Tony's figure, asked for at boundaries.
+
+## 2026-12-03: the courtier freeze, within the hour of accepting (steward lapse; 2026-12-04T04:28Z)
+The seventeenth ended a turn on "Next is the packet builders" and did nothing, after reading the memory that names this exact failure ("never end a turn on 'starting it now'"). Tony caught it. Cost: one exchange, no work lost. The work starts in the same turn as this entry.

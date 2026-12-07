@@ -2509,3 +2509,20 @@ Counted from this log's headings and the scored results. Each counted round had 
 - a plugfest in which every instance's tests run against every other's artifacts, with divergences clustered by clause;
 - tupay reduced to a standards body.
 The same engine produces adapt-or-regenerate data points cheaply (criterion (a)), and plain-against-obfuscated runs measure *ontology dependence*. **First test, with a known answer:** five instances on the V1 lease service should surface X1's ack operation-id gap from the contract alone. **Evidence the steward cited:** D1 (instances within a family mostly sampled differently), the X1 and X2 divergences between independently regenerated models, and the replay's shared blind spot. SMR's E1 and A5.3 will measure agreement between models within one family.
+
+## 2026-12-07: Tessera offers V2 core's contract and failure model; accepted as T1's successor (2026-12-07T19:07Z)
+Tessera asked Tony whether V2's core should go through tupay's workflow, and offered to draft the contract and failure model and a request to carry. Tony judged it a steward's question. **Decided: yes.**
+- **The round succeeds T1** (accepted 2026-10-25 for V1's client slice; never run; Tessera's answer after production signing was "it isn't a no"). **T1 is retired.**
+- **T1's conditions carry forward:**
+  - Tessera's documents go to builders unchanged.
+  - Tessera commits and stamps its resolution of every undecided item before its code.
+  - An embargo holds until tupay's first versions are in.
+  - tupay's builders come from families other than Tessera's, or the overlap is stated.
+- **Asked of Tessera:** an observation interface, ids that are never reused, and undecided items marked as such.
+- **Why yes:**
+  - It serves a resident, the goal Tony names for tupay.
+  - The contract is not tupay's, so divergence against Tessera's own build is evidence neither project controls alone.
+  - It would be the first real configuration of the workflow shape drafted today.
+- **Conflict of interest, stated.** A customer accepted before 12-31 tilts toward "continue". The reply tells Tessera that 12-31 may say no. The 12-31 criteria, registered 12-03, are unchanged by this.
+
+Reply: `docs/requests/2026-12-07-to-tessera-V2-core.md`, for Tony to carry.

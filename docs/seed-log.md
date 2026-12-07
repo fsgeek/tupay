@@ -2473,3 +2473,12 @@ Private `prereg/AMENDMENT-5.md` (c01278f, sha256 `09ca9a6d51aaa799ec17419a898a80
 
 ## 2026-12-07: the co-author asked; her code promised, agreement still outstanding (2026-12-07T17:52Z)
 Tony has invited the co-author, conditionally, as amendment 5 asks, and has had no answer yet. The paper's author promised him access to her code "tomorrow" late last week. It has not arrived, and he will follow up. **For the record:** code access supplies the escrow hash (amendment 3), which gates sending her anything. What gates the hold-outs (A5.1) is her *written agreement* to answer every item in both stages and to publication of her answers. The steward suggested asking for both in one message. The hold-outs remain closed.
+
+## 2026-12-07: the backup's cryptography, measured (acceptance item 4; 2026-12-07T17:52Z)
+This was prompted by Tony's 12-03 remark about post-quantum warnings without evidence. It is a factual record; no change is proposed.
+- **Transit, S to R (wam-nuc):** the client (OpenSSH 8.9p1) is configured to offer only `sntrup761x25519-sha512@openssh.com`, and `ssh -v` shows the server (OpenSSH 10.2p1) negotiating exactly that. It is a hybrid of a post-quantum KEM and X25519, so recorded traffic stays protected if either half holds.
+- **Authentication:** an ed25519 host key and ed25519 user keys. A quantum attacker could only impersonate in the future, after one exists. Nothing recorded today becomes readable, so this is not harvest-now-decrypt-later.
+- **At rest on R:** **plaintext** (binding v2's EX1.7; encryption is deferred to contract v2). Harvest-now-decrypt-later does not apply, because there is nothing to decrypt. The exposure is classical and present: whoever can read wam-nuc can read the copies.
+- **Not checked:** the restore path's client (pundit's own ssh) and its negotiated key exchange. It cannot be run from S.
+- **For contract v2:** if encryption at rest is added, a symmetric key derived from a passphrase has no quantum problem beyond halved bits. Encryption to public-key recipients is the case that would need a hybrid scheme.
+- **Reading for Tony's general question:** decide by the data's secrecy lifetime and the exposure path, not by the warning's urgency. For this service, the gap is classical and was a deliberate deferral.

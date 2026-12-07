@@ -2499,3 +2499,13 @@ Counted from this log's headings and the scored results. Each counted round had 
   - Unless the cost per point falls several-fold, "continue as now" fails (a). That points to the cheaper design named on 12-03: many small changes on small systems, with scoring cheap enough to run unattended.
   - **This is input to 12-31, not the answer.** Criteria (b) and (c) are weighed on the day.
 - **Tony's 10-26 conjecture**, recorded before X3: regeneration wins when a dependency changes beneath the artifact, and the steward sharpened that to an *unnamed* dependency. It has not yet been tested by any round. A cheap design could test it directly.
+
+## 2026-12-07: a candidate next shape: tupay as a workflow, instantiated per configuration (Tony's idea; 2026-12-07T18:52Z)
+**Tony** sees tupay as a *workflow* rather than a project. A clean instance is given a configuration: the service contract and failure model (required), and the models and tools (named, or sampled and recorded). Instances developed independently find specification bugs, as at a connectathon, which a central controller works against. Each instance builds its own formal model, because that makes ambiguity easier to perceive. **Tony's correction to the steward:** formal models that agree on known problems are not a flaw. They are a shared ontology, which is bad for debugging a specification and fine for conformance to an understanding of it. Obfuscated terminology makes that an experimental variable.
+**Recorded** as the seed draft of 2026-12-07 in `docs/seeds/` ("tupay as a workflow"), for 12-31 and not adopted:
+- sealed instances from committed manifests;
+- executable formal models against the contract's observation interface;
+- declared readings;
+- a plugfest in which every instance's tests run against every other's artifacts, with divergences clustered by clause;
+- tupay reduced to a standards body.
+The same engine produces adapt-or-regenerate data points cheaply (criterion (a)), and plain-against-obfuscated runs measure *ontology dependence*. **First test, with a known answer:** five instances on the V1 lease service should surface X1's ack operation-id gap from the contract alone. **Evidence the steward cited:** D1 (instances within a family mostly sampled differently), the X1 and X2 divergences between independently regenerated models, and the replay's shared blind spot. SMR's E1 and A5.3 will measure agreement between models within one family.

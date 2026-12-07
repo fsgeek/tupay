@@ -2482,3 +2482,20 @@ This was prompted by Tony's 12-03 remark about post-quantum warnings without evi
 - **Not checked:** the restore path's client (pundit's own ssh) and its negotiated key exchange. It cannot be run from S.
 - **For contract v2:** if encryption at rest is added, a symmetric key derived from a passphrase has no quantum problem beyond halved bits. Encryption to public-key recipients is the case that would need a hybrid scheme.
 - **Reading for Tony's general question:** decide by the data's secrecy lifetime and the exposure path, not by the warning's urgency. For this service, the gap is classical and was a deliberate deferral.
+
+## 2026-12-07: adapt-or-regenerate data points to date (12-31 criterion (a), input only; 2026-12-07T17:53Z)
+Counted from this log's headings and the scored results. Each counted round had both an adapting arm and a regenerating arm, registered and scored.
+| Round | Change | Scored | Reading |
+|---|---|---|---|
+| X1 | contract, additive clause | 2026-10-21 | adaptation wins under the rule, narrowly on the implementation side |
+| X2 | failure model, parameter | 2026-10-21 | adaptation does not win; regeneration at least as correct on every item |
+| X3 | failure model, new locus (tupay's own amend-or-rebuild) | 2026-11-02 | mixed; correctness split by side, not by arm |
+- **3 rounds, or 6 side-level outcomes** (model and implementation scored separately), depending on what counts as a data point. Tony's 40 to 50 did not name the unit.
+- **Not counted:** the adaptations to format v2, v2.1 and v2.2 (no regenerating arm); the replay, D1 and D2 (other questions); the backup line; the SMR line, whose §13 records adaptation passes with no comparison; the Episode rebuild (owed, not run).
+- **Rate:** all three in the 13 days from 10-20 to 11-02. X1 and X2 took about a day each; X3, eleven days. **None since 11-02**, because no line since has produced one. Over the project's life to date (10-20 to 12-07), that is 3 in 48 days.
+- **Against criterion (a)** (registered 12-03: 40 to 50 points reachable within about six months, at a measured or demonstrably achievable rate):
+  - At the life-to-date rate, 40 rounds take about 640 days.
+  - Even at the X1 and X2 pace, with tupay doing nothing else, 40 rounds take about six weeks of rounds alone. Each of those rounds also cost about a day of steward work plus outside reviews; X2's advisor review alone was about 930k tokens.
+  - Unless the cost per point falls several-fold, "continue as now" fails (a). That points to the cheaper design named on 12-03: many small changes on small systems, with scoring cheap enough to run unattended.
+  - **This is input to 12-31, not the answer.** Criteria (b) and (c) are weighed on the day.
+- **Tony's 10-26 conjecture**, recorded before X3: regeneration wins when a dependency changes beneath the artifact, and the steward sharpened that to an *unnamed* dependency. It has not yet been tested by any round. A cheap design could test it directly.

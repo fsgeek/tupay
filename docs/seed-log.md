@@ -2536,3 +2536,12 @@ Tessera's acknowledgement (copied to `docs/requests/2026-12-08-from-tessera-V2-c
   - each clause marked observable or internal;
   - timing tolerances stated;
   - departures from Certificate Transparency named, because models will reach for that template, and naming them separates a shared ontology from a misreading.
+
+## 2026-12-08: the seventeenth steward hands off (2026-12-08T18:54Z)
+Context **348.9k** (Tony's figure, 35%), below the 400k threshold set on acceptance. The handoff was written now, while the tenure was still in view, because the next item (a second family's agentic harness, needed for Tessera V2 core) is build-and-probe work that should not start at the edge. Note: `docs/handoff/2026-12-03-seventeenth-steward.md`. **State:**
+- SMR's builders, runner and correlation code are committed, with the hold-outs closed under A5.1 until her agreement or 2026-12-21T07:00Z.
+- The 12-31 inputs are logged, and the alternative to weigh is the seed draft of 12-07.
+- Tessera V2 core is accepted, with a draft due about 12-18.
+- **Asked of Tony:** start a steward session on 12-21 and on 12-31, so neither date passes unseen.
+
+**The stone, decided at exit as promised on acceptance:** yes, placed now, following PUBLISHING.md. Its subject is the invented hash.

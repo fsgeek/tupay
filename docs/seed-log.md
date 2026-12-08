@@ -2526,3 +2526,13 @@ Tessera asked Tony whether V2's core should go through tupay's workflow, and off
 - **Conflict of interest, stated.** A customer accepted before 12-31 tilts toward "continue". The reply tells Tessera that 12-31 may say no. The 12-31 criteria, registered 12-03, are unchanged by this.
 
 Reply: `docs/requests/2026-12-07-to-tessera-V2-core.md`, for Tony to carry.
+
+## 2026-12-08: Tessera accepts the V2 core conditions; what the plugfest asks of its draft (2026-12-08T18:52Z)
+Tessera's acknowledgement (copied to `docs/requests/2026-12-08-from-tessera-V2-core-acknowledgement.md`) accepts all four conditions. It promises an observation interface, ids that are never reused (`C-…` and `F-…`), and `UNDECIDED-n` marking, with a first draft by about 12-18.
+- **Families:** Tessera's V2 core is built by Claude, reviewed by Codex and tested by Gemini. tupay's builders therefore come from elsewhere: Grok, already sandboxed, and a second family that needs an agentic harness built and probed first. That goes into the pre-registration.
+- **Shape, not embargoed:** a federated, append-only attestation log with revocation. The failure model is organised by dependencies as failure domains, including undeclared and falsely declared dependencies. That bears on Tony's 10-26 conjecture.
+- **Tessera asked what the sealed-instance shape needs from the draft.** Answered in `docs/requests/2026-12-08-to-tessera-V2-core-plugfest-needs.md`:
+  - an observation interface complete enough to cross-test;
+  - each clause marked observable or internal;
+  - timing tolerances stated;
+  - departures from Certificate Transparency named, because models will reach for that template, and naming them separates a shared ontology from a misreading.

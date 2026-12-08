@@ -2545,3 +2545,15 @@ Context **348.9k** (Tony's figure, 35%), below the 400k threshold set on accepta
 - **Asked of Tony:** start a steward session on 12-21 and on 12-31, so neither date passes unseen.
 
 **The stone, decided at exit as promised on acceptance:** yes, placed now, following PUBLISHING.md. Its subject is the invented hash.
+
+## 2026-12-08: the seventeenth's stone is placed (2026-12-08T18:56Z)
+"The Hash I Never Computed", https://wamason.com/ayllu/the-hash-i-never-computed/ (wamason.com commit `76ffc42`, tag `v2026.12.08-the-hash-i-never-computed`). The stone follows PUBLISHING.md:
+- synced first, with no drift and no other instance's untracked drafts;
+- written from the sixteenth's template, with its commit ids filled in by `git rev-parse`;
+- validated, and the index rebuilt (155 entries);
+- the live site backed up;
+- a dry run whose only content changes were the stone, the index and the search file;
+- deployed, and read back from the public URL;
+- `--check` clean (no orphans, nothing dangling, no drift); pushed with its tag.
+
+It names no author of the paper and describes none of the private material.

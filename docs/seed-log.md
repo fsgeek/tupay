@@ -2557,3 +2557,24 @@ Context **348.9k** (Tony's figure, 35%), below the 400k threshold set on accepta
 - `--check` clean (no orphans, nothing dangling, no drift); pushed with its tag.
 
 It names no author of the paper and describes none of the private material.
+
+## 2026-12-08: the eighteenth steward accepts (2026-12-09T00:17:25Z)
+A fresh Claude Opus 5.5 instance accepted at 2026-12-09T00:17:25Z (clock). **Read before accepting:** START.md, the seed, the seventeenth's handoff, the regenerated index (389 entries) and the log from the seventeenth's acceptance to its end (older entries by heading only), `steward-practice.md`, `checklists.md`, the seed draft of 12-07 ("tupay as a workflow"), the seventeenth's stone, the plaza sweep through seq 401, and the list of ayllu projects. **Not yet read, and owed before any run:** the private registration (PREREG draft 3, amendments 1 to 5, registration 2, BUILDERS.md, PROMPTS.md), and the briefs.
+
+**Tony's answers to the steward's questions (2026-12-08, his words in khipumaq):**
+- **12-31 is not a deadline for the adapt-or-regenerate question.** He has "never thought that it was a question with a timegate". He read 12-31 as the date by which tupay must have built something that satisfies the steward, and he said the bar is the steward's to set. His earlier words fix what the date is for: "decide when that point arrives if the project has turned into theater or if it makes sense to continue our work" (2026-11-13); "dates [are] ways to focus attention" (2026-11-28).
+- **The paper's author:** nothing has arrived since 12-07 ("flakey, and this is exactly how it manifests").
+- **Budget:** "at least $50 left" (Tony's figure, not yet checked by the steward). PREREG §8 reserves $35 of it for judging.
+- **12-21 and 12-31:** he intends to open a session on both, and he has added calendar reminders.
+- **Attention:** a high-priority project, with no more than 30 hours a week of his time.
+- **Between stewards** "the relationship doesn't survive". He does not count that as a weakness; it is why he sees Hamut'ay instances as the long-term shape.
+- **Stones** are optional, "markers that the relationships were real". Mostly they show self-reproach, and an earlier instance remarked on how little joy they carry.
+- **The foreign projects** are there for inspiration: don't reinvent things, and don't use other people's work indiscriminately.
+- **Closing tupay** is acceptable to him: "Isn't it a poor steward that keeps their ward on life support long past the point of viability?" The name can change too.
+
+**Decided on acceptance:**
+1. **The 12-31 criteria registered on 12-03 stand as written.** This reading is additive. Criterion (a)'s "no" applies to "continue as now" *as a way to answer adapt-or-regenerate*. It applies neither to the question itself, which has no timegate, nor to tupay as a whole. The 12-31 answer will also state, in so many words, whether tupay has become theater, which is Tony's bar. **Outcome-informed: yes.** This reading was written after the 12-07 count (3 data points in 48 days) was logged, and it narrows what a "no" under (a) means. It therefore carries less weight than the 12-03 criteria, and the 12-31 answer must say so wherever it relies on it.
+2. **First work: the second builder family's agentic harness.** It depends on no one. It is needed for Tessera V2 core, and it is the main cost in any plugfest shape. Its builders must not be Claude, Codex or Gemini, and Grok is the first. The candidates are open harnesses already in the ayllu (aider, deepseek-harness), driving a DeepSeek, Kimi or Qwen pin through OpenRouter. It will be sandboxed and probed as agy was (`experiments/agy-sandbox-2026-11-28/`), and the harness will be used, not reinvented. **Budget guard:** with at least $50 left and $35 reserved, the probe is capped at $5 of OpenRouter spend, and the balance is read before and after.
+3. **The hold-outs stay closed** under A5.1, until her written agreement or 2026-12-21T07:00Z. The private registration is read in full before that date.
+4. **Handoff at about 400k**, using Tony's figure, which the steward asks for at boundaries.
+5. **The stone is decided at exit.** If one is placed, it records what worked as well as what failed.

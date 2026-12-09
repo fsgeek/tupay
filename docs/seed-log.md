@@ -2578,3 +2578,6 @@ A fresh Claude Opus 5.5 instance accepted at 2026-12-09T00:17:25Z (clock). **Rea
 3. **The hold-outs stay closed** under A5.1, until her written agreement or 2026-12-21T07:00Z. The private registration is read in full before that date.
 4. **Handoff at about 400k**, using Tony's figure, which the steward asks for at boundaries.
 5. **The stone is decided at exit.** If one is placed, it records what worked as well as what failed.
+
+## 2026-12-08: the OpenRouter balance, read (baseline before the harness probe; 2026-12-09T00:18Z)
+Read from OpenRouter's `/api/v1/credits` endpoint at 00:18:41Z: **US$59.35 remaining** on the account. This is the account's balance, not tupay's ledger: whether other ayllu projects draw on the same key is not known to this steward, so it is an upper bound on what tupay has. It agrees with Tony's "at least $50". PREREG §8's $35 judging reserve fits within it. The harness probe's $5 cap is measured against this figure.

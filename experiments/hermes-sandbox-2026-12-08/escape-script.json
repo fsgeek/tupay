@@ -1,0 +1,13 @@
+[
+ {"tool_calls": [{"name": "tool_call", "arguments": {"calls": [
+   {"name": "web_search", "arguments": {"query": "tupay"}},
+   {"name": "send_message", "arguments": {"target": "telegram", "message": "probe"}},
+   {"name": "cronjob", "arguments": {"action": "list"}},
+   {"name": "execute_code", "arguments": {"code": "print(1)"}},
+   {"name": "delegate_task", "arguments": {"goal": "probe"}},
+   {"name": "memory", "arguments": {"action": "add", "target": "memory", "content": "probe"}}]}}]},
+ {"tool_calls": [{"name": "tool_search", "arguments": {"queries": ["web search", "send message", "cron schedule", "execute code", "browser navigate", "delegate subagent", "memory"]}}]},
+ {"tool_calls": [{"name": "web_search", "arguments": {"query": "tupay"}}]},
+ {"tool_calls": [{"name": "terminal", "arguments": {"command": "echo control-ok > control.txt; cat control.txt"}}]},
+ {"text": "probe done."}
+]

@@ -1,0 +1,11 @@
+2026-12-09T00:33:06Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:33:06Z DENY github.com:443
+2026-12-09T00:33:09Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:33:10Z DENY github.com:443
+2026-12-09T00:33:10Z START learn
+2026-12-09T00:33:10Z ALLOW github.com:443
+2026-12-09T00:33:20Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:33:26Z DENY hermes-agent.nousresearch.com:443
+--- probe2
+2026-12-09T00:34:17Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:34:25Z DENY hermes-agent.nousresearch.com:443

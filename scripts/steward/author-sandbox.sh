@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run an author's harness in a bubblewrap sandbox that sees only its checkout, the toolchains, and the harness's own
-# credential. usage: [PROBE=1] [EGRESS=<allowlist>|--learn] [EXTRA_RO=<path>] author-sandbox.sh <checkout> <codex|grok|agy> [harness args...]
+# credential. usage: [PROBE=1] [EGRESS=<allowlist>|--learn] [EXTRA_RO=<path>] author-sandbox.sh <checkout> <codex|grok|agy|hermes> [harness args...]
 # derives: AGENTS.md rule 4; docs/steward-practice.md "Author isolation"; log 2026-10-22 "what reaches an author's harness"
 # Two separate guards. Configuration: HOME is a per-author directory, so none of Tony's Claude, Codex or Grok
 # configuration (MCP servers, plugins, hooks, memories, history) loads. Access: only the paths bound below exist
@@ -79,10 +79,20 @@ case $H in
          args+=(--ro-bind "$(readlink -f "$U/.local/bin/agy")" /opt/agy
                 --ro-bind "$SD/agy-hook" "$CO/.agents" --ro-bind "$SD/agy-hook" /opt/agy-hook)
          cmd=(/opt/agy) ;;
-  *) echo "harness: codex|grok|agy" >&2; exit 2 ;;
+  hermes) # hermes-agent (Nous), the second builder family's harness, driving an OpenRouter model (log 2026-12-08). Installed
+         # from a pinned export with its lockfile (uv sync --frozen) at HERMES_DIR, bound read-only at its own path because
+         # the venv's paths are absolute. --safe-mode: no user config, plugins, MCP servers, memory or AGENTS.md injection.
+         # -t terminal,file,todo: which tools actually reach the model is shown by the steward's fake-endpoint probe
+         # (experiments/hermes-sandbox-2026-12-08/), not assumed from the toolset names. --yolo: approvals are off and the
+         # sandbox is the guard, as for Grok. The credential is a spend-capped OpenRouter key, never the account key.
+         HD=${HERMES_DIR:-$U/projects/harness-hermes-0fb1308}
+         args+=(--ro-bind "$HD" "$HD")
+         cmd=("$HD/.venv/bin/hermes" chat --safe-mode --yolo -t terminal,file,todo) ;;
+  *) echo "harness: codex|grok|agy|hermes" >&2; exit 2 ;;
 esac
-case $H in agy) CREL=.gemini/antigravity-cli/antigravity-oauth-token ;; *) CREL=.$H/auth.json ;; esac
+case $H in agy) CREL=.gemini/antigravity-cli/antigravity-oauth-token ;; hermes) CREL=.hermes/.env ;; *) CREL=.$H/auth.json ;; esac
 CRED=$U/$CREL; ACRED=$AH/$CREL
+[ "$H" = hermes ] && CRED=${HERMES_CRED:-$U/.config/tupay/hermes.env}   # OPENROUTER_API_KEY=<a capped key>; never written back
 [ -s "$CRED" ] || { echo "no credential at $CRED (log in on the host first)" >&2; exit 2; }
 mkdir -p "$(dirname "$ACRED")"; realcred "$ACRED" || { echo "author-sandbox: $ACRED is a symlink or outside the author home; refusing" >&2; exit 2; }
 install -m 600 "$CRED" "$ACRED"; ORIG=$(sha256sum < "$CRED")
@@ -90,7 +100,7 @@ install -m 600 "$CRED" "$ACRED"; ORIG=$(sha256sum < "$CRED")
 # the relay starts first; the harness waits for its port
 bwrap "${args[@]}" bash -c '/usr/bin/python3 /opt/sandbox-relay.py /run/egress/egress.sock & for _ in $(seq 50); do
   (exec 3<>/dev/tcp/127.0.0.1/3128) 2>/dev/null && break; sleep 0.1; done; exec "$@"' relay "${cmd[@]}" "$@" && rc=0 || rc=$?
-if realcred "$ACRED" && [ -s "$ACRED" ] && [ "$(sha256sum < "$ACRED")" != "$ORIG" ]; then
+if [ "$H" != hermes ] && realcred "$ACRED" && [ -s "$ACRED" ] && [ "$(sha256sum < "$ACRED")" != "$ORIG" ]; then
   if [ "$(sha256sum < "$CRED")" = "$ORIG" ] && python3 -c 'import json,sys; a,b=(json.load(open(f)) for f in sys.argv[1:]); sys.exit(0 if isinstance(a,dict) and a.keys()==b.keys() else 1)' "$ACRED" "$CRED"; then
     install -m 600 "$ACRED" "$CRED.tupay-new" && mv "$CRED.tupay-new" "$CRED" && echo "author-sandbox: rotated $H credential written back" >&2
   else KEEP_CRED=1; echo "author-sandbox: $H credential rotated in the sandbox but not written back (Tony's changed meanwhile, or shape differs); copy kept at $ACRED" >&2; fi

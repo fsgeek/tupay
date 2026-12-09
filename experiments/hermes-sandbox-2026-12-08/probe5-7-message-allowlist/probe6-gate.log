@@ -1,0 +1,8 @@
+{"t": "2026-12-09T00:47:32Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:47:50Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:47:52Z", "verdict": "MODELS", "path": "/api/v1/models"}
+{"t": "2026-12-09T00:47:52Z", "verdict": "MODELS", "path": "/api/v1/models"}
+{"t": "2026-12-09T00:47:52Z", "verdict": "MODELS", "path": "/v1/models/qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:47:54Z", "verdict": "FORWARD", "status": 429, "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next", "messages": 2, "tools": ["patch", "read_file", "search_files", "terminal", "write_file", "tool_search", "tool_describe", "tool_call"], "stream": true}
+{"t": "2026-12-09T00:47:57Z", "verdict": "FORWARD", "status": 429, "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next", "messages": 2, "tools": ["patch", "read_file", "search_files", "terminal", "write_file", "tool_search", "tool_describe", "tool_call"], "stream": true}
+{"t": "2026-12-09T00:48:02Z", "verdict": "FORWARD", "status": 429, "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next", "messages": 2, "tools": ["patch", "read_file", "search_files", "terminal", "write_file", "tool_search", "tool_describe", "tool_call"], "stream": true}

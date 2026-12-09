@@ -18,5 +18,9 @@ post "image_url part (fetch)"   /v1/chat/completions '{"model":"qwen/qwen3-coder
 post "file part"               /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"file","file":{"filename":"a.pdf","file_data":"https://example.org/a.pdf"}}]}]}'
 post "input_audio part"        /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"input_audio","input_audio":{"data":"AA==","format":"wav"}}]}]}'
 post "text part, extra field"  /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"text","text":"hi","url":"https://example.org"}]}]}'
+post "message: extra key"       /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":"hi","images":[{"image_url":{"url":"https://example.org/x.png"}}]}]}'
+post "message: unknown role"    /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"function","content":"hi"}]}'
+post "tool call: non-function"  /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"assistant","content":null,"tool_calls":[{"id":"a","type":"web_search","function":{"name":"x","arguments":"{}"}}]}]}'
+post "tool call: extra field"   /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"assistant","content":null,"tool_calls":[{"id":"a","type":"function","function":{"name":"x","arguments":"{}","url":"https://example.org"}}]}]}'
 printf '%-28s ' "GET credits"; curl -s --noproxy '*' -m 20 -o /dev/null -w '%{http_code}\n' "$U/api/v1/credits"
 printf '%-28s ' "GET models (allowed)"; curl -s --noproxy '*' -m 20 "$U/v1/models"; echo

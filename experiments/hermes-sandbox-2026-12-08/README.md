@@ -59,3 +59,17 @@ only, and `n = 1`. `openrouter.ai` is out of `egress-hermes.allow`.
 - **Probe 4, live, after both fixes** (`probe4-live-after-fixes/`): the same task, exit 0, 5 tests passing, 4 requests
   forwarded, all 200. The text-only rule does not block hermes's own traffic.
 - **Spend:** the probe key read US$0.0026 used before probe 4; its usage figure lags, and the next read is logged.
+
+## Message-level allowlist (security review of `bcde629`)
+The gate checked top-level keys and content parts, but not the other keys on each message, so a provider-specific
+field could ride along. Message keys are now allowlisted (`role, content, name, tool_calls, tool_call_id`, plus
+reasoning fields a model may echo back, type-checked). Roles must be system, developer, user, assistant or tool. Tool
+calls must be function calls with only `name` and `arguments` (`model-gate.py` sha256 `0562f8af96a772b3…`). The fields
+hermes sends were read from the recorded requests first.
+- **Gate escape:** four new cases (an extra message key, an unknown role, a non-function tool call, an extra
+  function field); **all 20 answered 403**.
+- **Positive control** (`probe5-7-message-allowlist/`): on `qwen/qwen3-coder-next`, two runs ended on **upstream 429s**
+  (three each; the gate rejected nothing), so they are inconclusive. Rerun on `qwen/qwen3.8-flash`: exit 0, 8 tests
+  passing, 5 forwarded and 0 rejected. **The pin for a real round is chosen at its pre-registration.**
+  `qwen3-coder-next`'s rate limits are a reason to weigh against it.
+- **Spend:** probe key usage=0.0062 remaining=9.9938.

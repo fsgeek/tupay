@@ -26,6 +26,9 @@ ALLOWED = {"model", "messages", "tools", "tool_choice", "parallel_tool_calls", "
            "temperature", "top_p", "top_k", "max_tokens", "max_completion_tokens", "stop", "seed", "frequency_penalty",
            "presence_penalty", "repetition_penalty", "response_format", "reasoning", "reasoning_effort", "usage",
            "include_reasoning", "logprobs", "top_logprobs", "n", "user"}
+MSG_KEYS = {"role", "content", "name", "tool_calls", "tool_call_id", "reasoning", "reasoning_content",
+            "reasoning_details", "refusal"}
+ROLES = {"system", "developer", "user", "assistant", "tool"}
 CTX = None
 
 
@@ -68,6 +71,25 @@ def check(body):
     for m in msgs:
         if not isinstance(m, dict):
             return "a message is not an object"
+        # message keys and roles are allowlisted too, so no provider-specific field rides along (security review of
+        # bcde629); hermes sends role, content, tool_calls, tool_call_id; reasoning fields may be echoed back
+        extra = sorted(set(m) - MSG_KEYS)
+        if extra:
+            return f"message keys not allowed: {extra}"
+        if m.get("role") not in ROLES:
+            return f"role {m.get('role')!r} not allowed"
+        for k in ("name", "tool_call_id", "reasoning", "reasoning_content", "refusal"):
+            if k in m and not isinstance(m[k], (str, type(None))):
+                return f"{k} is not a string"
+        if "reasoning_details" in m and not (isinstance(m["reasoning_details"], list)
+                                             and all(isinstance(d, dict) for d in m["reasoning_details"])):
+            return "reasoning_details is not a list of objects"
+        for tc in m.get("tool_calls") or []:
+            if not isinstance(tc, dict) or set(tc) - {"id", "type", "function", "index"} or tc.get("type") != "function":
+                return f"tool call not allowed: {json.dumps(tc)[:200]}"
+            f = tc.get("function")
+            if not isinstance(f, dict) or set(f) - {"name", "arguments"} or not isinstance(f.get("arguments", ""), str):
+                return f"tool call function not allowed: {json.dumps(f)[:200]}"
         c = m.get("content")
         if c is None or isinstance(c, str):
             continue

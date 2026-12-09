@@ -2614,3 +2614,6 @@ Evidence: `experiments/hermes-sandbox-2026-12-08/` (README, last section).
 - **Practice updated** (`steward-practice.md`, the egress log's location).
 - **Smaller slips, no cost:** the usage reader's f-string was mis-escaped twice, and a chain stopped before any run. One removal was refused by a safety check (an unguarded variable path) and rewritten with literal paths. `--run-budget` is rejected by hermes in this mode.
 - **Spend:** the probe key's usage read **US$0.0026** before the last run. Total spend this tenure is under a cent.
+
+## 2026-12-08: the gate's message-level allowlist (security review of bcde629) (2026-12-09T00:49Z)
+A third automated review found that the gate passed each message's other keys unread. **Fixed:** message keys, roles and tool-call shapes are allowlisted, from the fields hermes actually sends, plus type-checked reasoning fields. Four new escape cases were added; **all 20 cases got 403.** **Positive control:** two runs on `qwen3-coder-next` ended on upstream 429s and are inconclusive, not passes. A rerun on `qwen/qwen3.8-flash` passed (8 tests, 5 forwarded, 0 rejected). The real round's pin is chosen at its pre-registration. Probe key usage=0.0062 remaining=9.9938. Evidence: `experiments/hermes-sandbox-2026-12-08/`, last section.

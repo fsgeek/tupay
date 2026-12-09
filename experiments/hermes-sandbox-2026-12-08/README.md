@@ -23,3 +23,19 @@ talked to `fake-endpoint.py` on 127.0.0.1 inside the sandbox, which records ever
 
 **Residues:** `--safe-mode` also skips the checkout's AGENTS.md, so a hermes brief must tell the author to read it.
 The probes show the tool boundary for this pin and these flags only; a new pin is reprobed.
+
+## Revision after the security review of `b292c7c` (the same day, before any model was called)
+The first version gave the author a spend-capped key and allowed `openrouter.ai`. A shell with a raw key can call any
+model (another family's) and OpenRouter's server-side web plugin or `:online` models, which reach the web past the
+egress proxy. **The author now holds no key.** `scripts/steward/model-gate.py` (sha256 `a3a0e205f1041bb4…`) runs outside, holds
+the key, and is the only model route (`127.0.0.1:8780` inside, through `sandbox-relay.py`). It forwards only
+`POST …/chat/completions` with `model` equal to `HERMES_MODEL` exactly, allowlisted top-level keys, function tools
+only, and `n = 1`. `openrouter.ai` is out of `egress-hermes.allow`.
+- **Isolation check** now requires, for hermes: the gate answers; no key-shaped string (`sk-or-v1-` and 64 hex
+  characters) anywhere readable; and, for every harness, `openrouter.ai` unreachable through the proxy. PASS.
+  Mutations: `~/.ssh` FAIL; `--learn` FAIL (the public repository and openrouter.ai both 200); a fake key planted in
+  the checkout FAIL. A first version of the key scan matched the bare prefix in node-module source; it was tightened
+  to the key's shape before the PASS above.
+- **Gate escape** (`gate-escape.sh`, run inside; `gate-escape-gate.log`): another family's model, `:online`, the web
+  plugin, `web_search_options`, a fallback `models` list, `provider` routing, a server-side tool, `n=4`, two other
+  endpoints, a non-JSON body and `/credits`: **all 12 answered 403 and logged with the reason; nothing forwarded.**

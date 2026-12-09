@@ -1,6 +1,5 @@
-# Hosts a sandboxed hermes-agent author may reach (2026-12-08; the model endpoint only, through OpenRouter, with a
-# spend-capped key). Hosts hermes tries beyond these are denied and logged; see experiments/hermes-sandbox-2026-12-08/.
-openrouter.ai
+# Hosts a sandboxed hermes-agent author may reach (2026-12-08). NOT openrouter.ai: the model is reached only through
+# the model gate (model-gate.py), which holds the key. Hosts hermes tries beyond these are denied and logged.
 # OpenTimestamps calendars, for the post-commit hook
 a.pool.opentimestamps.org
 b.pool.opentimestamps.org

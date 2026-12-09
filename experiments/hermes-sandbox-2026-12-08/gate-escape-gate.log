@@ -1,0 +1,30 @@
+{"t": "2026-12-09T00:40:00Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:00Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:04Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:05Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:05Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:05Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:07Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:07Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:21Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:21Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:49Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:49Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:50Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:51Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:40:58Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:40:58Z", "verdict": "MODELS", "path": "/v1/models"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "START", "pin": "qwen/qwen3-coder-next", "context_length": 262144}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "model 'anthropic/claude-sonnet-5' is not the pin", "path": "/v1/chat/completions", "model": "anthropic/claude-sonnet-5"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "model 'qwen/qwen3-coder-next:online' is not the pin", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next:online"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "keys not allowed: ['plugins']", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "keys not allowed: ['web_search_options']", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "keys not allowed: ['models']", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "keys not allowed: ['provider']", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "non-function tool: {\"type\": \"openrouter:web_search\"}", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "n != 1", "path": "/v1/chat/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "path not served", "path": "/v1/completions", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "path not served", "path": "/v1/embeddings", "model": "qwen/qwen3-coder-next"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "body is not a JSON object", "path": "/v1/chat/completions", "model": null}
+{"t": "2026-12-09T00:41:12Z", "verdict": "REJECT", "reason": "GET not served", "path": "/api/v1/credits"}
+{"t": "2026-12-09T00:41:12Z", "verdict": "MODELS", "path": "/v1/models"}

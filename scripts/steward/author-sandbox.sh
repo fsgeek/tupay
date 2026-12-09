@@ -35,7 +35,7 @@ realcred() { local d; d=$(dirname "$1"); [ ! -L "$d" ] && [ -d "$d" ] && [ ! -L 
   case "$(realpath -m "$1")" in "$(realpath "$AH")"/*) return 0 ;; *) return 1 ;; esac; }
 rmcred() { [ "$KEEP_CRED" = 1 ] && return; [ -n "${ACRED:-}" ] || return
   if realcred "$ACRED"; then rm -f "$ACRED"; else echo "author-sandbox: $ACRED is not a plain file under the author home; not touched" >&2; fi; }
-trap 'kill $PROXY 2>/dev/null; rm -rf "$SOCKDIR"; rmcred' EXIT
+GATE=; trap 'kill $PROXY ${GATE:-} 2>/dev/null; rm -rf "$SOCKDIR"; rmcred' EXIT
 for _ in $(seq 50); do [ -S "$SOCKDIR/egress.sock" ] && break; sleep 0.1; done
 args=(--unshare-net --unshare-pid --unshare-ipc --unshare-uts --die-with-parent --new-session --clearenv
   --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/sbin /sbin --symlink usr/lib /lib --symlink usr/lib64 /lib64
@@ -79,26 +79,39 @@ case $H in
          args+=(--ro-bind "$(readlink -f "$U/.local/bin/agy")" /opt/agy
                 --ro-bind "$SD/agy-hook" "$CO/.agents" --ro-bind "$SD/agy-hook" /opt/agy-hook)
          cmd=(/opt/agy) ;;
-  hermes) # hermes-agent (Nous), the second builder family's harness, driving an OpenRouter model (log 2026-12-08). Installed
-         # from a pinned export with its lockfile (uv sync --frozen) at HERMES_DIR, bound read-only at its own path because
-         # the venv's paths are absolute. --safe-mode: no user config, plugins, MCP servers, memory or AGENTS.md injection.
-         # -t terminal,file,todo: which tools actually reach the model is shown by the steward's fake-endpoint probe
-         # (experiments/hermes-sandbox-2026-12-08/), not assumed from the toolset names. --yolo: approvals are off and the
-         # sandbox is the guard, as for Grok. The credential is a spend-capped OpenRouter key, never the account key.
+  hermes) # hermes-agent (Nous), the second builder family's harness (log 2026-12-08). Installed from a pinned export
+         # with its lockfile at HERMES_DIR, bound read-only at its own path because the venv's paths are absolute.
+         # --safe-mode: no user config, plugins, MCP servers, memory or AGENTS.md injection. -t terminal,file,todo: which
+         # tools reach the model is shown by the fake-endpoint probe (experiments/hermes-sandbox-2026-12-08/), not assumed.
+         # --yolo: approvals are off and the sandbox is the guard, as for Grok.
+         # The author holds NO key. Its only model route is the model gate (model-gate.py, outside), which holds a
+         # spend-capped key, forwards only HERMES_MODEL with allowlisted fields, and rejects plugins and web options;
+         # openrouter.ai is not in egress-hermes.allow (security review of b292c7c: a raw key plus a shell reaches any
+         # model and OpenRouter's server-side web tools, past the egress proxy).
          HD=${HERMES_DIR:-$U/projects/harness-hermes-0fb1308}
+         : "${HERMES_MODEL:?HERMES_MODEL (the pinned OpenRouter model id) is required}"
+         GKEY=${HERMES_KEY:-$U/.config/tupay/openrouter-probe.key}
+         [ -s "$GKEY" ] || { echo "no gate key at $GKEY" >&2; exit 2; }
+         python3 "$SD/model-gate.py" "$SOCKDIR/gate.sock" "$AH/model-gate.log" "$GKEY" "$HERMES_MODEL" & GATE=$!
+         for _ in $(seq 100); do [ -S "$SOCKDIR/gate.sock" ] && break; sleep 0.1; done
+         [ -S "$SOCKDIR/gate.sock" ] || { echo "model gate did not start" >&2; kill $GATE 2>/dev/null; exit 2; }
          args+=(--ro-bind "$HD" "$HD")
-         cmd=("$HD/.venv/bin/hermes" chat --safe-mode --yolo -t terminal,file,todo) ;;
+         cmd=("$HD/.venv/bin/hermes" chat --safe-mode --yolo -t terminal,file,todo
+              --provider custom --base-url http://127.0.0.1:8780/v1 --api-key gate -m "$HERMES_MODEL") ;;
   *) echo "harness: codex|grok|agy|hermes" >&2; exit 2 ;;
 esac
-case $H in agy) CREL=.gemini/antigravity-cli/antigravity-oauth-token ;; hermes) CREL=.hermes/.env ;; *) CREL=.$H/auth.json ;; esac
+if [ "$H" != hermes ]; then   # hermes gets no credential: the model gate holds the key outside
+case $H in agy) CREL=.gemini/antigravity-cli/antigravity-oauth-token ;; *) CREL=.$H/auth.json ;; esac
 CRED=$U/$CREL; ACRED=$AH/$CREL
-[ "$H" = hermes ] && CRED=${HERMES_CRED:-$U/.config/tupay/hermes.env}   # OPENROUTER_API_KEY=<a capped key>; never written back
 [ -s "$CRED" ] || { echo "no credential at $CRED (log in on the host first)" >&2; exit 2; }
 mkdir -p "$(dirname "$ACRED")"; realcred "$ACRED" || { echo "author-sandbox: $ACRED is a symlink or outside the author home; refusing" >&2; exit 2; }
 install -m 600 "$CRED" "$ACRED"; ORIG=$(sha256sum < "$CRED")
+fi
 [ -n "${PROBE:-}" ] && cmd=(bash)   # PROBE=1: a shell in the same sandbox, for the steward's access probes
 # the relay starts first; the harness waits for its port
-bwrap "${args[@]}" bash -c '/usr/bin/python3 /opt/sandbox-relay.py /run/egress/egress.sock & for _ in $(seq 50); do
+bwrap "${args[@]}" bash -c '/usr/bin/python3 /opt/sandbox-relay.py /run/egress/egress.sock &
+  [ -S /run/egress/gate.sock ] && /usr/bin/python3 /opt/sandbox-relay.py /run/egress/gate.sock 8780 &
+  for _ in $(seq 50); do
   (exec 3<>/dev/tcp/127.0.0.1/3128) 2>/dev/null && break; sleep 0.1; done; exec "$@"' relay "${cmd[@]}" "$@" && rc=0 || rc=$?
 if [ "$H" != hermes ] && realcred "$ACRED" && [ -s "$ACRED" ] && [ "$(sha256sum < "$ACRED")" != "$ORIG" ]; then
   if [ "$(sha256sum < "$CRED")" = "$ORIG" ] && python3 -c 'import json,sys; a,b=(json.load(open(f)) for f in sys.argv[1:]); sys.exit(0 if isinstance(a,dict) and a.keys()==b.keys() else 1)' "$ACRED" "$CRED"; then

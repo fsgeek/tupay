@@ -23,7 +23,13 @@ def allowed(host):
 
 
 def log(verdict, target):
-    with open(LOG, "a") as f:
+    # The log lives outside the author home (author-sandbox.sh, 2026-12-08), and is opened without following a link
+    # anyway: until then it was <author home>/egress.log, which the author could replace with a symlink to a host
+    # file (e.g. ~/.bashrc) and fill with request text such as $(...) (security review of 458694b). Non-printable
+    # characters are escaped so a request cannot forge log lines.
+    target = "".join(c if c.isprintable() else f"\\x{ord(c):02x}" for c in target)
+    fd = os.open(LOG, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "a") as f:
         f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {verdict} {target}\n")
 
 

@@ -9,7 +9,7 @@
 # (UV_CACHE_DIR=<author home>/.cache/uv uv run --with <pin> ...); probe 2026-10-23: empty cache fails, filled one works.
 # Network: the sandbox has none of its own (--unshare-net). Its only way out is an HTTPS CONNECT proxy on a unix
 # socket (egress-proxy.py, outside), reached through a relay inside (sandbox-relay.py), which allows the hosts in
-# scripts/steward/egress-<harness>.allow and logs every attempt to <author home>/egress.log. Without it, a plain
+# scripts/steward/egress-<harness>.allow and logs every attempt to tupay-homes/.steward-logs/<checkout>/egress.log (outside the author home). Without it, a plain
 # curl from the author's shell reached the public repository and its log (probe, 2026-10-23).
 # The credential is copied in and, if the harness rotated it, written back after the run. Until 2026-10-25 it was
 # bind-mounted, to keep a refreshing copy from invalidating Tony's login; that did the harm it meant to prevent: a
@@ -26,7 +26,11 @@ mkdir -p "$AH/.codex" "$AH/.grok" "$AH/.gemini/antigravity-cli/bin" "$AH/.cache"
 NODE=$(dirname "$(dirname "$(readlink -f "$(command -v node)")")")
 GROKBIN=$(readlink -f "$U/.grok/bin/grok")
 SD=$(dirname "$(realpath "$0")"); EG=${EGRESS:-$SD/egress-$H.allow}
-SOCKDIR=$(mktemp -d); python3 "$SD/egress-proxy.py" "$SOCKDIR/egress.sock" "$AH/egress.log" "$EG" & PROXY=$!
+# Host-side logs (egress, model gate) live OUTSIDE the author home, which is bound into the sandbox: a log there can be
+# replaced by the author with a symlink to a host file, and the host-side writer would follow it (security review of
+# 458694b; for egress.log the hole dates from 2026-10-23). LD is never bound into the sandbox.
+LD=$(dirname "$CO")/tupay-homes/.steward-logs/$(basename "$CO"); mkdir -p -m 700 "$LD"
+SOCKDIR=$(mktemp -d); python3 "$SD/egress-proxy.py" "$SOCKDIR/egress.sock" "$LD/egress.log" "$EG" & PROXY=$!
 KEEP_CRED=0   # the copy is removed at exit unless it holds a rotated token that could not be written back (2026-11-08)
 # The author owns $AH and could plant a symlink there pointing at Tony's credential (inside the sandbox /home/tony is $AH,
 # outside it is Tony's HOME). realcred refuses any path whose directory or file is a symlink, or that does not resolve
@@ -92,7 +96,7 @@ case $H in
          : "${HERMES_MODEL:?HERMES_MODEL (the pinned OpenRouter model id) is required}"
          GKEY=${HERMES_KEY:-$U/.config/tupay/openrouter-probe.key}
          [ -s "$GKEY" ] || { echo "no gate key at $GKEY" >&2; exit 2; }
-         python3 "$SD/model-gate.py" "$SOCKDIR/gate.sock" "$AH/model-gate.log" "$GKEY" "$HERMES_MODEL" & GATE=$!
+         python3 "$SD/model-gate.py" "$SOCKDIR/gate.sock" "$LD/model-gate.log" "$GKEY" "$HERMES_MODEL" & GATE=$!
          for _ in $(seq 100); do [ -S "$SOCKDIR/gate.sock" ] && break; sleep 0.1; done
          [ -S "$SOCKDIR/gate.sock" ] || { echo "model gate did not start" >&2; kill $GATE 2>/dev/null; exit 2; }
          args+=(--ro-bind "$HD" "$HD")

@@ -39,3 +39,23 @@ only, and `n = 1`. `openrouter.ai` is out of `egress-hermes.allow`.
 - **Gate escape** (`gate-escape.sh`, run inside; `gate-escape-gate.log`): another family's model, `:online`, the web
   plugin, `web_search_options`, a fallback `models` list, `provider` routing, a server-side tool, `n=4`, two other
   endpoints, a non-JSON body and `/credits`: **all 12 answered 403 and logged with the reason; nothing forwarded.**
+
+## Live probes, and a second review's two findings (the same evening)
+- **Probe 3, live** (`probe3-live/`): `HERMES_MODEL=qwen/qwen3-coder-next`, through the gate. Qwen wrote `primes.py` and
+  `test_primes.py`, ran `python3 -m unittest -v` in its shell, and reported 5 tests passing. Six requests were forwarded,
+  all for the pin. Two came back 429 upstream and hermes retried them. About 24k tokens. hermes rejects `--run-budget` in
+  this mode, so the bound is `--max-turns` plus an outer timeout.
+- **The security review of `458694b`** found two more holes, both fixed before probe 4:
+  1. *Message content.* An `image_url`, `file` or `input_audio` part makes the provider fetch a URL on its own servers,
+     a channel past the proxy. The gate now accepts **text only** (`model-gate.py` sha256 `9efa146d105dc1ba…`).
+  2. *Host-side logs in the author home.* The author could swap `model-gate.log`, **and `egress.log`, the same since
+     2026-10-23 for every harness**, for a symlink to a host file. The writer, running on the host, would follow it. The
+     proxy logged refused request text verbatim, `$(…)` included, so a link to `~/.bashrc` meant host code execution.
+     Both logs now live in `tupay-homes/.steward-logs/<checkout>/`, which is never bound into the sandbox. Both writers
+     open with `O_NOFOLLOW`, and the proxy escapes non-printable characters (`egress-proxy.py` sha256 `12211854b9902041…`).
+     **Tested:** a planted link stops both writers at startup, failing closed, and leaves the target untouched.
+     **Forensics:** none of the 35 `egress.log` files in author homes, nor any other log there, is a symlink.
+- **Gate escape, rerun with four content cases added:** all **16 answered 403**.
+- **Probe 4, live, after both fixes** (`probe4-live-after-fixes/`): the same task, exit 0, 5 tests passing, 4 requests
+  forwarded, all 200. The text-only rule does not block hermes's own traffic.
+- **Spend:** the probe key read US$0.0026 used before probe 4; its usage figure lags, and the next read is logged.

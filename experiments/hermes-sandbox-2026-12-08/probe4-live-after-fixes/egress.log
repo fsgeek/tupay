@@ -1,0 +1,6 @@
+2026-12-09T00:44:00Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:44:01Z DENY github.com:443
+2026-12-09T00:44:01Z DENY openrouter.ai:443
+2026-12-09T00:44:01Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:44:11Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:44:18Z DENY hermes-agent.nousresearch.com:443

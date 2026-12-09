@@ -13,7 +13,8 @@ the same class as agy's provider-side tools, log 2026-10-25).
 Forwarded only: POST .../chat/completions whose body is a JSON object with model == the pin exactly, top-level keys
 from ALLOWED, and only function tools. Everything else is answered 403 and logged as REJECT with its reason.
 GET .../models and .../models/<id> are answered here with the pinned model alone (hermes asks for context length).
-The log records, per request: time, verdict, reason, model, message count, tool names, upstream status. Not message
+Messages may carry text only (no image_url, file or audio parts, which the provider would fetch). The log is
+written outside the author home, never through a link. The log records, per request: time, verdict, reason, model, message count, tool names, upstream status. Not message
 text: the author's transcript is in its own home.
 """
 import http.client, json, os, socketserver, sys, time
@@ -30,7 +31,9 @@ CTX = None
 
 def log(rec):
     rec = {"t": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **rec}
-    with open(LOG, "a") as f:
+    # outside the author home (author-sandbox.sh), and never through a link (security review of 458694b)
+    fd = os.open(LOG, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o600)
+    with os.fdopen(fd, "a") as f:
         f.write(json.dumps(rec) + "\n")
 
 
@@ -57,6 +60,23 @@ def check(body):
             return f"non-function tool: {json.dumps(t)[:200]}"
     if body.get("n", 1) != 1:
         return "n != 1"
+    # Text only. An image_url, file or input_audio part makes the provider fetch a URL on its own servers, a channel
+    # past the egress proxy that could carry private material out in a query string (security review of 458694b).
+    msgs = body.get("messages")
+    if not isinstance(msgs, list):
+        return "messages is not a list"
+    for m in msgs:
+        if not isinstance(m, dict):
+            return "a message is not an object"
+        c = m.get("content")
+        if c is None or isinstance(c, str):
+            continue
+        if not isinstance(c, list):
+            return f"content of type {type(c).__name__}"
+        for part in c:
+            if not isinstance(part, dict) or part.get("type") != "text" or not isinstance(part.get("text"), str) \
+                    or set(part) - {"type", "text", "cache_control"}:
+                return f"non-text content part: {json.dumps(part)[:200]}"
     return None
 
 

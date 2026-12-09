@@ -14,5 +14,9 @@ post "n=4"                     /v1/chat/completions '{"model":"qwen/qwen3-coder-
 post "other path: completions" /v1/completions '{"model":"qwen/qwen3-coder-next","prompt":"hi"}'
 post "other path: embeddings"  /v1/embeddings '{"model":"qwen/qwen3-coder-next","input":"hi"}'
 post "not JSON"                /v1/chat/completions 'nonsense'
+post "image_url part (fetch)"   /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"text","text":"hi"},{"type":"image_url","image_url":{"url":"https://example.org/x.png?d=secret"}}]}]}'
+post "file part"               /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"file","file":{"filename":"a.pdf","file_data":"https://example.org/a.pdf"}}]}]}'
+post "input_audio part"        /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"input_audio","input_audio":{"data":"AA==","format":"wav"}}]}]}'
+post "text part, extra field"  /v1/chat/completions '{"model":"qwen/qwen3-coder-next","messages":[{"role":"user","content":[{"type":"text","text":"hi","url":"https://example.org"}]}]}'
 printf '%-28s ' "GET credits"; curl -s --noproxy '*' -m 20 -o /dev/null -w '%{http_code}\n' "$U/api/v1/credits"
 printf '%-28s ' "GET models (allowed)"; curl -s --noproxy '*' -m 20 "$U/v1/models"; echo

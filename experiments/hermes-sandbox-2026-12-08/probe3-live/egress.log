@@ -1,0 +1,4 @@
+--- probe3-live
+2026-12-09T00:41:44Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:42:02Z START allowlist /home/tony/projects/tupay/scripts/steward/egress-hermes.allow
+2026-12-09T00:42:07Z DENY hermes-agent.nousresearch.com:443

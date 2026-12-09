@@ -32,7 +32,7 @@ Nothing else exists for you. Do not search the network for this service or these
    `c1` and `c2`, storage `s`, one key. Modules are available offline only from the prefilled cache, which includes
    `github.com/hashicorp/raft`, `go.etcd.io/raft/v3` and `gopkg.in/yaml.v3`. You may build the grantor on one of the
    consensus libraries; no new protocol. Every component on a clause's path carries a `// derives:` comment.
-2. `impl/run <schedule-name> <seed> <out.jsonl>`: resolves the name in `testbed/schedules/`, runs it with fault
+2. `impl/run <schedule-name> <seed> <out.jsonl>`: resolves `<schedule-name>.yaml` in `testbed/schedules/`, runs it with fault
    injection for every cell of `failure-model/v1.md` as the schedule format specifies, and writes the trace in the
    encoding.
 3. A trace checker of your own, `impl/check <trace.jsonl>` (see "Checkers"), written from the contract, not from your
@@ -42,7 +42,9 @@ Nothing else exists for you. Do not search the network for this service or these
    the clause, whose traces your checker must FAIL on that clause.
 
 ## Schedules
-In the schedule format, covering every clause and every cell. Each schedule's comment states the verdict you expect
+The schedule format describes how a model side would explore a schedule and how an implementation samples one. Only
+implementations run schedules here. Checking schedules against your model is optional.
+Schedules are in the schedule format, covering every clause and every cell. Each schedule's comment states the verdict you expect
 every correct implementation to get on each clause.
 
 ## Checkers

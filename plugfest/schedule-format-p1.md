@@ -1,6 +1,6 @@
 # Fault schedule format v2.2 (shared interface)
 
-Fixed for P1. It is tupay's shared fault schedule format v2.2 with its version history and rationale removed (the removals are listed in `experiments/P1-prereg-draft-2.md`). Every schedule compiler derives from this file.
+Fixed for P1. It is tupay's shared fault schedule format v2.2 with its version history and rationale removed. Every schedule compiler derives from this file.
 
 ## Shape
 ```yaml
@@ -62,4 +62,4 @@ A `pause` must outlast the grant's lifetime: the matching `resume` must be trigg
 ## Other rules
 - A schedule may not name an action the failure model does not contain; the compiler rejects it.
 - Nondeterminism the schedule leaves open (message order within a side, delay between trigger and action) is explored by TLC and sampled by the impl. A pass on one side and a failure on the other is a divergence, not a bug on either side.
-- **Schedules are files `testbed/schedules/<name>.yaml`.** A runner takes a schedule name and resolves it there. Before the cross-run, every instance's schedules are copied there, each name prefixed with its source.
+- **Schedules are files `testbed/schedules/<name>.yaml`.** A runner takes a schedule name and resolves it there. Before the cross-run, every instance's schedules are copied there. Each file name, and the `schedule:` field inside it, is prefixed with its source (for example `I3-model-`), so names stay unique.

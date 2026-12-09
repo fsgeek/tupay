@@ -2647,3 +2647,12 @@ Context at the start of this work: **262.6k (26%)** (Tony's `/context`), against
 
 Among the significant findings: §2 had drifted from the sources' wording and is restated; each author now writes a checker; `UNDETERMINED` is offered for every clause; the control format's history is stripped (each removal listed). **Not adopted, with reasons (draft 2, §12):** forcing a same-token schedule (that would be the steward pointing at the answer); the pause example (no attempt-level reading); E2 against AGENTS.md rule 6; AGENTS.md rule 4's wording.
 **Draft 2:** `experiments/P1-prereg-draft-2.md` (sha256 `0d3bd02374ea04b6…`). The inputs are revised in place; they are pre-freeze drafts, and their draft-1 state is commit `948ffa9`. `plugfest/schedule-format-core.md` is replaced by `plugfest/schedule-format-p1.md`. **Stop rule for the second review, fixed now:** its findings are disposed once, and the registration freezes.
+
+## 2026-12-08: P1 draft 3, the final text under the stop rule (HY4's review of draft 2: 13 findings, 5 blocking) (2026-12-09T03:41Z)
+**The review** (`experiments/P1/review-hy4-draft2/`; packet sha256 `debf3680f5bbf605`; US$0.18). Five blocking findings, all real. **Two were holes in this steward's own draft-2 fixes:** `Fault` was defined but never added to the event list, and the schedule-prefix rule contradicted itself. Three were new:
+- C1.4 could never FAIL from a trace. An `End` record was added.
+- Judge A could write a MATCH from the inputs alone. Judge B now checks that each cited reading or divergence, on its own, states or exhibits the gap.
+- X1's gap had a `causes` traversal, and P1's has none. P1 is now registered explicitly as testing the stronger, contract-level form.
+
+Also fixed: the control format named the prereg by path, and the predictions lacked probabilities. **Declared, not removed:** the role and language confound, the fixed rotation, build failure as a K1-against-K2 confound, and the verbatim inputs' references to M1, X1 and X3.
+**Draft 3:** `experiments/P1-prereg-draft-3.md` (sha256 `a6f7bb0b8f8f6583…`). Inputs revised in place (pre-freeze; voice scan, no hit). **Per the stop rule, no further review.** It is registered by a frozen commit after Tony's counsel read. A change his counsel prompts is an amendment, labelled counsel-informed. **P1 spend so far:** two reviews, about US$0.38.

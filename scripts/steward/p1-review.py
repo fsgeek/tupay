@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Outside-family adversarial review of P1's pre-registration draft and its two new inputs, before freezing.
-usage: p1-review.py <model-id> <out-dir>   (OPENROUTER_API_KEY in the environment; sent only in this one request)
+usage: [DRAFT=<path>] [CONTROL=<path>] p1-review.py <model-id> <out-dir>   (OPENROUTER_API_KEY in the environment; sent only in this one request)
 derives: steward practice "Read the inputs as an outsider would"; log 2026-12-08 "P1 ... draft 1".
 Packet: the draft, the encoding, the recipe, the control-format core, and the sources the draft makes claims about.
 The task names kinds of defect, never a suspected one. The reviewer has no tools."""
 import json, os, sys, hashlib, urllib.request, pathlib
 T = pathlib.Path('/home/tony/projects/tupay')
 model, out = sys.argv[1], pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True)
-files = [('the pre-registration draft under review', T / 'experiments/P1-prereg-draft-1.md'),
+files = [('the pre-registration draft under review', T / os.environ.get('DRAFT', 'experiments/P1-prereg-draft-1.md')),
          ('new input: the event encoding (authors receive it)', T / 'plugfest/encoding-v1.md'),
          ('new input: the recipe (every author receives it)', T / 'plugfest/recipe-v1.md'),
-         ('input: the control-format core (authors receive it)', T / 'plugfest/schedule-format-core.md'),
+         ('input: the control format (authors receive it)', T / os.environ.get('CONTROL', 'plugfest/schedule-format-core.md')),
          ('input: the contract (authors receive it)', T / 'contract/v1.md'),
          ('input: the failure model (authors receive it)', T / 'failure-model/v1.md'),
          ('input: AGENTS.md (authors receive it)', T / 'AGENTS.md'),

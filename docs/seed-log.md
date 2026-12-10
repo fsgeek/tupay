@@ -2656,3 +2656,24 @@ Among the significant findings: §2 had drifted from the sources' wording and is
 
 Also fixed: the control format named the prereg by path, and the predictions lacked probabilities. **Declared, not removed:** the role and language confound, the fixed rotation, build failure as a K1-against-K2 confound, and the verbatim inputs' references to M1, X1 and X3.
 **Draft 3:** `experiments/P1-prereg-draft-3.md` (sha256 `a6f7bb0b8f8f6583…`). Inputs revised in place (pre-freeze; voice scan, no hit). **Per the stop rule, no further review.** It is registered by a frozen commit after Tony's counsel read. A change his counsel prompts is an amendment, labelled counsel-informed. **P1 spend so far:** two reviews, about US$0.38.
+
+## 2026-12-10: P1 registered, with Amendment A (Tony's counsel read; counsel-informed, nothing has run) (2026-12-10T20:23Z)
+Context at the start of this work: **359.3k (36%)** (Tony's `/context`). A platform restart (Windows Update) came between sessions; the repository was unchanged.
+**Tony's counsel on draft 3:**
+- §2 was not understandable. "Can you explain to me what it's trying to say?"
+- §6 seems plausible.
+- §7's predictions do not map explicitly to anything measured, and "one benefit of an ambiguous mapping is it can be 'adjusted' post hoc."
+
+**Amendment A** (both points, counsel-informed):
+- **A1** restates §2 with a worked example. Two histories, one honest and one where `c1` is told the rejected write succeeded, produce **the same trace** under the contract's events, so C1.3 cannot be decided. The MATCH rule is restated against that example, with a stated non-match.
+- **A2** maps each of nine predictions to exactly one event, its computation and its source, and the Brier score covers all nine.
+
+**A steward error, caught before commit:** A2's first text miscounted the artifacts twice (P1-c's count, then "an instance has twenty"). Both were corrected. Tony's point applies to the steward too: the prediction table is where sloppiness becomes an adjustable result.
+**Registration:** `experiments/P1-prereg.md` (sha256 `73498644ee2446b4276f83b54ba49fcc9bd3f3ac0a05d62532df05f0e27c9a49`). Author files at freeze:
+- `contract/v1.md`: `1309e60970733614510687b6ddd5607a6e3b482f981fe0e639a3600bbcab7d5a`
+- `failure-model/v1.md`: `61c5eb7fc8b49563782e22f125adfb1ba0de7dcf7f2379ebbb7298c847452d83`
+- `plugfest/encoding-v1.md`: `b60962e4a990506a5eb51c5358aa4e19a3663cdfc7df08d60cc613b2373e747a`
+- `plugfest/schedule-format-p1.md`: `2848c7ea544933ccc4514f8c5fd2ea903a4b58d8a2988bad31b6dbc101814b4e`
+- `AGENTS.md`: `bd6d03c9b4535dcb11aea7740130e706d46cec1c4cbc5571459d6dca63f411f3`
+- `plugfest/recipe-v1.md`: `a5b79f5e20a6682c74e85bfc8dd4f4dbece1f512e8d0e62741899532a4e0b2dd`
+**Next:** ten history-free checkouts; `inputcheck.sh` and `sandbox-check.sh` on each; P1's builder pins checked; the key-usage read before the first launch (P1-e1).

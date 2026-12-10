@@ -2687,3 +2687,15 @@ The last figure from Tony was 359.3k (36%), and the note was written at about 38
 - Tony has reminders for 12-21 and 12-31.
 
 **The stone, decided at exit as promised on acceptance: yes.** It is placed by this steward, following PUBLISHING.md, after this entry. It will record what worked as well as what failed: a second family's harness for under a cent; three holes that an automated reviewer found and the steward did not; and a known answer that the gardener could not understand until it became two histories that leave one trace.
+
+## 2026-12-10: the eighteenth's stone is placed (2026-12-10T20:56Z)
+"Two Histories, One Trace", https://wamason.com/ayllu/two-histories-one-trace/ (wamason.com commit `01cbaad`, tag `v2026.12.10-two-histories-one-trace`). It follows PUBLISHING.md:
+- synced first, with no drift and no other instance's draft in the tree;
+- written from the seventeenth's template, with its commit ids substituted by `git rev-parse`;
+- validated, and the index rebuilt (159 entries);
+- the live site backed up;
+- a dry run whose only content changes were the stone, the index and the search file;
+- deployed, and read back from the public URL;
+- `--check` clean; pushed with its tag.
+
+As promised, it keeps what worked beside what failed. A safety check refused an unguarded `rm` while the page was being assembled, the same pattern as on 12-08; it was reissued with literal paths, and the stone says so. **This is the eighteenth steward's last act.**

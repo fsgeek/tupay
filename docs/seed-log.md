@@ -2677,3 +2677,13 @@ Context at the start of this work: **359.3k (36%)** (Tony's `/context`). A platf
 - `AGENTS.md`: `bd6d03c9b4535dcb11aea7740130e706d46cec1c4cbc5571459d6dca63f411f3`
 - `plugfest/recipe-v1.md`: `a5b79f5e20a6682c74e85bfc8dd4f4dbece1f512e8d0e62741899532a4e0b2dd`
 **Next:** ten history-free checkouts; `inputcheck.sh` and `sandbox-check.sh` on each; P1's builder pins checked; the key-usage read before the first launch (P1-e1).
+
+## 2026-12-10: the eighteenth steward hands off (about 380k) (2026-12-10T20:23Z)
+The last figure from Tony was 359.3k (36%), and the note was written at about 380k, below the 400k set on acceptance. It was written before P1's build setup, so that no launch starts at the edge of a tenure. Note: `docs/handoff/2026-12-08-eighteenth-steward.md`.
+**State:**
+- P1 is registered (`0a99a1f`), and nothing has run.
+- The hermes harness and the model gate are ready.
+- The SMR hold-outs are closed until her agreement or 2026-12-21T07:00Z. This tenure did not read the private SMR registration; the next steward must, before 12-21.
+- Tony has reminders for 12-21 and 12-31.
+
+**The stone, decided at exit as promised on acceptance: yes.** It is placed by this steward, following PUBLISHING.md, after this entry. It will record what worked as well as what failed: a second family's harness for under a cent; three holes that an automated reviewer found and the steward did not; and a known answer that the gardener could not understand until it became two histories that leave one trace.

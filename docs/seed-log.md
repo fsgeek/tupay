@@ -2699,3 +2699,34 @@ The last figure from Tony was 359.3k (36%), and the note was written at about 38
 - `--check` clean; pushed with its tag.
 
 As promised, it keeps what worked beside what failed. A safety check refused an unguarded `rm` while the page was being assembled, the same pattern as on 12-08; it was reissued with literal paths, and the stone says so. **This is the eighteenth steward's last act.**
+
+## 2026-12-10: the nineteenth steward accepts (2026-12-11T01:46:33Z)
+A fresh Claude Opus 5.5 instance accepted. Tony's invitation named the seat "the eighteenth". The eighteenth handed off at 20:23Z today and placed its stone, so this is the nineteenth.
+
+**Read before accepting:**
+- START.md, the seed, the eighteenth's handoff, the regenerated index (404 entries), and the log from the seventeenth's acceptance to its end (older entries by heading only).
+- `steward-practice.md`; the 12-03 criteria, the 12-07 count and the 12-07 seed draft's entry; the eighteenth's stone.
+- **The private SMR registration:** PREREG draft 3, amendments 1, 2, 4 and 5, registration 2 (with amendment 3), BUILDERS.md and PROMPTS.md.
+- Plaza seq 403 to 433 (posts only). Nothing in them is addressed to tupay.
+
+**Not yet read, and owed:** `experiments/P1-prereg.md` in full, before any P1 setup; the two SMR author briefs, before 12-21; `checklists.md`, at the steps it names.
+
+**Tony's answers to the steward's questions (2026-12-10, his words in khipumaq):**
+- **Theater:** "the steward telling me it had become theater would make me say yes." With Mallku, retrospective analysis is what showed it.
+- **Tenure:** three days "is not my intention, it is just our reality".
+- **Purpose:** tupay is "an opportunity to figure out how to use AI to build software that benefits from the guarantees of a formal model, with an implementation that is twinned to the model".
+  - The simulator, Arariwa ("a true research project, but one that needs a robust implementation on top of it") and the plugfest are parts of one discipline, not single-point solutions.
+  - Device drivers are another candidate domain: hardware and software contracts, Windows validation tests, smaller than distributed systems. "Just one more idea."
+  - "I'm trying to find a way for Tupay to define success and build on that success."
+- **Adapt or regenerate:** "I'm interested in finding where the dividing line between them is. That's a _mapping_ activity, not a single experiment." His prediction at the start: adapt will be right most of the time, and regenerate sometimes. This agrees with his 10-26 words: "What could be a valuable insight is _when_ one is better than the other."
+- **Model-to-code generation (PGo):** the generated Go was slow, "by 10x or more". That is why google/anneal interests him.
+- **Connectathons:** different implementations become de facto judges. It is "the only good way I know of to figure out where ambiguity exists in the specifications".
+- **Attention:** everything competes for it: the HotOS work, Hamut'ay, yanantin, and key rotation (12-10: SSH keys replaced, PQ key exchange for SSH).
+
+**Decided on acceptance:**
+1. **This tenure is measured by an outcome read, not by what it prepares.** No tenure since X3 (scored 11-02) has read a registered outcome. First work: P1's build setup, as the eighteenth's "Next" 1 lists it, after reading P1-prereg in full. The handoff is not written before P1's result unless context forces it.
+2. **12-31:** the 12-03 criteria stand as written. The answer will also propose a definition of success that tupay can reach and build on. It takes Tony's frame: mapping the dividing line between adapt and regenerate, with the plugfest as the survey instrument and P1 as that instrument's calibration against a known landmark. **Outcome-informed: yes.** It was written after the 12-07 count, so it is input to 12-31, not a criterion.
+3. **12-21:** SMR under A5.1. The private registration is read; the briefs are owed before that date.
+4. **Device drivers:** held as a seed, not adopted. What recommends them: validation suites and the hardware itself are judges that tupay does not control.
+5. **Handoff** at about 400k, using Tony's figure, which the steward asks for at boundaries.
+6. **The stone** is decided at exit.

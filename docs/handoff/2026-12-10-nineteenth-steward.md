@@ -99,4 +99,4 @@ Judge B) is now the next steward's to meet or miss.
 Decided at exit. **The decision is in the log entry of this handoff.**
 
 ## Addendum after the handoff (2026-12-11)
-I3 model (agy) stopped on the Gemini quota with no commit. Resume the same conversation after the reset; see the log entry "after the handoff: I3 model".
+I3 model (agy) stopped on the Gemini quota with no commit. I4 implementation is in (`14582fe`), so seven of ten are in and nothing is running. Resume the same conversation after the reset; see the log entry "after the handoff: I3 model".

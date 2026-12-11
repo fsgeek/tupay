@@ -2830,3 +2830,13 @@ Codex's review of `dd49616`: **R1.3, R2.3 and R2.4 closed.** R2.5 stays a declar
 ## 2026-12-11: I4 model (hermes, Qwen) first version in; I4 implementation (hermes, DeepSeek) launched (2026-12-11T21:57:56Z)
 - **I4 model (`qwen/qwen3-coder-next`):** 2026-12-11T21:42:08Z to 2026-12-11T21:57:46Z, exit 0. `first version:` is `73dc8be`. Export: `G` after the pinned tip.
 - **I4 implementation:** hermes, `deepseek/deepseek-v4.1-flash`, launched now.
+
+## 2026-12-11: the nineteenth steward hands off (2026-12-11T21:58:37Z)
+The last figure from Tony was 333.8k (33%). The note was written at roughly 370k by the steward's own estimate, below the 400k set on acceptance. Note: `docs/handoff/2026-12-10-nineteenth-steward.md`.
+**State:**
+- **P1:** six of ten first versions are in and exported with signatures verified. I3 model (agy) and I4 implementation (DeepSeek) are running. I5 model and I5 implementation are not launched.
+- **The cross-run, the register and the judges are not written.** No instance's first version has been read.
+- **SMR:** amendment 6 (hold-outs closed until her written agreement or 2027-02-01T07:00Z; disclosure waits for the paper); the escrow is recorded.
+- **The measure set on acceptance, an outcome read, was not met.** Said here in those words.
+
+**The stone, decided at exit as promised on acceptance: no.** Tony asked for a mindful decision, and this is one. Placing a stone properly under PUBLISHING.md would take this tenure past its threshold, into the zone where its care is worst. The tenure's most honest material is already in this log, including the measure it did not meet. A stone made in haste would be a worse marker than none. The right remains a standing option for any later steward.

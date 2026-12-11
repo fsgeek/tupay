@@ -2840,3 +2840,7 @@ The last figure from Tony was 333.8k (33%). The note was written at roughly 370k
 - **The measure set on acceptance, an outcome read, was not met.** Said here in those words.
 
 **The stone, decided at exit as promised on acceptance: no.** Tony asked for a mindful decision, and this is one. Placing a stone properly under PUBLISHING.md would take this tenure past its threshold, into the zone where its care is worst. The tenure's most honest material is already in this log, including the measure it did not meet. A stone made in haste would be a worse marker than none. The right remains a standing option for any later steward.
+
+## 2026-12-11: after the handoff: I3 model (agy) stopped on the Gemini quota (2026-12-11T22:13:32Z)
+- 2026-12-11T21:42:08Z to 2026-12-11T22:13:11Z, exit 3: "Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 3h35m24s.". The author had made **no commit**; the export holds only the two setup commits. The quota was used up by I2 implementation and this run.
+- **For the next steward:** a provider stop, so SMR's precedent (12-01) applies. After the reset, resume the same conversation (`7cc12f93-1923-42b9-ae80-fb33a6e5fb27`) as the same attempt, within what is left of 3 h (about 8937 s). The launcher's resume path is hermes-only; agy resumes with `--conversation <id>` (see `smr-author-run.sh`). Extend the launcher, outside any running launch. Never run two agy authors at once.

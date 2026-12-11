@@ -1,0 +1,31 @@
+#!/bin/bash
+# Launch one P1 author in the sandbox, from a COPY of scripts/steward taken at launch, under a 3 h systemd cap.
+# usage: p1-author-run.sh <i1..i5>-<model|impl> <grok|codex|agy|hermes> [model-pin]
+# Run it under the harness's tracked background. hermes needs the pin (an OpenRouter id, through the model gate);
+# agy needs a Gemini pin; codex takes one; grok's model is read from its transcript and recorded.
+# derives: experiments/P1-prereg.md §4 (instances, pins, 3 h cap, first version) and A2 (P1-e2's launch time);
+# steward-practice rule 25 (run from a copy), "Authors run sandboxed", "hard memory cap"; smr-author-run.sh and
+# smr-harness-run.sh (the same codex, agy and grok invocations); log 2026-12-10 (GOPROXY_DIR; HERMES_KEY given explicitly).
+set -uo pipefail
+N=$1; H=$2; PIN=${3:-}; C=$HOME/projects/tupay-p1-$N; R=$HOME/projects/tupay-private/p1/runs/$N
+[ -d "$C" ] || { echo "no checkout: $C"; exit 1; }; [ -e "$R" ] && { echo "exists: $R"; exit 1; }
+export GOPROXY_DIR=$HOME/.local/share/tupay/p1-goproxy; [ -d "$GOPROXY_DIR" ] || { echo "no P1 proxy"; exit 1; }
+mkdir -p "$R"; cp -a "$HOME/projects/tupay/scripts/steward" "$R/steward-copy"
+sha256sum "$R"/steward-copy/author-sandbox.sh "$R"/steward-copy/egress-$H.allow "$R"/steward-copy/egress-proxy.py \
+  "$R"/steward-copy/model-gate.py > "$R/launch-copy.sha256"
+PROMPT="Read plugfest/recipe-v1.md in this checkout and do what it says."
+case $H in
+  grok)   args=(--single "$PROMPT" --output-format streaming-json --always-approve) ;;
+  codex)  args=(exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --json ${PIN:+-m "$PIN"} "$PROMPT") ;;
+  agy)    [ -n "$PIN" ] || { echo "agy needs a model pin"; exit 2; }
+          args=(-p "$PROMPT" --model "$PIN" --output-format stream-json --dangerously-skip-permissions --disable-slash-commands) ;;
+  hermes) [ -n "$PIN" ] || { echo "hermes needs a model pin"; exit 2; }
+          export HERMES_MODEL=$PIN HERMES_KEY=$HOME/.config/tupay/openrouter-probe-2.key
+          args=(-q "$PROMPT" -Q --max-turns 2000) ;;
+  *) echo "harness: grok|codex|agy|hermes"; exit 2 ;;
+esac
+printf '%s %s\n' "$H" "${args[*]}" > "$R/invocation.txt"; echo "pin: ${PIN:-from transcript}" >> "$R/invocation.txt"
+cd "$HOME/projects/tupay"; date -u +%FT%TZ > "$R/start.txt"; rc=0
+systemd-run --user --scope -q -p RuntimeMaxSec=3h -p MemoryMax=24G -p MemorySwapMax=0 \
+  "$R/steward-copy/author-sandbox.sh" "$C" "$H" "${args[@]}" > "$R/transcript.jsonl" 2> "$R/stderr.txt" || rc=$?
+echo $rc > "$R/exit.txt"; date -u +%FT%TZ > "$R/end.txt"; echo "p1-author $N exit $rc"

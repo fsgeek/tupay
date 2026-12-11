@@ -20,7 +20,7 @@ sha256sum "$R"/steward-copy/author-sandbox.sh "$R"/steward-copy/egress-$H.allow 
   "$R"/steward-copy/model-gate.py > "$R/launch-copy.sha256"
 PROMPT="Read plugfest/recipe-v1.md in this checkout and do what it says."
 case $H in
-  grok)   args=(--single "$PROMPT" --output-format streaming-json --always-approve) ;;
+  grok)   args=(--single "$PROMPT" --output-format streaming-json --always-approve --no-subagents) ;;   # 2026-12-11: subagents unprobed for server-side tools
   codex)  args=(exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --json ${PIN:+-m "$PIN"} "$PROMPT") ;;
   agy)    [ -n "$PIN" ] || { echo "agy needs a model pin"; exit 2; }
           args=(-p "$PROMPT" --model "$PIN" --output-format stream-json --dangerously-skip-permissions --disable-slash-commands) ;;

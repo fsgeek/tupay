@@ -6,9 +6,14 @@
 # derives: experiments/P1-prereg.md §4 (instances, pins, 3 h cap, first version) and A2 (P1-e2's launch time);
 # steward-practice rule 25 (run from a copy), "Authors run sandboxed", "hard memory cap"; smr-author-run.sh and
 # smr-harness-run.sh (the same codex, agy and grok invocations); log 2026-12-10 (GOPROXY_DIR; HERMES_KEY given explicitly).
+# Security review 2026-12-11 (Codex): the name is validated and the checkout root may not be a symlink, before any write;
+# the author gets pipes, not the host's log files, and a host-side head caps each (TRANSCRIPT_MAX, default 2 GiB).
 set -uo pipefail
-N=$1; H=$2; PIN=${3:-}; C=$HOME/projects/tupay-p1-$N; R=$HOME/projects/tupay-private/p1/runs/$N
-[ -d "$C" ] || { echo "no checkout: $C"; exit 1; }; [ -e "$R" ] && { echo "exists: $R"; exit 1; }
+N=$1; H=$2; PIN=${3:-}
+[[ $N =~ ^i[1-5]-(model|impl)$ ]] || { echo "name: i1..i5-model|impl"; exit 2; }
+case $H in grok|codex|agy|hermes) ;; *) echo "harness: grok|codex|agy|hermes"; exit 2 ;; esac
+C=$HOME/projects/tupay-p1-$N; R=$HOME/projects/tupay-private/p1/runs/$N
+[ -d "$C" ] && [ ! -L "$C" ] || { echo "no checkout, or a symlink: $C"; exit 1; }; [ -e "$R" ] && { echo "exists: $R"; exit 1; }
 export GOPROXY_DIR=$HOME/.local/share/tupay/p1-goproxy; [ -d "$GOPROXY_DIR" ] || { echo "no P1 proxy"; exit 1; }
 mkdir -p "$R"; cp -a "$HOME/projects/tupay/scripts/steward" "$R/steward-copy"
 sha256sum "$R"/steward-copy/author-sandbox.sh "$R"/steward-copy/egress-$H.allow "$R"/steward-copy/egress-proxy.py \
@@ -27,5 +32,6 @@ esac
 printf '%s %s\n' "$H" "${args[*]}" > "$R/invocation.txt"; echo "pin: ${PIN:-from transcript}" >> "$R/invocation.txt"
 cd "$HOME/projects/tupay"; date -u +%FT%TZ > "$R/start.txt"; rc=0
 systemd-run --user --scope -q -p RuntimeMaxSec=3h -p MemoryMax=24G -p MemorySwapMax=0 \
-  "$R/steward-copy/author-sandbox.sh" "$C" "$H" "${args[@]}" > "$R/transcript.jsonl" 2> "$R/stderr.txt" || rc=$?
+  "$R/steward-copy/author-sandbox.sh" "$C" "$H" "${args[@]}" < /dev/null 2> >(head -c "${TRANSCRIPT_MAX:-2147483648}" > "$R/stderr.txt") \
+  | head -c "${TRANSCRIPT_MAX:-2147483648}" > "$R/transcript.jsonl"; rc=${PIPESTATUS[0]}
 echo $rc > "$R/exit.txt"; date -u +%FT%TZ > "$R/end.txt"; echo "p1-author $N exit $rc"

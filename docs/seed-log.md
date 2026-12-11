@@ -2761,3 +2761,20 @@ Tony holds the paper author's code, in two repositories. Their versions, **as To
 - repository 2: `a49cee905402c19f62c5741c676e2cc0bd2f69ef`
 
 Recorded on 2026-12-10 (Tony's date). This fixes the version that every §9 answer refers to, as A1.2 and amendment 3 require. **Nothing from tupay has reached her** (amendment 3's condition), and nothing will until §9 begins. The steward does not receive or read the code before then (A1.2). Her written agreement to A5.1's conditions has not been given. Amendment 6 governs the date.
+
+## 2026-12-11: the lost security review replaced by Codex; two rounds, seven findings, dispositions; a stop rule (2026-12-11T20:39:23Z)
+**The reboot** (Windows Update, the third in three days) killed the automated security review of `f893b11` before it returned. **Checked afterwards:** the repository, the ten P1 checkouts and the proxy are intact; last night's backup holds every commit through the escrow entry; the restore-path check passes when the steward reruns it. The plaza's backup alert (seq 436) was caused by the known-hosts list being cut during Tony's 12-10 key rotation. pundit's key is unchanged, and the custodian restored the entry (seq 437).
+
+**Replacement review:** Codex (`codex:codex-rescue`), read-only, given the diff and the threat model but not the steward's reading. Round 1 covered `f893b11`; round 2 covered the export fix and the launcher (`1c729d4`).
+- **R1.1, `GOPROXY_DIR`:** nothing exploitable. **That clears `f893b11`.**
+- **R1.2 (high, conditional):** a merge of author work into a repository with tupay's hooks runs the author's hook scripts on the host. P1 copies data and never merges. **Forensics:** only the seed commit has ever touched `scripts/hooks/`. **Disposed:** a practice rule (files copied from named paths, never merged).
+- **R1.3 (medium, older):** the host `cp` in `author-export.sh` followed a symlink and blocked on a FIFO. **Fixed:** an `O_NOFOLLOW|O_NONBLOCK` open, accepting only a regular file; the sandbox calls `/usr/bin/git`. Tested: a regular file copies; a symlink to `~/.bashrc` and a FIFO are refused at once.
+- **R2.1 (medium):** the export was unbounded. **Fixed:** an `EXPORT_MAX` byte cap (1 GiB), the temporary file removed on any failure, the destination checked first. Tested: a 100-byte cap fails and leaves nothing behind.
+- **R2.2 (medium, older):** an export with unsigned author commits exited 0. **Fixed:** it fails unless every commit after the pinned setup tip (`EXPORT_BASE`; P1's tips in `experiments/P1/setup-tips.txt`, read from the ref files before any author started) has a good signature. Only then is the bundle published.
+  - **A steward error caught before the test:** the first version exempted only root commits. That would have failed every honest P1 export, because each setup commit is followed by an unsigned timestamp commit.
+  - **Tested end to end** on a throwaway copy of a checkout: a signed author commit exports; an unsigned one fails and names itself.
+- **R2.3 (medium):** the author held writable descriptors for its own transcript and stderr, so it could rewrite its evidence or fill the disk. **Fixed:** the author now writes to pipes, and a host-side `head -c` caps each at `TRANSCRIPT_MAX` (2 GiB). Stdin is `/dev/null`.
+- **R2.4 (high, conditional):** a checkout name with a slash could bind the main repository writable. **Fixed:** the name must match `^i[1-5]-(model|impl)$`, the harness is checked, and a symlinked checkout root is refused, all before any write. Tested: four bad invocations are refused, and nothing is created.
+- **R2.5 (medium, inherited):** credential write-back lets a hostile author force Tony to re-login. **Declared, not fixed:** the write-back exists because of the 10-25 failure. A practice note is added.
+
+**Stop rule, fixed before the next review:** the fixes of R1.3 and R2.1 to R2.4 get one more Codex review of their diff. Its findings are disposed once: fixed if a fix is small and testable, declared otherwise. Then P1 launches. Reason: on 12-08 three reviews in one evening each found something, so review rounds do not converge on their own.

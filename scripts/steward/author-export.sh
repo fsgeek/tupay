@@ -6,7 +6,7 @@
 # The bundle is made inside the sandbox; the host only fetches from the bundle file into a fresh repository whose
 # config is the steward's, then verifies every commit's signature there.
 set -euo pipefail
-CO=$(realpath "$1"); H=$2; DEST=$3; AS=$(realpath "$4"); SD=$(dirname "$(realpath "$0")")
+CO=$(realpath "$1"); H=$2; DEST=$(realpath -m "$3"); AS=$(realpath "$4"); SD=$(dirname "$(realpath "$0")")
 B=$CO/.tupay-export.bundle
 echo '/usr/bin/git bundle create .tupay-export.bundle --branches' | PROBE=1 "$SD/author-sandbox.sh" "$CO" "$H" -s
 # The author controls what sits at $B: a symlink would make the host copy a file of Tony's, a FIFO would hang it

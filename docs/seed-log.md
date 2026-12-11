@@ -2786,3 +2786,8 @@ Codex's review of `dd49616`: **R1.3, R2.3 and R2.4 closed.** R2.5 stays a declar
 - **New, low** (a transcript cut at the cap looked complete): **fixed.** After the run, the launcher writes `truncated.txt` for any stream that reached `TRANSCRIPT_MAX`. **Tested** with a stand-in author writing 5000 bytes to each stream against a 1000-byte cap: both flagged. (The steward's first test was wrong, not the code: the cap was exported after the inner shell started.)
 
 **The stop rule is met. P1 may launch.**
+
+## 2026-12-11: P1-e1 baseline and the first launch (P1-e2) (2026-12-11T20:42:48Z)
+- **P1-e1 baseline**, read from OpenRouter's `/api/v1/key` for `openrouter-probe-2.key` immediately before the first launch: **usage=0.383498557 limit_remaining=19.616501443** (US$). P1-e1 is the difference between this and the reading after Judge B's marks, which must be under US$10.
+- **P1-e2 starts now:** the first two authors launch immediately after this entry. Each run's exact start time is in its `start.txt`, under private `p1/runs/`.
+- **First pair:** I1's model author (Grok; its model id is read from the transcript and recorded) and I1's implementation author (Codex, `-m gpt-6.2-sol`). Each runs through `p1-author-run.sh` under the harness's tracked background, with a 3 h cap and `GOPROXY_DIR` set. The tracked background is the watcher.

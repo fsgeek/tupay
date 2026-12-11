@@ -8,6 +8,9 @@
 # smr-harness-run.sh (the same codex, agy and grok invocations); log 2026-12-10 (GOPROXY_DIR; HERMES_KEY given explicitly).
 # Security review 2026-12-11 (Codex): the name is validated and the checkout root may not be a symlink, before any write;
 # the author gets pipes, not the host's log files, and a host-side head caps each (TRANSCRIPT_MAX, default 2 GiB).
+# Rule 25 for the launcher itself (2026-12-11: an edit while an agy run was executing broke its epilogue): the whole
+# body is one function, so bash parses all of it before running any of it.
+main() {
 set -uo pipefail
 N=$1; H=$2; PIN=${3:-}
 [[ $N =~ ^i[1-5]-(model|impl)$ ]] || { echo "name: i1..i5-model|impl"; exit 2; }
@@ -45,3 +48,5 @@ systemd-run --user --scope -q -p RuntimeMaxSec=${CAP:-10800} -p MemoryMax=24G -p
 wait; M=${TRANSCRIPT_MAX:-2147483648}   # third review: a stream cut at the cap must not look complete
 for f in transcript.jsonl stderr.txt; do [ "$(stat -c %s "$R/$f")" -ge "$M" ] && echo "$f truncated at $M bytes" >> "$R/truncated.txt"; done
 echo $rc > "$R/exit.txt"; date -u +%FT%TZ > "$R/end.txt"; echo "p1-author $N exit $rc"
+}
+main "$@"; exit $?

@@ -34,4 +34,6 @@ cd "$HOME/projects/tupay"; date -u +%FT%TZ > "$R/start.txt"; rc=0
 systemd-run --user --scope -q -p RuntimeMaxSec=3h -p MemoryMax=24G -p MemorySwapMax=0 \
   "$R/steward-copy/author-sandbox.sh" "$C" "$H" "${args[@]}" < /dev/null 2> >(head -c "${TRANSCRIPT_MAX:-2147483648}" > "$R/stderr.txt") \
   | head -c "${TRANSCRIPT_MAX:-2147483648}" > "$R/transcript.jsonl"; rc=${PIPESTATUS[0]}
+wait; M=${TRANSCRIPT_MAX:-2147483648}   # third review: a stream cut at the cap must not look complete
+for f in transcript.jsonl stderr.txt; do [ "$(stat -c %s "$R/$f")" -ge "$M" ] && echo "$f truncated at $M bytes" >> "$R/truncated.txt"; done
 echo $rc > "$R/exit.txt"; date -u +%FT%TZ > "$R/end.txt"; echo "p1-author $N exit $rc"

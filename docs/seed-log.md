@@ -2778,3 +2778,11 @@ Recorded on 2026-12-10 (Tony's date). This fixes the version that every §9 answ
 - **R2.5 (medium, inherited):** credential write-back lets a hostile author force Tony to re-login. **Declared, not fixed:** the write-back exists because of the 10-25 failure. A practice note is added.
 
 **Stop rule, fixed before the next review:** the fixes of R1.3 and R2.1 to R2.4 get one more Codex review of their diff. Its findings are disposed once: fixed if a fix is small and testable, declared otherwise. Then P1 launches. Reason: on 12-08 three reviews in one evening each found something, so review rounds do not converge on their own.
+
+## 2026-12-11: the final review round under the stop rule; disposed once (2026-12-11T20:42:31Z)
+Codex's review of `dd49616`: **R1.3, R2.3 and R2.4 closed.** R2.5 stays a declared residue. Disposed once, as the stop rule requires:
+- **R2.1 remainder** (git writes the bundle into the checkout before the cap; the fetch writes its own pack): **declared, not fixed.** An author can already fill the host disk during its run, because its writable checkout and home have no quota. The export adds no new capability. **The residue is the missing quota.**
+- **R2.2 remainder** (with `--all`, an unsigned commit on a tag went out in the bundle without passing the gate; an unset base exempted any root): **fixed.** The bundle now carries branches only, and `EXPORT_BASE` is required unless `EXPORT_ALLOW_ROOTS=1` is given explicitly. **Tested:** with an unsigned commit reachable only through a tag, the export passes and the bundle holds only `refs/heads/main`. With no base, the export fails before publishing.
+- **New, low** (a transcript cut at the cap looked complete): **fixed.** After the run, the launcher writes `truncated.txt` for any stream that reached `TRANSCRIPT_MAX`. **Tested** with a stand-in author writing 5000 bytes to each stream against a 1000-byte cap: both flagged. (The steward's first test was wrong, not the code: the cap was exported after the inner shell started.)
+
+**The stop rule is met. P1 may launch.**

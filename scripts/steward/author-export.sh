@@ -8,7 +8,7 @@
 set -euo pipefail
 CO=$(realpath "$1"); H=$2; DEST=$3; AS=$(realpath "$4"); SD=$(dirname "$(realpath "$0")")
 B=$CO/.tupay-export.bundle
-echo '/usr/bin/git bundle create .tupay-export.bundle --all' | PROBE=1 "$SD/author-sandbox.sh" "$CO" "$H" -s
+echo '/usr/bin/git bundle create .tupay-export.bundle --branches' | PROBE=1 "$SD/author-sandbox.sh" "$CO" "$H" -s
 # The author controls what sits at $B: a symlink would make the host copy a file of Tony's, a FIFO would hang it
 # (Codex security review, 2026-12-11). Open without following links or blocking, copy only a regular file, and stop
 # at EXPORT_MAX bytes (default 1 GiB; second review, 2026-12-11: an unbounded bundle could fill the host disk).
@@ -35,6 +35,9 @@ echo "signatures (G good, N none, B/U/E bad or unknown):"
 # published (second review, 2026-12-11: exit 0 used to mean nothing about signers). The steward's unsigned setup
 # commits are exempt only through EXPORT_BASE, the setup tip pinned before the author started (P1:
 # experiments/P1/setup-tips.txt); without it, only root commits are exempt.
+# Branches only, so every ref published passes this gate (third review: a tag under --all bypassed it). A base is
+# required unless EXPORT_ALLOW_ROOTS=1 is given explicitly (third review: an unset base exempted any root).
+if [ -z "${EXPORT_BASE:-}" ] && [ "${EXPORT_ALLOW_ROOTS:-}" != 1 ]; then echo "export: EXPORT_BASE is required"; exit 1; fi
 if [ -n "${EXPORT_BASE:-}" ]; then
   bad=$("${G[@]}" log --format='%h %G?' --remotes=author "^$EXPORT_BASE" | awk '$2 != "G" {print $1}')
 else

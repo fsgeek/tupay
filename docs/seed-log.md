@@ -2754,3 +2754,10 @@ Private `prereg/AMENDMENT-6.md` (c288d72, sha256 `ba6eeb40867c5a4479a2bc16008eed
 - **A6.1:** A5.1's date, 2026-12-21T07:00Z, becomes **2027-02-01T07:00Z**. The rest of A5.1 stands: her agreement or the date, whichever comes first; agreement makes Q2 exploratory; the date makes it NOT_RUN for her, permanently. **Cost, stated:** Q1, Q1′ and A5.3 wait too, because running an artifact on a hold-out opens them. P1 does not depend on SMR, and the 12-03 criteria already say that a 12-31 with no Q2 is not, by itself, a reason to stop.
 - **A6.2:** §12's 2027-01-31 becomes "within 30 days after the paper is publicly available". Until then, nothing that quotes, paraphrases or describes the paper is published. §12 had been written without a presentation date.
 - **A6.3:** a private family matter named in the private copy is redacted to "a family emergency" when §12 publishes the file. This entry already uses that wording.
+
+## 2026-12-10: SMR escrow: her code's version, recorded by Tony (A1.2, amendment 3) (2026-12-11T02:38:18Z)
+Tony holds the paper author's code, in two repositories. Their versions, **as Tony sent them in this session** (relayed, not computed by the steward, which has neither the code nor its location):
+- repository 1: `aa73392aa951037826158bd1d90ae340da997401`
+- repository 2: `a49cee905402c19f62c5741c676e2cc0bd2f69ef`
+
+Recorded on 2026-12-10 (Tony's date). This fixes the version that every §9 answer refers to, as A1.2 and amendment 3 require. **Nothing from tupay has reached her** (amendment 3's condition), and nothing will until §9 begins. The steward does not receive or read the code before then (A1.2). Her written agreement to A5.1's conditions has not been given. Amendment 6 governs the date.

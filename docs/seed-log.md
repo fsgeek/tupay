@@ -2806,3 +2806,7 @@ Codex's review of `dd49616`: **R1.3, R2.3 and R2.4 closed.** R2.5 stays a declar
 - **I1 implementation (Codex, `gpt-6.2-sol`):** 2026-12-11T20:42:53Z to 2026-12-11T20:52:15Z, exit 0. `first version:` is `40d2d0b`. Export (private `p1/exports/i1-impl`): every author commit after the pinned setup tip has a good signature (`G`), and only the two setup commits are unsigned. No truncation flag.
 - **A defect in `author-export.sh`, found on its first real use, no cost:** a relative destination failed, because `git -C "$DEST"` resolves the bundle path from the destination. The export failed closed and published nothing. **Fixed:** `DEST` is made absolute with `realpath -m`. This is a path fix that changes no trust decision, so it is used without a further review (the steward's judgement, stated).
 - **I2 model (Codex) launched now,** into the slot I1's implementation left. Two authors run at once, as §4 requires.
+
+## 2026-12-11: I2 model (Codex) first version in; exported; I2 implementation (agy) launched (2026-12-11T21:01:30Z)
+- **I2 model (Codex, `gpt-6.2-sol`):** 2026-12-11T20:52:47Z to 2026-12-11T21:01:19Z, exit 0. `first version:` is `083da1f`. Export: every author commit after the pinned tip is `G`. No truncation.
+- **I2 implementation:** agy, `--model gemini-4-carbon-high` (the pin SMR registered in A1.1 as the most capable Gemini tier agy serves; read here at launch, as §4 requires).

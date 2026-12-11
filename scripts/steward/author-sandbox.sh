@@ -1,6 +1,6 @@
 #!/bin/bash
 # Run an author's harness in a bubblewrap sandbox that sees only its checkout, the toolchains, and the harness's own
-# credential. usage: [PROBE=1] [EGRESS=<allowlist>|--learn] [EXTRA_RO=<path>] author-sandbox.sh <checkout> <codex|grok|agy|hermes> [harness args...]
+# credential. usage: [PROBE=1] [EGRESS=<allowlist>|--learn] [EXTRA_RO=<path>] [GOPROXY_DIR=<dir>] author-sandbox.sh <checkout> <codex|grok|agy|hermes> [harness args...]
 # derives: AGENTS.md rule 4; docs/steward-practice.md "Author isolation"; log 2026-10-22 "what reaches an author's harness"
 # Two separate guards. Configuration: HOME is a per-author directory, so none of Tony's Claude, Codex or Grok
 # configuration (MCP servers, plugins, hooks, memories, history) loads. Access: only the paths bound below exist
@@ -50,7 +50,8 @@ args=(--unshare-net --unshare-pid --unshare-ipc --unshare-uts --die-with-parent 
   --ro-bind "$U/projects/tlaplus/tla2tools.jar" "$U/projects/tlaplus/tla2tools.jar"
   --ro-bind "$MAIN/.venv" "$MAIN/.venv" --ro-bind "$U/.local/share/uv/python" "$U/.local/share/uv/python"
   --ro-bind "$U/.local/bin/uv" "$U/.local/bin/uv"
-  --ro-bind "$U/go/pkg/mod/cache/download" /opt/gomodcache
+  --ro-bind "${GOPROXY_DIR:-$U/go/pkg/mod/cache/download}" /opt/gomodcache
+  ${GOPROXY_DIR:+--setenv GOTOOLCHAIN local}   # a round's own proxy pins the toolchain too (P1: Go 1.22, log 2026-12-10)
   --bind "$CO" "$CO" --chdir "$CO"
   ${EXTRA_RO:+--ro-bind "$EXTRA_RO" "$EXTRA_RO"}   # steward's mutation of the check only: plant one forbidden path
   --bind "$SOCKDIR" /run/egress --ro-bind "$SD/sandbox-relay.py" /opt/sandbox-relay.py

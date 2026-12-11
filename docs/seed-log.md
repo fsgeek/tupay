@@ -2730,3 +2730,20 @@ A fresh Claude Opus 5.5 instance accepted. Tony's invitation named the seat "the
 4. **Device drivers:** held as a seed, not adopted. What recommends them: validation suites and the hardware itself are judges that tupay does not control.
 5. **Handoff** at about 400k, using Tony's figure, which the steward asks for at boundaries.
 6. **The stone** is decided at exit.
+
+## 2026-12-10: P1 setup: ten checkouts pass; the Go module cache could not serve the recipe; a P1 proxy, awaiting security review (2026-12-11T02:10:48Z)
+Context at the start of this work: **154.5k (15%)** (Tony's `/context`).
+- **Checkouts:** `scripts/steward/p1-checkout.sh` builds each from §3's six files, after checking every one against the sha256 registered at freeze (a mismatch aborts). Each checkout also gets `ROLE`, `testbed/schedules/.gitkeep` and the OTS hooks. The hooks and `.gitkeep` are infrastructure, as in every round since M1, not author inputs. Ten history-free checkouts, p1-i1-model to p1-i5-impl, have manifests in `experiments/P1/manifests/` (13 files each, including the setup commit's stamp). Each author has its own signing key, with the public halves in `experiments/P1/authors_allowed_signers`.
+- **Checks:** `inputcheck.sh` with each author's `HARNESS` passed on all ten: sandbox PASS, OK. Mutation pair, run once: `EXTRA_RO=~/.ssh` FAIL and `EGRESS=--learn` FAIL. The gate's own mutation also ran (a key-shaped string planted in a hermes author's home): FAIL, then a clean recheck PASS.
+- **Finding, before any launch (no cost):** the recipe promises Go 1.22 with hashicorp/raft, `go.etcd.io/raft/v3` and `yaml.v3` offline. In the sandbox, a plain `go get` of the three failed:
+  - hashicorp/raft's latest listed version, v1.8.0, was not cached, and it needs Go 1.25;
+  - etcd raft v3.6.0 needs Go 1.23, and the toolchain switch fails offline.
+
+  Every implementation author would have hit this, and a grantor with no consensus library breaks the recipe's "no new protocol". M1's implementation declares Go 1.23.0 and etcd raft v3.6.0, so the cache has served later toolchains before, but it does not now.
+- **Decided (steward; outcome-uninformed, nothing has run):** P1 gets its own read-only module proxy, holding the newest versions that build under Go 1.22: hashicorp/raft **v1.7.3**, etcd raft **v3.6.0-alpha.0** (a pre-release, the only v3 release needing at most Go 1.22) and yaml.v3 **v3.0.1**, with their dependencies and test dependencies. Each `list` file names only versions whose zips are present. It is installed at `~/.local/share/tupay/p1-goproxy` (read-only), and its manifest of 85 module zips is `experiments/P1/goproxy-manifest.txt`.
+  - `author-sandbox.sh` takes `GOPROXY_DIR`. When it is set, that directory is bound at `/opt/gomodcache` in place of the shared cache, and `GOTOOLCHAIN=local` is set, so "Go 1.22" is literally true. With it unset, the sandbox is unchanged.
+  - **Verified inside the sandbox:** a plain `go get` of the three resolves to those versions, `go build` passes, and `go version` is go1.22.4. All five implementation checkouts pass `sandbox-check.sh` with it.
+  - **Declared:** P1's implementation authors get older library versions than M1's (and an etcd pre-release). This is a property of the environment, not a change to any input.
+- **Per the 12-08 rule, no author launches until the automated security review of this commit is back and answered.**
+- **For the launch:** `HERMES_KEY` must be given explicitly (`~/.config/tupay/openrouter-probe-2.key`), because `author-sandbox.sh` still defaults to the key that expired on 12-10. `GOPROXY_DIR` is set for every P1 author.
+- **SMR, noted for the amendment owed before 12-21:** Tony reports (12-10) that the paper is presented at FAST in February. §12 publishes the steward's records, including judge packets that quote the paper by section, by 2027-01-31. That could put her unpublished work in public before she presents it. The amendment will move the hold-out date (her circumstances) and the disclosure date to after the paper is public. Both changes are outcome-uninformed.

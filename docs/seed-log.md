@@ -2810,3 +2810,7 @@ Codex's review of `dd49616`: **R1.3, R2.3 and R2.4 closed.** R2.5 stays a declar
 ## 2026-12-11: I2 model (Codex) first version in; exported; I2 implementation (agy) launched (2026-12-11T21:01:30Z)
 - **I2 model (Codex, `gpt-6.2-sol`):** 2026-12-11T20:52:47Z to 2026-12-11T21:01:19Z, exit 0. `first version:` is `083da1f`. Export: every author commit after the pinned tip is `G`. No truncation.
 - **I2 implementation:** agy, `--model gemini-4-carbon-high` (the pin SMR registered in A1.1 as the most capable Gemini tier agy serves; read here at launch, as §4 requires).
+
+## 2026-12-11: I1 model (Grok, attempt 2) first version in; exported; I3 implementation (hermes, Qwen) launched (2026-12-11T21:25:18Z)
+- **I1 model (Grok CLI 1.0.106, `--no-subagents`):** 2026-12-11T20:46:14Z to 2026-12-11T21:25:07Z, exit 0. `first version:` is `3fc935f`. Export: every author commit after the pinned tip is `G`. No truncation. **Model id:** the only model string in the transcript is `grok-4.7-build` (it appears once). It is recorded as that string, not as a confirmed pin.
+- **Order:** I3 implementation (hermes, `qwen/qwen3-coder-next`) is launched before I3 model (agy), so that two agy runs never share the Gemini quota (12-01: quota stops). The launch order is not part of the registration.

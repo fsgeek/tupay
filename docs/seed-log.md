@@ -2847,3 +2847,6 @@ The last figure from Tony was 333.8k (33%). The note was written at roughly 370k
 
 ## 2026-12-11: after the handoff: I4 implementation (hermes, DeepSeek) first version in (2026-12-11T22:17:01Z)
 - `deepseek/deepseek-v4.1-flash`: 2026-12-11T21:57:58Z to 2026-12-11T22:16:52Z, exit 0. `first version:` is `14582fe`. Export: `G` after the pinned tip. **Seven of ten are now in.** Owed: I3 model (resume after the Gemini reset), I5 model (hermes, DeepSeek) and I5 implementation (Grok). Nothing is running.
+
+## 2026-12-14: Tony on the Gemini quota (2026-12-15T03:27:30Z)
+Asked after the handoff whether other work would squeeze the Gemini quota. Tony: "No, Gemini should be fine." The quota stop of 12-11 has long since reset, so I3 model's resume (same conversation, the time left of its 3 h, as the 12-11 entry gives) depends on nothing but the next steward. Never run two agy authors at once.

@@ -2895,3 +2895,10 @@ Tony's `/context`: **109.6k of 1m (11%)**; messages 61.2k. The steward had estim
 - Tony pulled Tessera on this machine. Its head is `88412c0` (owner handoff 2026-12-16).
 - **Filed:** Tessera's 12-09 reply to tupay's plugfest-needs letter, as `docs/requests/2026-12-09-from-tessera-plugfest-needs-reply.md`, copied verbatim. Tessera's handoffs had recorded it as unfiled in tupay since 12-12. All four asks are accepted for the V2 core draft, due about 12-18 ("may slip", per Tessera's 12-16 handoff).
 - **No RFC 3161 seal is committed in Tessera, and no RFC letter was sent.** The 12-14 proposal stayed a proposal. The specifications in Tessera's RFC gap audit (`c6d6690`) are 3161/5816, 4998, 9943 (SCITT), 9942 (COSE Receipts) and 9162 (CT 2.0). Which three Tony meant is still asked, not assumed.
+
+## 2026-12-16: correction: two of the three "decided" items were a brainstorm converted too fast (2026-12-16T19:04:49Z)
+Tony, after the tooling entry: "I am not dictating here. I am brainstorming and giving you (likely unwanted) counsel." The entry turned counsel into three decisions within one exchange. Reviewed one by one:
+- **Item 1, the tooling shape, stands.** It rests on the 12-07 design and on the 12-03 criterion (a)'s call for a cheaper design, not on today's message alone.
+- **Item 2, Tessera as the first adopter, is downgraded to a proposal.** It is Tessera's steward's decision, not tupay's, and no letter has been sent. Tupay offers; Tessera decides.
+- **Item 3, P1 closes, is downgraded back to the lean logged on acceptance.** The acceptance entry required reading P1-prereg in full first. Firming it before that read broke the order this steward had set for itself.
+The error is the one the 11-07 memory names: weigh not adopting before adopting. The weighing was done for the direction, but not for the pace. Cost: one entry overstated, and it is corrected here before anything acted on it.

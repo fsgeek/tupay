@@ -3004,3 +3004,7 @@ The automated review of `235a7d1`: a name right after an encoded newline still p
 - `plugfest/tools/run-all.sh` runs the stages from a copy taken at launch, each sweep and checker under its own 24 GB cap. It stops if a tree is missing or a stage fails, so no register is ever written over part of the data. Tested on the toy instances, both failures included.
 - The toolchains work inside the sandbox with no network (Go 1.22.4 with raft and yaml, TLC, uv with pyyaml, Python, loopback), checked on a toy project.
 - **Fixed before the run:** sweeps run two at a time, for memory, and checkers three at a time.
+
+## 2026-12-18: P1: I3 model (Gemini) resumed as the same attempt, the last author (2026-12-18T21:09:47Z)
+- Started 2026-12-18T21:09:01Z, conversation `7cc12f93-1923-42b9-ae80-fb33a6e5fb27`, `gemini-4-carbon-high`, cap 8937 s.
+- The automated review of `87b936f` (the launcher) found nothing. **For the next steward: a clean review sends no notice.** It is recorded only in `~/.claude/security/log.txt` ("Commit review: no security issues found"), so waiting for a message would wait forever.

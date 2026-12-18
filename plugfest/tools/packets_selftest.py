@@ -34,7 +34,7 @@ def checks(K):
             parties.append({"id": pid, "instance": inst, "role": role, "family": "Grok" if pid == "I1-model" else pid, "tree": str(t)})
         cl = []
         for i, (a, b, cross) in enumerate([("I1-model", "I2-impl", True), ("I1-impl", "I2-model", False), ("I1-impl", "I1-model", True)]):
-            (d / f"out/traces/I1-impl/t{i}.jsonl").write_text(f"TRACE{i} by Grok\n")
+            (d / f"out/traces/I1-impl/t{i}.jsonl").write_text('{"v": "TRACE%d by Grok and \\u0047rok"}\n' % i)
             cl.append({"clause": "C1.3", "checkers": [a, b], "cross_family": cross, "example": {"trace": f"t{i}", "impl": "I1-impl",
                        "schedule": "I1-impl-x", "seed": 1, "verdicts": {a: ["PASS", ""], b: ["FAIL", f"Grok says {i}"]}}})
         (d / "out/register.json").write_text(json.dumps({"clusters": cl}))
@@ -52,7 +52,7 @@ def checks(K):
             "readings: every one found, split, none lost": sorted(w for w in EXPECT for r in rs if w in r) == EXPECT and len(rs) == 8,
             "readings: nothing from outside the section": not any(w in r for r in rs for w in ("LIMITATION", "OTHER")),
             "readings: an instance with none is named": k["no_readings_found"] == ["I2-impl"],
-            "packet A: no identity": not any(w in pa for w in ("Grok", "I1", "I2", "model/check")),
+            "packet A: no identity": not any(w in pa for w in ("Grok", "u0047", "I1", "I2", "model/check")),
             "packet A: not told the known answer": "KNOWN-ANSWER-CANARY" not in pa and "INPUT-TEXT" in pa,
             "packet A: every reading, cluster and trace": all(re.search(rf"^BEGIN \w+ {i}\b", pa, re.M) for i in [*k["R"], *k["D"]]) and all(f"TRACE{n}" in pa for n in range(3)),
             "packets: an author cannot forge a block": all(len(set(re.findall(r"^(?:BEGIN|END) (\w+)", p, re.M))) == 1 and "never an" in p for p in (pa, pb, pc))
@@ -78,6 +78,7 @@ MUTANTS = [
     ("the section runs to the end of the file", "readings: nothing from outside the section", lambda K: swap(K, "section", lambda f: lambda t: t if f(t) else None)),
     ("identities are left in", "packet A: no identity", lambda K: setattr(K, "redact", lambda c, t: t)),
     ("traces are not redacted", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: (c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text())),
+    ("escapes are not decoded before redaction", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: K.redact(c, (c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text()))),
     ("block marks are predictable", "packets: an author cannot forge a block", lambda K: setattr(K, "blocks", lambda items: [f"never an BEGIN\nBEGIN x {l}\n{t}\nEND x" for l, t in items])),
     ("Judge A is given the rule", "packet A: not told the known answer", lambda K: swap(K, "packet_a", lambda f: lambda c, k: f(c, k) + Path(c["match_rule"]).read_text())),
     ("items stay in party order", "key: shuffled, not in party order", lambda K: setattr(K, "random", type("N", (), {"Random": lambda s: type("M", (), {"shuffle": lambda self, x: None})()}))),

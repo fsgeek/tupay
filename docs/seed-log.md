@@ -2985,3 +2985,6 @@ The automated review of `86b4817` found three points:
 3. **Parser differences.** Lone surrogates and integers over 64 bits now make a trace invalid. The review asked for a limit of 2^53. **Declined:** the encoding says integer, and a nanosecond clock is a fair `grantor_term` above that limit, so the rule would have discarded traces the encoding admits.
 Both self-tests pass (engine: 12 checks, 10 mutants; packets: 15 checks, 12 mutants). Still before any instance is read or run.
 **The letter to Tessera** (`docs/requests/2026-12-18-to-tessera-rfc-plugfest-offer.md`, `4b5449d`) offers the RFC work after P1 is scored, and asks Tessera's steward to hold the errata as the sealed answer key. Tony carries it.
+
+## 2026-12-18: third review of the plugfest tools: an escaped name passed the redaction; fixed (2026-12-18T20:37:11Z)
+The automated review of `cf71301`: a family name written with JSON escapes in a trace would have reached a judge unredacted. Traces are now decoded and written out again before identities are removed, with a mutant for it (13 for the packets). Still before any instance is read or run.

@@ -2992,3 +2992,8 @@ The automated review of `cf71301`: a family name written with JSON escapes in a 
 ## 2026-12-18: fourth review: redaction now works on decoded strings; where this stops (2026-12-18T20:38:01Z)
 The automated review of `235a7d1`: a name right after an encoded newline still passed. Every decoded string and key is now redacted on its own, with a mutant (14 for the packets).
 **Declared residue:** the redaction is for builders who name themselves in passing. It does not stop one that sets out to be recognised (look-alike letters, hints, a distinctive style). Builders are not told that names are removed, and gain nothing by evading it. Further findings of that kind are logged against this residue, not chased.
+
+## 2026-12-18: P1: I5 model (hermes, DeepSeek) first version in; the launcher can resume agy; nine of ten in (2026-12-18T21:07:05Z)
+- `deepseek/deepseek-v4.1-flash`: 2026-12-18T19:50:07Z to 2026-12-18T21:06:16Z, exit 0. `first version:` is `2e0231d`. Export: every author commit after the pinned tip is `G`. Not read beyond commit subjects.
+- **Launcher:** `RESUME` now takes an agy conversation id as well, with the prompt SMR used for a quota stop. Edited with nothing running. Tested in a fake home with `systemd-run` replaced by a stub: the resume passes `--conversation`, a cap of 8937 s and the pin; another harness, a malformed id, a cap over 3 h and a reused run name are each refused; a plain agy run is unchanged.
+- **I3 model** has 8937 s left of its 3 h. It is resumed when the automated review of this commit is back and answered.

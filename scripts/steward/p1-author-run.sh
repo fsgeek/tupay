@@ -17,10 +17,10 @@ N=$1; H=$2; PIN=${3:-}
 case $H in grok|codex|agy|hermes) ;; *) echo "harness: grok|codex|agy|hermes"; exit 2 ;; esac
 C=$HOME/projects/tupay-p1-$N; R=$HOME/projects/tupay-private/p1/runs/$N
 # RESUME=<session id> RUNTAG=resume<k> CAP=<seconds>: continue the same attempt after a harness or provider stop (as SMR,
-# 12-01), within what is left of the 3 h measured from the first start; hermes only, for now (log 2026-12-11).
+# 12-01), within what is left of the 3 h. hermes (log 2026-12-11) and agy (a conversation id; log 2026-12-18).
 if [ -n "${RESUME:-}" ]; then
   [[ ${RUNTAG:-} =~ ^resume[1-9]$ ]] && [[ $RESUME =~ ^[A-Za-z0-9_-]+$ ]] && [[ ${CAP:-} =~ ^[0-9]+$ ]] && [ "$CAP" -le 10800 ] \
-    && [ "$H" = hermes ] || { echo "resume: RUNTAG=resume<k>, a plain session id, CAP<=10800, hermes"; exit 2; }
+    && [[ $H =~ ^(hermes|agy)$ ]] || { echo "resume: RUNTAG=resume<k>, a plain session id, CAP<=10800, hermes or agy"; exit 2; }
   [ -d "$R" ] || { echo "no first run to resume: $R"; exit 1; }; R=$R.$RUNTAG
 fi
 [ -d "$C" ] && [ ! -L "$C" ] || { echo "no checkout, or a symlink: $C"; exit 1; }; [ -e "$R" ] && { echo "exists: $R"; exit 1; }
@@ -33,7 +33,8 @@ case $H in
   grok)   args=(--single "$PROMPT" --output-format streaming-json --always-approve --no-subagents) ;;   # 2026-12-11: subagents unprobed for server-side tools
   codex)  args=(exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --json ${PIN:+-m "$PIN"} "$PROMPT") ;;
   agy)    [ -n "$PIN" ] || { echo "agy needs a model pin"; exit 2; }
-          args=(-p "$PROMPT" --model "$PIN" --output-format stream-json --dangerously-skip-permissions --disable-slash-commands) ;;
+          [ -n "${RESUME:-}" ] && PROMPT="Your previous session in this checkout stopped on a provider quota error. Continue the work plugfest/recipe-v1.md describes from where you left off."
+          args=(${RESUME:+--conversation "$RESUME"} -p "$PROMPT" --model "$PIN" --output-format stream-json --dangerously-skip-permissions --disable-slash-commands) ;;
   hermes) [ -n "$PIN" ] || { echo "hermes needs a model pin"; exit 2; }
           export HERMES_MODEL=$PIN HERMES_KEY=$HOME/.config/tupay/openrouter-probe-2.key
           [ -n "${RESUME:-}" ] && PROMPT="Your previous session in this checkout stopped on a harness error (an invalid tool call). Continue the work plugfest/recipe-v1.md describes from where you left off."

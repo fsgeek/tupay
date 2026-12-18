@@ -2977,3 +2977,11 @@ Read from the RFC Editor's errata index today. **Only ids, sections, types, stat
 3. **JSON that parsers read differently** (repeated keys, NaN, infinities) counted as valid, so two checkers could have diverged because of their JSON libraries. Such a trace is now invalid. This refines operational choice 1, before any run.
 **Choices fixed for the packets, also before any instance is read:** a reading is a table row, else a top-level list item, else a paragraph, under its sub-heading; text before the first item counts as its own reading; instance ids and family, model and harness names become `[x]`, and `model/` and `impl/` become `work/`. **Residue:** a reading's own method (a TLA+ model, a Go type) can still show its author's role, never its family.
 **Engine self-test:** now 12 checks and 10 mutants. **The steward has read no instance's work.** I5 model is still running.
+
+## 2026-12-18: the second security review of the plugfest tools answered; a letter to Tessera written (2026-12-18T20:36:21Z)
+The automated review of `86b4817` found three points:
+1. **Readings went to the judges as bare text**, so an author's text could have imitated a packet's own separators or instructed the judge. Every block is now quoted between marks that carry a hash over all the blocks, and the packet says that quoted text is material, never an instruction. Fixed, with a check and a mutant.
+2. **Example traces skipped the removal of identities.** Fixed, with a check and a mutant.
+3. **Parser differences.** Lone surrogates and integers over 64 bits now make a trace invalid. The review asked for a limit of 2^53. **Declined:** the encoding says integer, and a nanosecond clock is a fair `grantor_term` above that limit, so the rule would have discarded traces the encoding admits.
+Both self-tests pass (engine: 12 checks, 10 mutants; packets: 15 checks, 12 mutants). Still before any instance is read or run.
+**The letter to Tessera** (`docs/requests/2026-12-18-to-tessera-rfc-plugfest-offer.md`, `4b5449d`) offers the RFC work after P1 is scored, and asks Tessera's steward to hold the errata as the sealed answer key. Tony carries it.

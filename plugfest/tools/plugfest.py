@@ -173,7 +173,8 @@ TYPES = {"int": lambda v: type(v) is int, "number": lambda v: type(v) in (int, f
 
 
 def strict(line):
-    """JSON that every parser reads the same way: UTF-8, no repeated key, no NaN or infinity. Otherwise two checkers
+    """JSON that every parser reads the same way: UTF-8, no repeated key, NaN, infinity, lone surrogate, or integer over
+    64 bits (not 53: the encoding says integer, and a nanosecond clock is a fair grantor_term). Otherwise two checkers
     could differ because of their JSON libraries, and the register would blame the contract."""
     def pairs(ps):
         if len({k for k, _ in ps}) != len(ps): raise ValueError("repeated key")
@@ -182,8 +183,13 @@ def strict(line):
         v = float(x)
         if v in (float("inf"), float("-inf")): raise ValueError("not finite")
         return v
+    def whole(x):
+        if not -2**63 <= int(x) < 2**63: raise ValueError("over 64 bits")
+        return int(x)
     def const(x): raise ValueError(x)
-    return json.loads(line.decode("utf-8"), object_pairs_hook=pairs, parse_constant=const, parse_float=number)
+    v = json.loads(line.decode("utf-8"), object_pairs_hook=pairs, parse_constant=const, parse_float=number, parse_int=whole)
+    json.dumps(v, ensure_ascii=False).encode("utf-8")     # a lone surrogate, at any depth, raises UnicodeEncodeError
+    return v
 
 
 def invalid(data, enc):

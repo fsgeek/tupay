@@ -81,7 +81,7 @@ def checks(P, port):
             "sandbox: no network": ("I1-impl", 1, "valid") in st and not any(r["impl"] == "I1-impl" and r["status"] != "valid" for r in rows),
             "validity: a boolean token is invalid": {r["status"] for r in rows if r["impl"] == "I2-impl" and r["seed"] == 2} == {"invalid"},
             "validity: JSON that parsers could read differently is invalid": P.invalid(GOOD.encode(), c["enc"]) is None and all(P.invalid(x.encode(), c["enc"])
-                for x in (GOOD.replace('"seq":1', '"seq":1,"seq":2'), GRANT % "NaN", GRANT % "1e999")) and P.invalid((GRANT % "1.5").encode(), c["enc"]) is None,
+                for x in (GOOD.replace('"seq":1', '"seq":1,"seq":2'), GRANT % "NaN", GRANT % "1e999", GRANT % "9223372036854775808", GOOD.replace('"k"}', '"\\ud800"}'))) and P.invalid((GRANT % "1.5").encode(), c["enc"]) is None and P.invalid((GRANT % "1797000000000000000").encode(), c["enc"]) is None,
             "sweep: a hung run is stopped, not counted as valid": {r["status"] for r in rows if r["impl"] == "I3-impl" and r["seed"] == 2} == {"no trace"},
             "checkers: every checker answers in the grammar, and sees no identity": not reg["checker_failures"] and not reg["checker_says_invalid"],
             "register: exactly the planted clusters": keys == want,

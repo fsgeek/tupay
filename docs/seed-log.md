@@ -2935,3 +2935,8 @@ Read: `experiments/P1-prereg.md` in full, Amendment A included. No P1 artifact h
 
 ## 2026-12-17: correction: a typed time (2026-12-17T18:17:47Z)
 The rotation entry says the unit passed "at 11:17 local". That time was typed from journal output, not substituted in the writing command, against the clock rule. The pass itself stands. The journal holds the record: `journalctl --user -u <the restore-path unit> --since 2026-12-17`.
+
+## 2026-12-18: P1: the I5 pair launched; Tony's counsel on what tupay sells (2026-12-18T19:50:20Z)
+- **Launched** with the launcher unchanged: I5 model (hermes, `deepseek/deepseek-v4.1-flash`), started 2026-12-18T19:50:07Z, and I5 implementation (Grok), started 2026-12-18T19:50:08Z. I3 model's resume needs an agy resume path in the launcher, edited only when nothing is running.
+- **Tony's counsel (his words in khipumaq):** tupay itself probably is not the service that earns money yet; systems tupay can build may be. The record of what was done, success or failure, is kept, and customers who want only validation will go elsewhere, "which I think is exactly what we want".
+- **Steward's answer, given before that:** a possible service is showing a specification's owner where independent builders read it differently, with a concrete example of each. P1 tests whether the method can do that. Not decided.

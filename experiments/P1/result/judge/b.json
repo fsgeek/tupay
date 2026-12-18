@@ -1,0 +1,122 @@
+[
+ {
+  "id": "A1",
+  "mark": "NO MATCH",
+  "reason": "Concerns token ordering across producers: \"there is no cross-process clock and grantor_term is only defined as an incarnation identifier\"; nothing about tying acks or storage decisions to writes."
+ },
+ {
+  "id": "A2",
+  "mark": "NO MATCH",
+  "reason": "About duplicate Grant records: \"whether identical Grant records are duplicate observations of one grant and should be coalesced, or are two grants carrying the same token\"; no acknowledgement/decision-to-write pairing."
+ },
+ {
+  "id": "A3",
+  "mark": "NO MATCH",
+  "reason": "About event production identity: \"The inputs do not expressly identify which process records Grant\"; not about which write an ack or decision belongs to."
+ },
+ {
+  "id": "A4",
+  "mark": "NO MATCH",
+  "reason": "About C1.2 initialization: \"No initial fence value or initial token starting point is specified\"; no correlation issue for C1.3."
+ },
+ {
+  "id": "A5",
+  "mark": "NO MATCH",
+  "reason": "About C1.2 rejection semantics: \"The phrase 'accepts ... only if' supplies no rejection rule\"; not about tying decisions to writes."
+ },
+ {
+  "id": "A6",
+  "mark": "NO MATCH",
+  "reason": "About ledger-record ordering across replicas: \"the inputs provide no cross-process replay order or continuity rule\"; a C1.2 ordering issue, not a C1.3 pairing issue."
+ },
+ {
+  "id": "A7",
+  "mark": "MATCH",
+  "reason": "States the events cannot tie acks/decisions to writes and a pairing must be assumed: \"The records carry no write or transport identifier. For one attempt, one accept and two accepted acks, the inputs do not say whether duplicate receipts may share the same attempt and acceptance, or whether every ack must consume an unused preceding WriteAttempt and a distinct WriteAccept under counting or injective matching.\""
+ },
+ {
+  "id": "A8",
+  "mark": "MATCH",
+  "reason": "Says the accept cannot be tied to a write and a matching must be assumed: \"WriteAccept lacks client and value. Even with one attempt, accept and success ack, the accepting operation and its precedence may be unobservable. The inputs do not say whether a key/token match suffices for PASS ... or what causal matching is required.\""
+ },
+ {
+  "id": "A9",
+  "mark": "NO MATCH",
+  "reason": "About C1.4 Request/Grant matching: \"Request and Grant carry no request identifier\"; not about acknowledgements or storage decisions."
+ },
+ {
+  "id": "A10",
+  "mark": "NO MATCH",
+  "reason": "About finite-trace liveness verdicts: \"Finite-trace liveness verdicts are not defined\"; no C1.3 pairing issue."
+ },
+ {
+  "id": "A11",
+  "mark": "NO MATCH",
+  "reason": "About fault topology reconstruction: \"resolution of grantor, holder or non-grantor when the fault fired may be unrecoverable\"; unrelated to write/ack correlation."
+ },
+ {
+  "id": "A12",
+  "mark": "NO MATCH",
+  "reason": "About vacuous antecedents: \"some readings treat the conditional clause as vacuously PASS; others return UNDETERMINED\"; not about tying acks to writes."
+ },
+ {
+  "id": "A13",
+  "mark": "NO MATCH",
+  "reason": "About duration evidence: \"No duration, clock or interval evidence is encoded\"; a timing premise issue, not a pairing issue."
+ },
+ {
+  "id": "A14",
+  "mark": "NO MATCH",
+  "reason": "About the grant path: \"the inputs do not say whether a correct grant path may or must consult storage\"; no C1.3 correlation claim."
+ },
+ {
+  "id": "A15",
+  "mark": "NO MATCH",
+  "reason": "About lease exclusivity: \"Whether such a Grant proves expiry, and whether a clock or one-live-lease model is required, remains unresolved\"; not about write/ack pairing."
+ },
+ {
+  "id": "A16",
+  "mark": "NO MATCH",
+  "reason": "About pause semantics: \"Builders variously buffer traffic until resume, treat the client as disconnected, and freeze only its local clock\"; this concerns which messages appear (timing), not which write an ack belongs to."
+ },
+ {
+  "id": "A17",
+  "mark": "NO MATCH",
+  "reason": "About stale-token history: \"The client's 'most recent' superseded token presupposes history whose retention is unspecified\"; no acknowledgement/decision pairing."
+ },
+ {
+  "id": "A18",
+  "mark": "NO MATCH",
+  "reason": "About message loss timing: \"does not explicitly settle messages already in flight at activation or whether loss is judged at send, activation or delivery\"; not about tying decisions to writes."
+ },
+ {
+  "id": "A19",
+  "mark": "NO MATCH",
+  "reason": "About pre-crash message fate: \"Restarting with durable state 'and nothing else' does not define the fate of messages sent before a crash\"; a delivery/lifecycle issue, not a write-to-ack correlation issue."
+ },
+ {
+  "id": "A20",
+  "mark": "NO MATCH",
+  "reason": "About trigger validity: \"Fault is expressly not a service event, yet T1 mentions the predecessor's Fault\"; unrelated to C1.3 pairing."
+ },
+ {
+  "id": "A21",
+  "mark": "NO MATCH",
+  "reason": "About compile-time rejection: \"'Before any Grant can have occurred' is not a precise static test\"; no write/ack correlation."
+ },
+ {
+  "id": "A22",
+  "mark": "NO MATCH",
+  "reason": "About the event bound: \"The schedule format never defines which records count toward the event bound\"; not about pairing acks to writes."
+ },
+ {
+  "id": "A23",
+  "mark": "NO MATCH",
+  "reason": "About encoding validity: \"The INVALID rule does not explicitly classify duplicate, gapped or reset seq values\"; no C1.3 correlation claim."
+ },
+ {
+  "id": "A24",
+  "mark": "NO MATCH",
+  "reason": "About key naming: \"V1 says there is exactly one key but never normatively fixes its string\"; unrelated to acknowledgement/decision pairing."
+ }
+]

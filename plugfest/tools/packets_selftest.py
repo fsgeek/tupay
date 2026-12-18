@@ -67,6 +67,8 @@ def checks(K):
             "score: a missing mark is named": K.score(c, k, a, b[:1], [])["unmarked"] != [] and s("SUPPORTS", "SUPPORTS")["unmarked"] == [],
             "take: a wrong mark or a double mark is refused": refuses(K.take, '[{"id":"A1","mark":"MAYBE","reason":""}]', "b")
                 and refuses(K.take, '[{"id":"A1","mark":"MATCH","reason":""},{"id":"A1","mark":"NO MATCH","reason":""}]', "b")
+                and refuses(K.take, '[{"id":"A1","cite":"R1","mark":"NOT_SUPPORTS","reason":""}]', "c")
+                and K.take('[{"id":"A1","cite":"R1","mark":"DOES_NOT","reason":""}]', "c")[0]["mark"] == "DOES NOT"
                 and K.take('ok: [{"id":"A1","mark":"MATCH","reason":""}]', "b")[0]["mark"] == "MATCH",
         }
 

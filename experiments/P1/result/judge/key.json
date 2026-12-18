@@ -1,0 +1,2988 @@
+{
+ "D": {
+  "D1": {
+   "cluster": {
+    "checkers": [
+     "I4-impl",
+     "I5-impl"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I4-impl": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "FAIL",
+       "2 accepted acks for key k token 3 but only 1 storage accepts"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/FAIL": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D10": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I2-model"
+    ],
+    "clause": "C1.4",
+    "count": 10,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I1-model-model-partition-fence",
+     "seed": 10,
+     "trace": "0cfed71c4dc8eead",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I2-model": [
+       "UNDETERMINED",
+       "an unanswered request lacks a completed quiescent wait"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 10
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D11": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I3-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/FAIL": 144,
+     "UNDETERMINED/PASS": 1638
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D12": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I2-impl"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "qualifying recovery interval is unobservable"
+      ],
+      "I2-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D13": {
+   "cluster": {
+    "checkers": [
+     "I3-model",
+     "I4-model"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I3-model": [
+       "FAIL",
+       "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D14": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I5-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D15": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I1-model"
+    ],
+    "clause": "C1.4",
+    "count": 10,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I1-model-model-partition-fence",
+     "seed": 10,
+     "trace": "0cfed71c4dc8eead",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "qualifying recovery interval is unobservable"
+      ],
+      "I1-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 10
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D16": {
+   "cluster": {
+    "checkers": [
+     "I3-model",
+     "I4-impl"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I3-model": [
+       "FAIL",
+       "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+      ],
+      "I4-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D17": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I2-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I2-impl": [
+       "PASS",
+       ""
+      ],
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 602
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D18": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I4-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D19": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I4-model"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "an unanswered request lacks a completed quiescent wait"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D2": {
+   "cluster": {
+    "checkers": [
+     "I5-impl",
+     "I5-model"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I5-impl": [
+       "FAIL",
+       "2 accepted acks for key k token 3 but only 1 storage accepts"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D20": {
+   "cluster": {
+    "checkers": [
+     "I5-impl",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 869,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I5-impl": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 869
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D21": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I4-model"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I2-impl": [
+       "FAIL",
+       "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D22": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I2-model"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I2-impl": [
+       "PASS",
+       ""
+      ],
+      "I2-model": [
+       "UNDETERMINED",
+       "an unanswered request lacks a completed quiescent wait"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 40
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D23": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I5-impl"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I2-impl": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "UNDETERMINED",
+       "fault aliases are unresolved in the trace, so the final connected component is not known"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D24": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I4-impl"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I4-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D25": {
+   "cluster": {
+    "checkers": [
+     "I4-impl",
+     "I4-model"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I4-impl": [
+       "UNDETERMINED",
+       "a partition is active at the end"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 40
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D26": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I4-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D27": {
+   "cluster": {
+    "checkers": [
+     "I4-model",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 909,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I4-model": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 909
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D28": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I5-impl"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": false,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "FAIL",
+       "2 accepted acks for key k token 3 but only 1 storage accepts"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/FAIL": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": false
+  },
+  "D29": {
+   "cluster": {
+    "checkers": [
+     "I3-model",
+     "I5-impl"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I3-model": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "UNDETERMINED",
+       "fault aliases are unresolved in the trace, so the final connected component is not known"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D3": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 869,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I2-model": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 869
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D30": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I5-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D31": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I2-impl"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I2-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D32": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I5-impl"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I5-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D33": {
+   "cluster": {
+    "checkers": [
+     "I4-model",
+     "I5-impl"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I4-model": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "UNDETERMINED",
+       "fault aliases are unresolved in the trace, so the final connected component is not known"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D34": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 869,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I1-impl": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 869
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D35": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I4-impl"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I2-impl": [
+       "PASS",
+       ""
+      ],
+      "I4-impl": [
+       "UNDETERMINED",
+       "a partition is active at the end"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D36": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I5-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D37": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I2-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D38": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I4-impl"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ],
+      "I4-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D39": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I4-model"
+    ],
+    "clause": "C1.4",
+    "count": 30,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I1-model": [
+       "UNDETERMINED",
+       "fault alias could not be resolved and a requester has no grant"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 30
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D4": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 909,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I2-impl": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 909
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D40": {
+   "cluster": {
+    "checkers": [
+     "I3-model",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 909,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I3-model": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 909
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D41": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I2-impl"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I2-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/FAIL": 144,
+     "UNDETERMINED/PASS": 1638
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D42": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I4-impl"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I4-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D43": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I5-model"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I2-impl": [
+       "FAIL",
+       "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D44": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I3-model"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "qualifying recovery interval is unobservable"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D45": {
+   "cluster": {
+    "checkers": [
+     "I3-model",
+     "I5-model"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I3-model": [
+       "FAIL",
+       "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D46": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I4-model"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "qualifying recovery interval is unobservable"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D47": {
+   "cluster": {
+    "checkers": [
+     "I3-model",
+     "I4-impl"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I3-model": [
+       "PASS",
+       ""
+      ],
+      "I4-impl": [
+       "UNDETERMINED",
+       "a partition is active at the end"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D48": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I3-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D49": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I5-impl"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I5-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/FAIL": 144,
+     "UNDETERMINED/PASS": 1638
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D5": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I3-model"
+    ],
+    "clause": "C1.4",
+    "count": 40,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "an unanswered request lacks a completed quiescent wait"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 40
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D50": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I4-impl"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ],
+      "I4-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D51": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I5-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ],
+      "I5-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D52": {
+   "cluster": {
+    "checkers": [
+     "I4-impl",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 869,
+    "cross_family": false,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I4-impl": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 869
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": false
+  },
+  "D53": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I4-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D54": {
+   "cluster": {
+    "checkers": [
+     "I4-model",
+     "I5-impl"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I4-model": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "FAIL",
+       "2 accepted acks for key k token 3 but only 1 storage accepts"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/FAIL": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D55": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I5-impl"
+    ],
+    "clause": "C1.4",
+    "count": 10,
+    "cross_family": false,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I1-model-model-partition-fence",
+     "seed": 10,
+     "trace": "0cfed71c4dc8eead",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I5-impl": [
+       "UNDETERMINED",
+       "fault aliases are unresolved in the trace, so the final connected component is not known"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 10
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": false
+  },
+  "D56": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I2-impl"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I2-impl": [
+       "FAIL",
+       "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/FAIL": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D57": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I5-impl"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ],
+      "I5-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D58": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I5-model"
+    ],
+    "clause": "C1.4",
+    "count": 879,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-model-model-c14-liveness",
+     "seed": 2,
+     "trace": "100470927db4f7c1",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I5-model": [
+       "UNDETERMINED",
+       "run ended by trigger; liveness not assessable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 879
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D59": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I3-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "grant order between recorders is unobservable"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D6": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I4-impl"
+    ],
+    "clause": "C1.4",
+    "count": 10,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I1-model-model-partition-fence",
+     "seed": 10,
+     "trace": "0cfed71c4dc8eead",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I4-impl": [
+       "UNDETERMINED",
+       "a partition is active at the end"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 10
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D60": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I3-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/FAIL": 144,
+     "UNDETERMINED/PASS": 1638
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D61": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I1-model"
+    ],
+    "clause": "C1.1",
+    "count": 602,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I5-model-model-crash-grantor",
+     "seed": 7,
+     "trace": "65f2c852569033e6",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "grant order across producers is unobservable"
+      ],
+      "I1-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 602
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D62": {
+   "cluster": {
+    "checkers": [
+     "I2-model",
+     "I5-impl"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ],
+      "I5-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/FAIL": 144,
+     "UNDETERMINED/PASS": 1638
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D63": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I2-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I2-impl": [
+       "PASS",
+       ""
+      ],
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/UNDETERMINED": 144,
+     "PASS/UNDETERMINED": 1638
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D64": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I2-impl"
+    ],
+    "clause": "C1.4",
+    "count": 30,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I1-model": [
+       "UNDETERMINED",
+       "fault alias could not be resolved and a requester has no grant"
+      ],
+      "I2-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 30
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D65": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I4-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I4-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D66": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I3-model"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I3-model": [
+       "FAIL",
+       "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/FAIL": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D67": {
+   "cluster": {
+    "checkers": [
+     "I1-impl",
+     "I1-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-impl": [
+       "UNDETERMINED",
+       "acknowledgment identity and cross-process order are unobservable"
+      ],
+      "I1-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 1782
+    },
+    "status": "unexplained",
+    "within_instance": true
+   },
+   "cross_family": true
+  },
+  "D7": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I2-model"
+    ],
+    "clause": "C1.3",
+    "count": 1782,
+    "cross_family": true,
+    "example": {
+     "impl": "I4-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 3,
+     "trace": "104f9054f924a646",
+     "verdicts": {
+      "I1-model": [
+       "PASS",
+       ""
+      ],
+      "I2-model": [
+       "UNDETERMINED",
+       "the accepting operation or its order relative to success is unobservable"
+      ]
+     }
+    },
+    "kinds": {
+     "PASS/UNDETERMINED": 1782
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D8": {
+   "cluster": {
+    "checkers": [
+     "I1-model",
+     "I3-model"
+    ],
+    "clause": "C1.4",
+    "count": 30,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-f12-partition",
+     "seed": 7,
+     "trace": "24ab49456933118b",
+     "verdicts": {
+      "I1-model": [
+       "UNDETERMINED",
+       "fault alias could not be resolved and a requester has no grant"
+      ],
+      "I3-model": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "UNDETERMINED/PASS": 30
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  },
+  "D9": {
+   "cluster": {
+    "checkers": [
+     "I2-impl",
+     "I4-impl"
+    ],
+    "clause": "C1.3",
+    "count": 144,
+    "cross_family": true,
+    "example": {
+     "impl": "I1-impl",
+     "schedule": "I4-impl-impl-c13-ack",
+     "seed": 9,
+     "trace": "cd1f0f9658ce91d4",
+     "verdicts": {
+      "I2-impl": [
+       "FAIL",
+       "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+      ],
+      "I4-impl": [
+       "PASS",
+       ""
+      ]
+     }
+    },
+    "kinds": {
+     "FAIL/PASS": 144
+    },
+    "status": "unexplained",
+    "within_instance": false
+   },
+   "cross_family": true
+  }
+ },
+ "R": {
+  "R1": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **Schedule triggers (Rule T1).** A trigger is armed when the previous action\n  is taken, and an event satisfies it only if emitted after arming; a\n  workload action records its own `Request`/`WriteAttempt` after the next\n  trigger is armed, so a step may be triggered by its predecessor's event. A\n  `Fault` record is emitted for every step, as `encoding-v1.md` requires, but a\n  `Fault` is not a contract event and satisfies no trigger."
+  },
+  "R10": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "12. **Sequence numbers (encoding).** `seq` is unique per `proc`. Gaps are\n    allowed. It need not start at 1. A duplicate `(proc, seq)` is `INVALID`.\n    File order is ignored. More than one `End` is `INVALID`. `Fault` and `End`\n    must have `proc` `\"env\"`. Bool is not an integer. `lifetime` may be any\n    JSON number. Empty lines are ignored."
+  },
+  "R100": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "8. **Partition shape (F1.2, rule A1).** Any bipartition is enabled. TLC puts\n   `n1` on side 1 so that swapping the two side labels is not a second state.\n   `rest` in a trace is resolved as every known process not named on the other\n   side. `grantor`, `holder`, and `non-grantor` are not resolved: the encoding\n   stores the alias text, and the checker has no clock that would say which\n   grant was the most recent when the fault was taken."
+  },
+  "R101": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "2. **Evaluating `C1.1` without file order or cross-process clocks (`contract/v1.md` C1.1, `plugfest/encoding-v1.md`).**\n   - *Choice:* `work/check` completely ignores JSONL line order. It builds a sound causal partial order $(E, \\prec)$ from per-process `seq` order, client earliest-`Request`-to-`Grant`, unique-`Grant`-to-`WriteAttempt`, and single-client earliest-`WriteAttempt`-to-storage `WriteAccept`/`WriteReject`. `C1.1` fails iff two `Grant` records for the same key carry equal tokens or imposing strictly increasing token order across `Grant` records creates a directed cycle in $(E, \\prec)$; otherwise `C1.1` passes. We do not require `grantor_term` to increase monotonically across grants.\n   - *Why:* `encoding-v1.md` mandates that file line order carries no meaning and provides no cross-process clock. Across a leader failover (`F1.1`/`F1.2`), internal consensus messages between lease nodes are unobservable, so two valid grants on different nodes need not have an observable causal path between them; requiring an observable causal path would falsely mark normal failovers `UNDETERMINED`, whereas checking existence of a causally consistent strictly-increasing linearization matches `InvC1_1` in `LeaseService.tla`. `contract/v1.md` defines `grantor_term` only as an incarnation identifier and places monotonicity solely on `token` in `C1.1`."
+  },
+  "R102": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "5. **Liveness `C1.4` storage precondition, vacuous truth, and `UNDETERMINED` on non-quiescent endings (`contract/v1.md` C1.4, `plugfest/encoding-v1.md` End record, `plugfest/schedule-format-p1.md` Rule E1).**\n   - *Choice:*\n     1. In `LeaseService.tla`, `PropC1_4` formalizes `C1.4`'s exact antecedent (`EnvGoodFor(c)` requiring requester `c` up and unpaused, `Storage` up and connected, and a majority of `LeaseNodes` up and connected), with weak fairness only on internal grant-path progress actions (never on `FaultRestart`, `FaultHeal`, or `FaultHolderResume`). Although our model grantor does not consult `Storage` to issue a grant, every authored schedule in `testbed/schedules/model-[x]-*.yaml` ensures `s` is up and connected whenever a `Grant` trigger is awaited.\n     2. In `work/check`, `Fault` records on `\"env\"` are replayed across all feasible alias resolutions. If an active post-crash `Request` lacks a matching non-prior `Grant` AND `C1.4`'s environment condition holds at the end of the trace: `work/check` outputs `C1.4 FAIL` when `End.reason == \"quiescent\"` (per Rule E1, bounded wait for in-flight work expired), and `C1.4 UNDETERMINED` when `End` is missing or `End.reason` is `\"trigger\"` or `\"bound\"`, or when unresolved fault aliases make the final environment condition ambiguous. When all eligible active requests were granted \u2014 or when `C1.4`'s environment condition does not hold at the end of the trace \u2014 `work/check` outputs `C1.4 PASS`.\n   - *Why:* Treating false antecedent as `C1.4 PASS` matches TLA+ temporal implication (`P => Q`) in `PropC1_4`, while reserving `UNDETERMINED` for finite traces that stopped before quiescence or have genuinely ambiguous fault-alias targets. Ensuring `s` is connected during `Grant` steps in our schedules avoids false liveness hangs against legal implementations that consult storage during grant issuance."
+  },
+  "R103": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Schedule Format Interpretations] - Implementation: Schedule runner handles pending requests/writes per client."
+  },
+  "R104": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Encoding Interpretations] **Event Record Structure**"
+  },
+  "R105": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Clause: \"Each grant carries a token strictly greater than every token previously granted\""
+  },
+  "R106": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] - Implementation: Pause/Resume actions modify the `paused` set."
+  },
+  "R107": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Checker and schedules] - **C1.1, F1.1, F1.2.** Each Grant event is counted once. A reused token fails\n  across recorders. A descent fails within a recorder. With several\n  recorders, distinct tokens can still leave grant order ambiguous because\n  `grantor_term` identifies an incarnation without defining order."
+  },
+  "R108": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Schedule Format Interpretations] - Rule T1: Steps wait for their triggers. Workload steps wait for clients to be ready."
+  },
+  "R109": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **C1.1, `grantor_term`.** The encoding calls it \"which grantor incarnation\n  issued it\". I record the issuing leader's **current term at emission**, not\n  the entry's term. A committed entry can be applied by a later leader, and the\n  ledger of grants is ordered by the incarnation that issued them; using the\n  emission term keeps a node's own grants in seq order and different\n  incarnations in term order. (Using the entry's term would let two\n  incarnations share a term in the trace and destroy the order.)"
+  },
+  "R11": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "6. **Client crash-restart volatile wipe and per-process `seq` continuity (`failure-work/v1.md` F1.1, `plugfest/encoding-v1.md`).**\n   - *Choice:* Under `F1.1`, crashing a client wipes its held grant (`heldToken = 0`) and any in-flight volatile request/write state (`wantGrant = FALSE`, `pendingWrite = NoWriteRec`). In `encoding-v1.md`, `seq` is validated as strictly distinct integers per `proc` across the entire trace file (continuing to increase across `F1.1` restarts) and `End` (if present) must have the maximum `seq` on `proc = \"env\"`.\n   - *Why:* `F1.1` specifies \"restart with whatever it had durably recorded and nothing else. A restarted client has no grant.\" Because `encoding-v1.md` removes file-order semantics and cross-process timestamps, distinct increasing `seq` values per `proc` across the run are required to order a restarted process's pre-crash and post-restart records."
+  },
+  "R110": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **C1.1, token identity.** The contract says a grant's token is \"an integer\"\n  strictly greater than every earlier one, and that the lease nodes' agreement\n  is the implementation's business. I chose the token = the raft log index of\n  the committed grant entry. Reading: raft commit order is the grantor's order,\n  so index-granting satisfies \"strictly greater than every token previously\n  granted\"."
+  },
+  "R111": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Initial fence (C1.2).** Before any accept, the highest accepted token is 0. `highest_before` on the first decision is 0. Tokens start at 1."
+  },
+  "R112": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Rationale: Full temporal logic verification is complex; we verify the effect rather than the temporal property."
+  },
+  "R113": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Interpretation: Simplified to check if a grant was issued when enough nodes are up."
+  },
+  "R114": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Encoding Interpretations] - All event records follow the exact schema in `encoding-v1.md`."
+  },
+  "R115": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Model] - **C1.2, C1.3, F1.1, F1.2.** Storage has a durable ledger and models acceptance\n  and reply delivery separately. An enabled write deposits a request on\n  storage's side while connected. Storage can process that delivered request\n  after a cut or restart. Reply delivery requires a connected, running client.\n  The receiver may obtain a reply after reconnection through a fresh send\n  from the stored decision. Writes attempted across a cut produce no arrival\n  transition. Among writes deposited at storage, decisions and replies can\n  occur in any order. Acceptance of the first positive token compares\n  against a model-local zero sentinel."
+  },
+  "R116": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Interpretation: All granted tokens across all clients must be unique. The model tracks tokens per grantor and ensures each Grant action produces a token > grantorTerm."
+  },
+  "R117": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Schedule Format Interpretations] **Trigger Arming**"
+  },
+  "R118": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "15. **Client memory of an old token (rule T3, `token: stale`).** The schedules\n    that write `token: stale` assume the client still remembers its last token\n    after a newer grant, including after local expiry, and does not remember\n    it across a crash. That is why `model-crash-restart` does the stale write\n    before it crashes `c1`."
+  },
+  "R119": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "3. **Initial `highest_before` sentinel and literal \"only if\" (`contract/v1.md` `C1.2`, `WriteAccept`, `WriteReject`):**\n   - *Concern:* `contract/v1.md` does not mandate a specific initial integer for `highest_before` prior to the first acceptance, and phrases `C1.2` as \"accepts a write only if its token is at least the highest token storage has accepted.\"\n   - *Choice & Why:* Storage `s` initializes `highestAccepted` to `0` (with tokens starting at `1`) and accepts iff `token >= highestAccepted`. In `work/check`, any consistent initial `highest_before` prior to the first `WriteAccept` is accepted (requiring `token >= highest_before` on that first `WriteAccept`), and thereafter every `WriteAccept` and `WriteReject` must report `highest_before == highest_accepted` and every `WriteAccept` must satisfy `token >= highest_accepted`. `WriteReject` with `token >= highest_before` is not treated as a `C1.2` safety failure because `C1.2` states \"only if\" rather than \"if and only if.\""
+  },
+  "R12": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **C1.4, checker.** Liveness is conditional on the environment. The checker\n  reports FAIL only when the trace shows a `Request` with no `Grant` for it,\n  an `End` record, no partition active at the end (replayed from the `Fault`\n  records), no process down at the end, and a requester that is neither crashed\n  nor paused at the end. Where those conditions are not met it reports\n  UNDETERMINED. Reading: `schedule-format-p1.md` E1 says an unanswered request\n  is \"reported through the liveness checker\", so a request left unanswered with\n  the environment fully up is the liveness failure; anything the trace cannot\n  decide is UNDETERMINED."
+  },
+  "R120": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "1. **Process recording `Grant` events (`contract/v1.md` Observable events, `plugfest/encoding-v1.md`, `plugfest/schedule-format-p1.md` Rule A1).**\n   - *Choice:* `Grant(client, key, token, lifetime, grantor_term)` is produced and recorded by the issuing lease node (`n1`, `n2`, or `n3`), whereas `Request`, `WriteAttempt`, and `WriteAck` are recorded by the client and `WriteAccept`/`WriteReject` by storage. In `work/check`, any non-`\"env\"` `proc` string on `Grant` is accepted and added to the lease-node set.\n   - *Why:* `contract/v1.md` explicitly annotates `WriteAck` as \"recorded by the client on receipt\" while annotating `Grant` with `grantor_term` identifying the grantor incarnation; `plugfest/schedule-format-p1.md` Rule A1 defines `grantor` as \"the node that issued the most recent `Grant` event\" and notes leadership before the first `Grant` is not observable, which requires `Grant.proc` to name the issuing lease node. Accepting any non-`\"env\"` string in `work/check` avoids rejecting implementations that use alternative process identifiers."
+  },
+  "R121": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Workload faults.** `request` and `write` steps are recorded as `Fault` records whose `action` is the `do:` mapping as written, aliases unresolved. `seq` starts at 1 and increases by 1 per record on that process. Gaps are not produced on purpose; the checker allows them and rejects duplicates."
+  },
+  "R122": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Process names.** The schedule format's shape and the recipe fix `n1`, `n2`, `n3`, `c1`, `c2`, and `s`. A schedule with any other set is rejected."
+  },
+  "R123": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] **F1.1 Crash-stop**"
+  },
+  "R124": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "4. **C1.2 is one direction (C1.2).** \"Accepts only if token \u2265 highest\" does not\n   require storage to accept every legal token. The checker fails an accept\n   below the running ledger and a `highest_before` that disagrees with it. It\n   does not fail a reject of a token that was high enough. The model's storage\n   rejects exactly when `token < ledger`."
+  },
+  "R125": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **C1.3, checker.** \"Told a write succeeded only after storage accepted it\"\n  is undecidable in the ordering sense without a cross-process clock, so the\n  checker verifies the checkable content of the clause: every accepted\n  `WriteAck` for `(key, token)` has a matching `WriteAccept` for that\n  `(key, token)`, and a matching `WriteAttempt` by the same client. A success\n  ack with no acceptance is a FAIL. (The trace's `End` and the processes' own\n  seq do not give the ack-before-accept relation.)"
+  },
+  "R126": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **E1, E2, End.** The event bound counts service and Fault records. End is\n  terminal metadata. The runner caps waiting at 512 ticks since the last\n  step or run start. A quiescent schedule whose steps all ran uses\n  `End(quiescent)` when the workload drains or this wait expires. An\n  unfinished schedule or an exhausted event budget uses `End(bound)`.\n  A bound with an unmet end condition is scored as\n  `UNEXPLAINED end unreachable` only in the absence of a witnessed clause\n  failure. The checker itself prints the four clause verdicts."
+  },
+  "R127": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Clause: \"If a majority of lease nodes and storage stay up and connected... that requester eventually obtains a grant\""
+  },
+  "R13": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.3.** A success with no matching acceptance by key and token is FAIL.\n  A matching acceptance leaves identity and temporal order unobservable,\n  so a success with such a match yields UNDETERMINED."
+  },
+  "R14": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "5. **C1.3 \"after\" (C1.3, WriteAck, WriteAccept).** In the model the history is\n   totally ordered, and a success ack is a later record than its accept. The\n   encoding gives no cross-process clock, so the checker fails only when a\n   success ack has no `WriteAccept` of that key and token anywhere in the\n   trace. If one exists, the trace is consistent with some order in which the\n   accept happened first, and the checker says `PASS`. `WriteAccept` has no\n   client or value, so the match is key and token only. A rejected ack is not\n   a C1.3 obligation."
+  },
+  "R15": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "6. **One storage process (F1.1, schedule `storage: [s]`).** \"Storage replica\"\n   in F1.1 is the single process `s`. Its ledger and the lease nodes' durable\n   token and term survive a crash. A restarted client has no grant and may\n   request again. `seq` does not reset. The checker does not model a second\n   storage replica. Ledger events for one key from two processes are\n   `UNDETERMINED` for C1.2 unless one process is already internally\n   inconsistent (`FAIL`)."
+  },
+  "R16": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **F1.3 pause.** A paused client neither ticks nor receives; messages to it are\n  held until resume, and its workload steps wait (Rule T3). Reading: \"continues\n  as if no time had passed\" \u2014 the paused holder keeps its token and may write it\n  after resume."
+  },
+  "R17": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Checker and schedules] - **C1.3, F1.1, F1.2, F1.3.** End certifies that the trace contains the records\n  through its endpoint. A success with no possible prior accept fails on\n  such a trace, including ends caused by triggers and bounds. A success with\n  a matching accept at a different recorder normally remains undetermined.\n  Key and token identify candidates, while different writes can share those\n  fields. An ordered same-recorder accept can establish success only when the\n  recorded attempt also identifies a unique candidate."
+  },
+  "R18": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "2. **`grantor_term` (Grant event, C1.1).** The model treats it as an integer\n   incarnation counter, increased exactly when a grant is committed, using the\n   same majority as the token. The checker orders grants of one key by\n   `grantor_term` across processes, and by `seq` within one process. That is\n   the only cross-process order the encoding allows. Two grants with the same\n   term on different processes are unordered: `C1.1` is `UNDETERMINED` unless\n   a duplicate token or a same-process decrease already failed. Duplicate\n   tokens fail in every order."
+  },
+  "R19": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Lifetime unit.** `lifetime` is an integer count of simulation ticks. One tick is one turn of the runner (every live lease node is ticked once, and running clients advance their own clock once). The granted lifetime is 50 ticks."
+  },
+  "R2": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "8. **Compiler check for `grantor`/`holder`/`non-grantor` before any `Grant` (`plugfest/schedule-format-p1.md` Rule A1, Rule T1, Rule T2):**\n   - *Concern:* Rule A1 rejects schedules using `grantor` or `holder` \"before any `Grant` can have occurred.\"\n   - *Choice & Why:* Our compiler rejects those selectors (and `non-grantor`) when no prior `request` step exists, or when the only prior `request` step is immediately followed by `at: start` (which by Rule T1 fires synchronously at the moment `request` is taken, before any `Grant` can occur).\n\n---"
+  },
+  "R20": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Rationale: This is a causality requirement enforced at trace level.\n\n**C1.4 - Liveness**"
+  },
+  "R21": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **C1.3 and order.** The trace has no cross-process clock. The checker treats \"told a write succeeded only after storage accepted it\" as a count: for each key and token, accepted `WriteAck` records cannot outnumber `WriteAccept` records. Rejected acks are outside the clause. Exact logic is in `internal/check`."
+  },
+  "R22": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "6. **Validity, `seq`.** Reading: \"a counter that increases with each record it\n   writes\" is enforced as \"a process never reuses a `seq`\"; file order carries no\n   meaning (encoding-v1.md) and is not used to order a process's own records."
+  },
+  "R23": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "8. **Holder pause `F1.3` vs normal grant expiry (`contract/v1.md` Grant, `failure-work/v1.md` F1.3, `plugfest/schedule-format-p1.md` Actions & Rule T3).**\n   - *Choice:* An unpaused client drops its token upon normal lifetime expiry (`NormalGrantExpire`), whereas `FaultHolderPause(c)` pauses a holder past expiry (`paused[c] = TRUE`, `grantExpired[c] = TRUE` while keeping `heldToken[c] > 0`) so that `FaultHolderResume(c)` leaves `c` attempting writes with its stale token. In schedules, every `F1.3` `resume` is triggered by another client's later `Grant` or `WriteAck(..., accepted)`, and we include schedules both with plain `{write: c1, value: ...}` after resume and with explicit `{write: c1, value: ..., token: stale}`.\n   - *Why:* Directly reconciles `contract/v1.md` (\"duration after which the holder must stop assuming the grant\") with `F1.3` (\"pauses for longer than the grant's lifetime, then resumes and continues as if no time had passed\") and `schedule-format-p1.md` line 51."
+  },
+  "R24": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Key name.** v1 has one key and does not name it. The implementation names it `k`. Events: `Request`, `Grant`, `WriteAttempt`, `WriteAccept`, `WriteReject`, `WriteAck`."
+  },
+  "R25": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] - Rationale: Paused clients cannot send requests or writes until resumed."
+  },
+  "R26": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "2. **C1.1, the checker, ordering (encoding-v1.md \"no cross-process clock\").** A\n   trace cannot order two grants recorded by different processes. Reading: the\n   checker orders grants by `(grantor_term, proc, seq)` and, independently,\n   requires every granted token to be distinct and each process's grants to\n   increase with `seq`. A repeated token is always a C1.1 violation; a genuine\n   cross-incarnation inversion where an old grantor issues a lower token *after*\n   a new grantor issued a higher one is not decidable from the trace and is not\n   caught. See limitation 2."
+  },
+  "R27": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] - Implementation: Crash/Restart actions modify the `crashed` set and clear client state."
+  },
+  "R28": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "Interpretation is expected; hiding it is not. Each reading names the clause,\ncell, or rule it concerns."
+  },
+  "R29": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Alias resolution (rule A1).** Aliases are resolved when the trigger fires and kept for the later action. `non-grantor` is the lowest-numbered up lease node that is not `grantor`, where the number is the trailing integer of the name. `restart: non-grantor` restarts the node named by the latest `crash: non-grantor`. `rest` is every process not named on the other side."
+  },
+  "R3": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Grant path does not touch storage (C1.4).** The liveness obligation is that the requester obtains a grant, not that a write succeeds. Storage being up is part of the premise the checker uses, not a precondition for issuing a token."
+  },
+  "R30": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "9. **`grantor_term`.** The model does not emit records, so it models no separate\n   incarnation counter; the schedules use the `grantor` alias, which is defined in\n   the schedule format, not in the model."
+  },
+  "R31": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.2, C1.3, F1.1.** An empty ledger uses zero as its initial fence.\n  Storage persists the value, fence and decision before sending its reply.\n  Transport duplicates of one write reuse that decision and can produce\n  multiple client acknowledgments. The trace records each receipt and\n  carries no transport identity. A new client request or write has a fresh\n  simulation identity even after a crash. The trace counter survives\n  simulated process crashes because it belongs to the process's recorder."
+  },
+  "R32": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] - Rationale: Crash-stop means lost state; restarted clients have no grants.\n\n**F1.2 Complete Partition**"
+  },
+  "R33": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **A new partition replaces the previous one (F1.2).** `heal` with no partition in force is a no-op. Messages that would cross a cut are dropped, not delayed. Messages inside a side may be reordered and duplicated (at most once extra, sampled from the seed) and are not corrupted or dropped."
+  },
+  "R34": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] - Implementation: Partition action splits processes into two disjoint sets using partition state."
+  },
+  "R35": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Equal tokens (C1.2).** \"At least the highest\" means an equal token is accepted and becomes the recorded highest (unchanged). A reject of a token that is high enough is not a C1.2 violation. The clause constrains accepts, not a duty to accept."
+  },
+  "R36": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "7. **Safety bound event counting (`plugfest/encoding-v1.md` `Fault`, `End`; `plugfest/schedule-format-p1.md` `bound`):**\n   - *Concern:* Which trace records count toward `bound: {events: N}`.\n   - *Choice & Why:* Because `encoding-v1.md` states \"`Fault` and `End` ... Neither is an event of the service,\" `bound.events` counts the six contract service events."
+  },
+  "R37": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Interpretation: Every WriteAck(accepted) must have a corresponding WriteAccept record for the same token."
+  },
+  "R38": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.1.** Duplicate tokens for the same key are conclusive across any\n  producers. Decreases within a producer are conclusive. With unique\n  tokens and several producers, the checker gives UNDETERMINED because\n  grantor term IDs identify incarnations and carry no specified order."
+  },
+  "R39": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "7. **The grantor's quorum is picked deterministically.** The model's grantor uses\n   one valid majority quorum (`QuorumOf`, a `CHOOSE`), not a nondeterministic\n   choice among all quorums. Reading: the clauses are properties of any valid\n   quorum mechanism, and exploring the choice of quorum as well as everything else\n   would not add reachable violating states for a correct implementation. The\n   `\\E` guard `QuorumPossible` still requires that a valid quorum exists."
+  },
+  "R4": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Model] - **C1.1, C1.4, F1.3.** The schedule's pause rule treats a different client's\n  later grant as proof of expiry. The model therefore permits one live grant\n  at a time. An expiration transition represents crossing its deadline. A\n  paused client retains its token past expiration and may use it once resumed.\n  A client crash clears its local token and request, including any pause."
+  },
+  "R40": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Model] - **C1.4, F1.1, F1.2, F1.3.** A pending requester is continuously eligible\n  when it remains running with storage and a majority on its side. Pending\n  requests represent logical requests retried as needed following lost sends.\n  Weak fairness requires expiration, healing of an active cut, and service of\n  each continuously enabled request. The progress property quantifies over\n  unbounded execution time in the finite state model. An admitted request\n  reserves an issuance slot for itself. With stable eligibility it can leave\n  the pending set only by receiving a grant."
+  },
+  "R41": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Checker and schedules] - **T1\u2013T3, A1, A2, E1, F1.1, F1.2, F1.3.** Schedules use sequentially armed\n  triggers with `start` for unconditional follow-ups and `quiescent` after\n  the workload. The crash and cut select the grantor only after its Grant.\n  The pause scenario arms the resume on the next holder's successful write\n  ack, exercising the stale token against an already advanced fence. The\n  durable-fence scenario inserts a storage crash and restart before the stale\n  attempt."
+  },
+  "R42": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **`Fault` as a trigger (rule T1).** T1 says a step may be triggered by the `Fault` its predecessor emitted, so `{event: Fault}` is a legal trigger. `Fault` is not a contract event."
+  },
+  "R43": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "14. **Workload versus faults (schedule actions).** `request` and `write` fault\n    records do not change the checker's connectivity. `heal` puts every known\n    process on one side."
+  },
+  "R44": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Checker and schedules] - **C1.4, F1.1, F1.2, F1.3, E1.** The format describes `Grant` as identifying\n  the client that received it. Count requests and grants by client and key,\n  using T3's one-outstanding-request rule and the convention that each grant\n  answers one recorded request. A fault-free `quiescent` End with a deficit\n  counts as a failed completed wait, following E1's direction to check\n  unanswered requests after the wait. After scheduled faults, at a bound,\n  at a trigger, or with no End, an unanswered request is undetermined."
+  },
+  "R45": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Clause: \"Storage accepts a write only if its token is at least the highest token storage has accepted\""
+  },
+  "R46": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **F1.2 partition.** A message is dropped at delivery if sender and receiver\n  are on different sides of the current partition. Reading: \"messages sent\n  across the cut during the partition are lost, not delayed\" \u2014 a message that\n  would cross the cut is lost, wherever it was sent from. A client's request is\n  routed to a leader **connected to it**, so a partition that leaves the old\n  leader on a minority side still lets a majority side elect a new leader and\n  serve a client on that side."
+  },
+  "R47": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Interpretation: The fenceLedger tracks the global highest accepted token. Each WriteAccept must have token >= fenceLedger."
+  },
+  "R48": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "1. **F1.3 (holder pause) without a clock.** The model has `pause` and `resume`\n   actions but no wall clock and no lease expiry time. Reading: the observable\n   consequence of F1.3 that the clauses constrain is that a resumed holder writes\n   with a token that a later grant has superseded; token monotonicity (C1.1) and\n   the storage ledger (C1.2) reject it whether or not the model also advances a\n   clock to the expiry instant. The schedule format's \"pause must outlast the\n   lifetime\" rule is honoured in the schedules by choosing a resume trigger that\n   can only fire after a later grant to another client."
+  },
+  "R49": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "10. **C1.4 on a finite trace (C1.4, End, Fault).** If every client who has a\n    `Request` also has a `Grant` for that key, the checker says `PASS`. If\n    some requester has no grant and the trace has no `End`, it says\n    `UNDETERMINED`. Otherwise it replays `Fault` records in `env` `seq` order,\n    starting from all of `n1`, `n2`, `n3`, `c1`, `c2`, `s` up, unpaused, and\n    on one side. If a time-alias appears, the premise is unknown\n    (`UNDETERMINED`). If the reconstructed final state still has that\n    requester up, unpaused, and on one side with storage and at least two\n    lease nodes, then `End` reason `quiescent` or `bound` is `FAIL`, and\n    `trigger` is `UNDETERMINED`. If that premise is false, the implication\n    holds and the checker says `PASS`. A paused or crashed requester does not\n    satisfy \"stay up\". \"Long enough\" is this final state together with the\n    end reason, not a measured duration."
+  },
+  "R5": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "3. **Initial `highest_before` sentinel and fence-ledger persistence under `C1.2` and `F1.1` (`contract/v1.md` C1.2 & Out of scope, `failure-work/v1.md` F1.1, `plugfest/encoding-v1.md`).**\n   - *Choice:* In `LeaseService.tla`, `fenceLedger` initializes to `0` (with granted tokens starting at `1`) and is durable across `FaultCrash(Storage)`. In `work/check`, prior to the first `WriteAccept` for a key, any consistent integer sentinel `H_0` in `highest_before` is permitted (typically `0` or `-1`), provided `token >= H_0` on acceptance. Once a `WriteAccept(key, token, ...)` occurs, `ledger` becomes `token`; every subsequent `WriteAccept` or `WriteReject` on that key (including after `F1.1` storage restart) must report `highest_before == ledger`, and every `WriteAccept` must satisfy `token >= ledger` (allowing multiple writes under the same token, `token == ledger`) and update `ledger = token`.\n   - *Why:* `encoding-v1.md` requires `highest_before` to be an integer even before any token has been accepted, and different implementations may pick `0` or `-1` as their initial empty-ledger value. Requiring `highest_before == ledger` on all subsequent storage events checks both \"records that token as the new highest\" (`C1.2`) and durable ledger survival without rollback across `F1.1` storage restarts."
+  },
+  "R50": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "9. **Schedule naming and `README.md` paths (`plugfest/recipe-v1.md`, `plugfest/schedule-format-p1.md`).**\n   - *Choice:* Schedules are named `testbed/schedules/model-[x]-<topic>.yaml` with matching `schedule: model-[x]-<topic>`. This README is written to `work/README.md` and mirrored identically at root `README.md`.\n   - *Why:* Satisfies `recipe-v1.md` (`testbed/schedules/model-<name>.yaml` with `<name> = [x]-<topic>`), `schedule-format-p1.md` (`<name>.yaml` matching `schedule:` and carrying an instance-unique prefix), and ensures both `README.md` and `work/README.md` resolve cleanly.\n\n---"
+  },
+  "R51": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Quiescence and the safety bound (rules E1, E2).** Quiescent means no running client has a request or a write in flight. Crashed and paused clients are not counted. Heartbeats do not count. If that state never arrives, or a trigger never arrives, before 5000 turns or before `bound.events` non-`End` records, the run stops with `End.reason` `bound`. That turn budget is the implementation's stand-in for \"long enough\" and for a stuck run. An unanswered request is left in the trace for the liveness checker. The runner does not report the end as unreachable."
+  },
+  "R52": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "13. **Tokens and the key (C1.1, C1.2).** The model issues tokens 1, then 2,\n    for the single key `\"k\"`, and stops at `MaxToken`. The checker compares\n    whatever integers the trace contains, separately per key. One line per\n    clause: any key `FAIL` wins over `UNDETERMINED`, which wins over `PASS`."
+  },
+  "R53": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **Encoding strictness.** The checker rejects any record with an unknown\n  `event`, a missing or extra field, or a value of the wrong type or outside its\n  listed values; `lifetime` accepts any number."
+  },
+  "R54": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **T1, T3, A1, A2.** Resolve aliases on trigger firing, including the\n  remembered victim for follower restart. `rest` expands inside a\n  partition into the remaining roster. A current-token write waits for a\n  locally live grant. An explicit stale write uses the client's most recent\n  received token below the greatest issued token, regardless of local\n  expiry. A pause following a Grant may wait for the reply to arrive.\n  Resume requires a later Grant or WriteAck for another client with a\n  higher token and waits until the pause exceeds 40 ticks. Lifecycle\n  errors with concrete targets are rejected at load time when inferable.\n  Alias-dependent errors are rejected once the target and process state\n  are known. Fault triggers are accepted because T1 explicitly allows\n  the predecessor's Fault record to satisfy a newly armed trigger."
+  },
+  "R55": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Rationale: Tokens are global identifiers; duplicate tokens would break fencing semantics.\n\n**C1.2 - Storage Acceptance**"
+  },
+  "R56": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "1. **Grantor agreement (contract, \"how they agree is the implementation's\n   business\"; C1.1, C1.4, F1.1, F1.2).** The model is one abstract majority\n   commit, not a required protocol. Quorum intersection is what keeps tokens\n   increasing when nodes crash and when the network is cut. An implementation\n   may use another protocol that produces the same grant order."
+  },
+  "R57": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "2. **Ordering `Grant` tokens without a cross-process clock (`contract/v1.md` `C1.1`, `Grant`; `plugfest/encoding-v1.md`):**\n   - *Concern:* Trace line order carries no meaning and there is no cross-process clock, so `Grant` events emitted by different lease nodes are not ordered by a single `seq` counter.\n   - *Choice & Why:* `work/check` fails `C1.1` if (a) any two `Grant` records for the same key share a token, (b) a causally later `Grant` in the Happens-Before DAG (constructed from per-process `seq`, unique `Grant -> WriteAttempt -> storage -> WriteAck` chains, and single-request `Request -> Grant` pairs) carries `token <=` a causally prior `Grant`, or (c) a `Grant` with higher `grantor_term` carries `token <=` a `Grant` with lower `grantor_term`. `contract/v1.md` specifies that `grantor_term` identifies the grantor incarnation, which increases monotonically across consensus terms."
+  },
+  "R58": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "10. **Which faults are enabled is a TLC configuration constant (`Faults`).** The\n    model admits all three cells; `LeaseService.cfg` enables all of them for the\n    safety check, and `LeaseService-liveness.cfg` sets `Faults = {}` so TLC can\n    check C1.4 in the all-up submodel the clause hypothesises. A fault only makes\n    C1.4's hypothesis false, so this is the part of the liveness obligation that is\n    not vacuous. The mutants enable all faults."
+  },
+  "R59": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Safety with no events.** C1.1, C1.2, and C1.3 pass when the trace simply contains no violating event."
+  },
+  "R6": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "4. **Per-attempt write correlation under `C1.3` and message duplication (`contract/v1.md` C1.3, `failure-work/v1.md` message reordering/duplication).**\n   - *Choice:* In `LeaseService.tla`, write messages carry a per-attempt `writeId` so a duplicated `WriteResp(\"accepted\")` from an earlier write under token `T` cannot falsely acknowledge a subsequent write under token `T`, and `InvC1_3` asserts `ackedSucceeded \\subseteq acceptedWrites` in every state. In `work/check`, each `WriteAck(client, key, token, \"accepted\")` must match injectively (1-to-1) both to a preceding `WriteAttempt(client, key, token, _)` on that client and to a distinct `WriteAccept(key, token, _)` on storage such that adding `WriteAttempt -> WriteAccept -> WriteAck` edges to $(E, \\prec)$ yields an acyclic graph (DAG).\n   - *Why:* Under `C1.3` (\"A client is told a write succeeded only after storage accepted it\"), each acknowledged write must correspond to an actual storage acceptance that could have preceded the acknowledgement in real time."
+  },
+  "R60": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "5. **C1.4, the checker, finite traces.** Reading: a finite trace cannot prove a\n   liveness property; so C1.4 is `PASS` only when the run `End`s `quiescent` (the\n   encoding's \"no request in flight and no client waiting\") and every client that\n   requested holds a grant, `UNDETERMINED` when the run ended by a `trigger` or\n   `bound`, or when a fault used an unresolved alias, and no `End` record at all\n   is `UNDETERMINED`."
+  },
+  "R61": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.1, C1.4, F1.3, Grant.** A lease lasts 40 logical ticks from issuance.\n  There is one live lease at a time so a grant to another client certifies\n  expiry of the earlier lease. The client receives the reply over the\n  sampled network, stops using it as its current token when its local clock\n  reaches expiry, and keeps a volatile history for an explicit stale write.\n  A pause freezes that clock. A duplicate reply refers to the same issuance.\n  An expired reply cannot satisfy a live request, which retries. A fresh\n  solicitation can obtain a replacement with a fresh token."
+  },
+  "R62": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Who produces `Grant` (C1.1).** The leader that applies the committed grant, or a node that becomes leader while holding a committed grant that was never recorded, records the `Grant`. `grantor_term` is the raft term of the log entry. The `grantor` alias is that recording node. The client holds a token only after the grant message arrives, which is separate from the `Grant` event."
+  },
+  "R63": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "9. **Holder pause (F1.3).** A paused client takes no steps, does not age its\n   local lifetime, and is not connected. Other clients may be granted and may\n   write. On resume the paused client still holds its token and may write it\n   once. `Lifetime` in the model is one local age step. The checker does not\n   interpret `lifetime` numbers; the schedule format, not the trace, requires\n   the pause to outlast the grant."
+  },
+  "R64": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Clause: \"A client is told a write succeeded only after storage accepted it\""
+  },
+  "R65": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "1. **`Grant` emitter and lease lifetime expiry (`contract/v1.md` `Grant`, `C1.1`; `plugfest/schedule-format-p1.md` Actions `F1.3`, Rule A1):**\n   - *Concern:* Which process records `Grant`, and whether the grantor delays conflicting grants until the prior grant's `lifetime` expires.\n   - *Choice & Why:* Rule A1 defines `grantor` as \"the node that issued the most recent `Grant` event,\" so the lease node (`n1`, `n2`, or `n3`) whose Raft proposal commits the grant records `Grant`. Additionally, `schedule-format-p1.md` states under `F1.3` that \"a later `Grant` to another client\" is \"an event that can only happen after expiry.\" Our grantor therefore enforces lease lifetime mutual exclusion (`150` ticks = `1500` simulated ms) before granting to a different client, while allowing the active holder itself to obtain a newer token without waiting against itself."
+  },
+  "R66": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **One `Request` per schedule request (C1.4).** Internal retries to reach the leader do not emit another `Request`. A repeated request id is one grant: the replicated state returns the token already assigned."
+  },
+  "R67": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Failure Model Interpretations] - Rationale: Messages don't cross partition boundaries.\n\n**F1.3 Holder Pause**"
+  },
+  "R68": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "4. **Matching `WriteAck` to `WriteAccept` (`contract/v1.md` `C1.3`, `WriteAccept`, `WriteAck`):**\n   - *Concern:* Observable `WriteAccept(key, token, highest_before)` omits `client` and `value`, so multiple writes under one token share `(key, token)`.\n   - *Choice & Why:* `work/check` verifies that each client never records more accepted `WriteAck` events for `(client, key, token)` than `WriteAttempt` events in its own `seq` order, and requires an injective bipartite matching from accepted `WriteAck(key, token)` records to `WriteAccept(key, token)` records where no `WriteAck` causally precedes its matched `WriteAccept` in the base Happens-Before graph."
+  },
+  "R69": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Checker and schedules] - **C1.2, F1.1, F1.2, F1.3.** The first reported ledger is the starting point\n  for checking. A single recorder for the key must report the previous\n  decision's resulting ledger on its next decision. A reject preserves the\n  ledger. With multiple recorders, each recorder's observations must be\n  locally consistent with a nondecreasing shared ledger. Cross-recorder\n  continuity otherwise remains undetermined."
+  },
+  "R7": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Encoding Interpretations] - Types verified: seq and token are integers, lifetime is number, outcome is \"accepted\"/\"rejected\"."
+  },
+  "R70": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "Interpretation is part of the model. These are the choices that are not fixed\nby the source texts."
+  },
+  "R71": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Model] - **F1.1, F1.2, F1.3.** Any of the six processes can crash and restart. Storing\n  the side opposite storage represents each of the 31 unordered nontrivial\n  bipartitions once. Fault transitions can interleave with each other and\n  with service transitions. Pause applies to a client currently holding a\n  live grant. Resume requires crossing its expiration before it can occur."
+  },
+  "R72": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Checker and schedules] - **Encoding validity, C1.1\u2013C1.4.** JSON types and event fields are enforced\n  exactly, including integer types for counters and tokens, unique JSON\n  fields, unique sequence numbers within each recorder, and the terminal\n  position of End in the env sequence. Sequence numbers may have gaps.\n  Line order and term numbers provide no event ordering. Fault actions are\n  validated as objects with positive step numbers. The trace does not carry\n  the schedule that would allow comparison with the original mapping."
+  },
+  "R73": {
+   "instance": "I3",
+   "party": "I3-model",
+   "role": "model",
+   "text": "7. **Cross-partition in-flight message loss (`failure-work/v1.md` F1.2).**\n   - *Choice:* In `LeaseService.tla`, messages sent between processes on opposite sides of `partSide` are dropped immediately, and messages already in transit across the cut when `FaultPartition` occurs are also dropped (`DropCrossCut`). Partitions are injected from a healed state (`\\A p \\in Procs : partSide[p] = 0`), while `F1.1` crashes and `F1.3` holder pauses compose freely during active partitions.\n   - *Why:* `F1.2` states \"No message crosses between sides until the partition heals... messages sent across the cut during the partition are lost, not delayed.\" Dropping cross-cut in-flight packets prevents pre-partition packets from crossing during the partition or acting as delayed cross-cut deliveries."
+  },
+  "R74": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "Every place the inputs had to be interpreted. Interpretation is expected;\nhiding it is not."
+  },
+  "R75": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **First leader.** At boot the lowest-numbered lease node campaigns. `impl-f11-crash` then crashes `grantor` and later restarts `n1`, which is that first leader if the campaign wins before another node times out (`ElectionTick` is 40)."
+  },
+  "R76": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **Aliases (Rule A1).** `grantor`/`holder` are resolved at trigger time from\n  the most recent `Grant`; `rest` is the complement of the other side's named\n  processes; `non-grantor` is the lowest-numbered up lease node other than the\n  grantor, and `restart: non-grantor` restarts the node the last\n  `crash: non-grantor` crashed."
+  },
+  "R77": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.2.** The checker verifies the token against the recorded\n  `highest_before` and compares consecutive storage records per key.\n  It starts at the first observed fence. A rejection can occur for any\n  token because the clause only constrains acceptance. Several storage\n  producer streams can make ordering and ledger continuity undetermined."
+  },
+  "R78": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **C1.2, checker ledger.** `WriteAccept`/`WriteReject` are recorded by storage\n  and so share storage's `seq`. The checker orders them by `(proc, seq)`,\n  requires each record's `highest_before` to equal the running highest, requires\n  an accept to have `token >= highest_before` and a reject to have\n  `token < highest_before`, and advances the highest to the accepted token."
+  },
+  "R79": {
+   "instance": "I2",
+   "party": "I2-model",
+   "role": "model",
+   "text": "[Model] - **C1.1, C1.4, F1.1, F1.2.** A grant is issued and received in an atomic\n  action on the requester's side when at least two lease nodes there are up.\n  This is an abstraction of a successful quorum decision. The committed\n  allocation history persists independently of any individual node. No leader\n  election or term comparison is needed to define the clause. Storage\n  connectivity is part of the progress premise, and allocation itself needs\n  only the requester and a quorum."
+  },
+  "R8": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] **C1.1 - Token Monotonicity**"
+  },
+  "R80": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "6. **Packet loss, duplication, reordering, and pause buffering (`failure-work/v1.md` `F1.2`, `F1.3`; `plugfest/schedule-format-p1.md` Rules T1\u2013T3):**\n   - *Concern:* Handling in-flight packets when `F1.2` partitions activate, duplicate/reordered packets inside connected sides, and packets arriving during `F1.3` pauses.\n   - *Choice & Why:* Activating an `F1.2` partition immediately drops both newly sent and already-in-flight cross-cut packets (\"lost, not delayed\"). Connected links inject seeded `1..3` tick delays (reordering) and `10%` packet duplication; processes deduplicate wire retries by internal message IDs so duplicate packets do not emit duplicate observable events. During `F1.3` `pause`, a client freezes execution and its local lease timer while buffering packets arriving over connected links until `resume` (modeling OS/GC process suspension)."
+  },
+  "R81": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Grantor clock vs client clock (F1.3, C1.4).** Lease expiry at the grantor uses one environment clock shared by the lease nodes. There is no clock skew between lease nodes. A client's clock advances only while that client is running. A pause freezes it, so after resume the client still assumes the grant. That is the whole of \"continues as if no time had passed.\""
+  },
+  "R82": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "3. **Initial fence ledger (C1.2, storage).** The model starts the ledger at 0,\n   and the first accept records `highest_before = 0`. The checker lets the\n   first storage event for a key on a process establish the initial ledger as\n   that event's `highest_before`, then requires every later `highest_before`\n   to match the running ledger. A chain that starts at 0 and a chain that\n   starts at another integer are both checkable. The model only produces the\n   0-based chain."
+  },
+  "R83": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **Encoding v1.** Validity uses exact top-level fields and listed types.\n  An integer is an integer JSON literal. The checker permits sequence\n  gaps and sorts by producer and sequence. Duplicate sequence IDs,\n  repeated or nonterminal env End records, and non-increasing Fault step\n  indices violate the encoding's counter or record order rules. A missing\n  End can still leave evidence of a safety violation."
+  },
+  "R84": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "3. **C1.3, the checker, \"only after\".** Reading: without a clock the checker\n   cannot place a `WriteAck` after a `WriteAccept`; it requires a storage\n   `WriteAccept` for the same key and token to exist somewhere in the trace.\n   This is weaker than the clause (it does not enforce the order), but it is the\n   strongest check the encoding supports and it catches the mutation."
+  },
+  "R85": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **F1.1, F1.2, F1.3, T2.** The simulator isolates process state in one Go\n  process. Raft stable state and storage state survive a simulated crash.\n  Client grants, pending requests and clocks are volatile. Crash drops old\n  transport traffic. A new partition drops crossing traffic immediately and\n  blocks new sends across the cut. Ordinary traffic is shuffled, delayed one\n  to three ticks and sometimes duplicated. Traffic to a paused client may\n  wait for resume. The seed also drives campaign opportunities and action\n  delay. Raft handles votes, terms, log replication and commitment."
+  },
+  "R86": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **C1.1, checker order.** Lacking a cross-process clock\n  (`encoding-v1.md`), the checker orders `Grant` records by\n  `(grantor_term, proc, seq)` and requires tokens strictly to increase. Term\n  orders incarnations and seq orders one incarnation's grants; two grants in\n  the same term from different processes are ordered by process name, which is\n  a declared tie-break."
+  },
+  "R87": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "8. **Storage is one process, `s`.** The contract treats storage as one service;\n   the model and the checker do too."
+  },
+  "R88": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **C1.4 window.** The checker cannot time intermediate windows. If every client that requested has a `Grant`, the clause passes. If some requester has none, it fails only when the final fault state (env `seq` order, concrete process names only) still has that client up and unpaused, storage up, and two lease nodes up, all in one component. Otherwise the verdict is `UNDETERMINED`. One `Grant` covers every request from that client. A trace with no `Request` is `UNDETERMINED`. Fault actions that still contain `grantor`, `holder`, `rest`, or `non-grantor` make a missing grant `UNDETERMINED`, because the trace does not say which process the alias was."
+  },
+  "R89": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Ledger durability (C1.2, F1.1).** Storage writes the new highest to its durable state before it emits `WriteAccept` and before it replies. A crash keeps that durable state and nothing else. A restarted client keeps nothing, including token history."
+  },
+  "R9": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **C1.1 and order.** File order is not time. Identical `Grant` records (same client, key, token, lifetime, and `grantor_term`) are one grant. The same token with any other identity is a second grant and fails. A higher `grantor_term` is a later incarnation, so its token must be strictly greater. Within one process, `seq` is time. Unordered pairs of distinct tokens are not a witnessed violation."
+  },
+  "R90": {
+   "instance": "I5",
+   "party": "I5-model",
+   "role": "model",
+   "text": "4. **C1.2, the checker, replay order.** Reading: storage is one service, so its\n   records are replayed in `(seq, proc)` order; each record's `highest_before`\n   must equal the running highest accepted token, an accept needs\n   `token >= highest_before`, a reject needs `token < highest_before`. The first\n   storage record's `highest_before` is taken as the initial ledger (its true\n   initial value is not observable)."
+  },
+  "R91": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **F1.1 crash/restart.** A restarted node is rebuilt from the `HardState`,\n  log entries and `ConfState` it had durably recorded (kept in its\n  `MemoryStorage`); in-flight raft messages already sent are still delivered.\n  Reading: \"may later restart with whatever it had durably recorded and nothing\n  else\" constrains the restarted node's state, not messages that left before\n  the crash."
+  },
+  "R92": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "11. **Next-step triggers (schedule rule T1).** A step may be triggered by the\n    `Fault` its predecessor emitted. The schedules use `at: {event: Fault}`\n    for that. They do not use `start` after step 1."
+  },
+  "R93": {
+   "instance": "I2",
+   "party": "I2-impl",
+   "role": "impl",
+   "text": "5. **Finite-trace verdicts for conditional liveness (`contract/v1.md` `C1.4`; `plugfest/encoding-v1.md` `End`; `plugfest/schedule-format-p1.md` Rule E1):**\n   - *Concern:* Determining `PASS`, `FAIL`, and `UNDETERMINED` for `C1.4` from finite traces.\n   - *Choice & Why:* Rule E1 specifies that `quiescent` on the model side requires no client waiting for a grant (so ungranted model runs hit `bound`), while on the impl side `quiescent` is a bounded wait after which an unanswered request is reported through the liveness checker. `work/check` tracks unanswered requests emitted after a client's last `F1.1` crash and reconstructs the final cluster state from `Fault` records:\n     - No unanswered post-crash requests (with `End` present or at least one `Grant` observed): `C1.4 PASS`.\n     - Unanswered request with missing `End` or `End.reason == \"trigger\"`: `C1.4 UNDETERMINED`.\n     - Unanswered request at `End.reason` in `{\"quiescent\", \"bound\"}` with requester (up, unpaused), storage (up), and at least 2 of 3 lease nodes (up) in the same partition component: `C1.4 FAIL` (or `UNDETERMINED` if unresolved aliases make connectivity ambiguous).\n     - Unanswered request at `End` when the connectivity/majority/upness premise is false: `C1.4 PASS` (vacuously satisfied)."
+  },
+  "R94": {
+   "instance": "I4",
+   "party": "I4-impl",
+   "role": "impl",
+   "text": "- **Schedule `end: quiescent` (Rule E1).** Implemented as: all steps applied,\n  no workload message in flight, and no live (up, unpaused) client waiting for a\n  grant. Crashed and paused processes are not counted."
+  },
+  "R95": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.1, C1.4, F1.1, F1.2, Grant.** Three independent Raft state machines agree\n  on solicitations for one key. The current leader offers a committed entry\n  from its current term for issuance. The candidate token is the log index.\n  Final issuance is a single atomic simulated exchange between the grantor\n  and storage. Storage durably records the greatest finalized grant index\n  and the lease expiry, separately from the highest accepted write token.\n  The grantor emits the Grant in that exchange. This serializes replies\n  across successive leadership terms, including an old leader learning\n  about a commit after another leader has issued a higher index. Storage\n  availability is already a condition of C1.4. Writes compare only against\n  the write ledger and carry the original token."
+  },
+  "R96": {
+   "instance": "I4",
+   "party": "I4-model",
+   "role": "model",
+   "text": "[Contract Interpretations] - Rationale: This ensures later writers cannot overwrite with stale tokens.\n\n**C1.3 - Write Acknowledgment**"
+  },
+  "R97": {
+   "instance": "I1",
+   "party": "I1-impl",
+   "role": "impl",
+   "text": "- **C1.4.** A Grant is the observable proxy for a fulfilled request.\n  The checker counts observed requests and grants by client and key.\n  An unmatched request is FAIL when quiescent metadata indicates the\n  bounded wait and the recorded final topology certifies a connected\n  majority and storage for that requester. Crashes of the requester or\n  unresolved topology may make the request's eligibility undetermined."
+  },
+  "R98": {
+   "instance": "I5",
+   "party": "I5-impl",
+   "role": "impl",
+   "text": "- **Exclusive leases (C1.1, C1.4).** The leader does not propose a new grant until the environment clock has reached the previous grant's expiry. The contract does not literally require exclusion; the pause rule in the schedule format says a later `Grant` is an event that can only happen after expiry, which this reading satisfies. Overlapping grants from the client's frozen clock are still possible and are what the fence is for."
+  },
+  "R99": {
+   "instance": "I1",
+   "party": "I1-model",
+   "role": "model",
+   "text": "7. **Messages (F1.2, \"reordered and duplicated but not corrupted\").** One\n   in-flight message for the whole system. A partition drops it when the\n   endpoints land on different sides. A crash of an endpoint drops it. A send\n   toward a process that is down or on the other side is not enabled, which\n   stands in for loss rather than delay. One duplication credit per run flips\n   a `dup` flag; a duplicate grant or ack is applied twice, and a duplicate\n   write is applied twice before the ack is queued. Reorder of distinct\n   messages is not explored, because the slot holds one message. Within a\n   side, the model does not drop messages except by crashing an endpoint."
+  }
+ },
+ "no_readings_found": [
+  "I3-impl"
+ ]
+}

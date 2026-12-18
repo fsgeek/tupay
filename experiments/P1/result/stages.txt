@@ -1,0 +1,6 @@
+2026-12-18T21:53:24Z pool
+2026-12-18T21:53:24Z sweeps, 2 at once
+2026-12-18T22:09:44Z checkers, 3 at once
+2026-12-18T22:45:47Z register
+2026-12-18T22:45:48Z done
+2026-12-18T22:51:56Z register rebuilt after the stderr fix

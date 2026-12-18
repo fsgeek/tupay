@@ -1,0 +1,422 @@
+[
+ {
+  "cites": [
+   "R9",
+   "R18",
+   "R26",
+   "R38",
+   "R57",
+   "R62",
+   "R72",
+   "R86",
+   "R101",
+   "R107",
+   "R109",
+   "D17",
+   "D24",
+   "D26",
+   "D30",
+   "D31",
+   "D32",
+   "D36",
+   "D37",
+   "D48",
+   "D50",
+   "D53",
+   "D57",
+   "D59",
+   "D61"
+  ],
+  "concerns": "C1.1, Grant and grantor_term",
+  "id": "A1",
+  "statement": "C1.1 compares each token with every 'previously granted' token, but there is no cross-process clock and grantor_term is only defined as an incarnation identifier. The inputs do not establish whether terms order grants, how same-term grants from different producers are ordered, or whether the term is the committed entry's term or the emitter's current term; hence the two-producer trace is variously PASS and UNDETERMINED."
+ },
+ {
+  "cites": [
+   "R9",
+   "R18",
+   "R26",
+   "R38",
+   "R57",
+   "R61",
+   "R66",
+   "R80",
+   "R99",
+   "R101",
+   "R107"
+  ],
+  "concerns": "C1.1 and duplicate Grant records",
+  "id": "A2",
+  "statement": "Grant has no issuance or request identifier, while message duplication is permitted. It is unspecified whether identical Grant records are duplicate observations of one grant and should be coalesced, or are two grants carrying the same token and therefore a C1.1 failure. Some readings coalesce duplicates; others fail every repeated token."
+ },
+ {
+  "cites": [
+   "R54",
+   "R62",
+   "R65",
+   "R79",
+   "R95",
+   "R120",
+   "R122"
+  ],
+  "concerns": "Grant event production, receipt and process identity",
+  "id": "A3",
+  "statement": "The inputs do not expressly identify which process records Grant, or whether it denotes commitment/emission by a lease node or receipt by the client. This affects proc/seq ordering, the grantor alias, when a requester 'obtains' a grant, and when a holder can be paused. It is also unclear whether checkers must accept alternative producer names or only the fixed n1-n3/c1-c2/s roster."
+ },
+ {
+  "cites": [
+   "R5",
+   "R31",
+   "R69",
+   "R77",
+   "R82",
+   "R90",
+   "R111",
+   "R115",
+   "R119"
+  ],
+  "concerns": "C1.2 and initial highest_before",
+  "id": "A4",
+  "statement": "No initial fence value or initial token starting point is specified, although highest_before must be an integer. Some builders fix the empty ledger to zero and start tokens at one; others let the first storage record establish any consistent sentinel, including before the first WriteAccept."
+ },
+ {
+  "cites": [
+   "R35",
+   "R69",
+   "R77",
+   "R78",
+   "R90",
+   "R119",
+   "R124"
+  ],
+  "concerns": "C1.2 and WriteReject",
+  "id": "A5",
+  "statement": "The phrase 'accepts ... only if' supplies no rejection rule. A WriteReject whose token is at or above the ledger is treated as legal by some readings and as a failure by others. Whether highest_before on rejects is used only for ledger continuity, or must also satisfy token < highest_before, is likewise not stated."
+ },
+ {
+  "cites": [
+   "R15",
+   "R69",
+   "R77",
+   "R78",
+   "R82",
+   "R87",
+   "R90"
+  ],
+  "concerns": "C1.2, storage replication and ledger-record ordering",
+  "id": "A6",
+  "statement": "Storage is one service and may be replicated internally, F1.1 mentions a storage replica, but the schedule names one process s. If multiple processes emit ledger records, the inputs provide no cross-process replay order or continuity rule; proposed treatments include per-recorder checks, UNDETERMINED for cross-recorder continuity, and a merged replay."
+ },
+ {
+  "cites": [
+   "R6",
+   "R14",
+   "R21",
+   "R31",
+   "R37",
+   "R68",
+   "R80",
+   "R84",
+   "R99",
+   "R125",
+   "D1",
+   "D2",
+   "D9",
+   "D13",
+   "D16",
+   "D21",
+   "D28",
+   "D43",
+   "D45",
+   "D54",
+   "D56",
+   "D66"
+  ],
+  "concerns": "C1.3, WriteAttempt/WriteAccept correlation and duplicate acknowledgments",
+  "id": "A7",
+  "statement": "The records carry no write or transport identifier. For one attempt, one accept and two accepted acks, the inputs do not say whether duplicate receipts may share the same attempt and acceptance, or whether every ack must consume an unused preceding WriteAttempt and a distinct WriteAccept under counting or injective matching."
+ },
+ {
+  "cites": [
+   "R6",
+   "R13",
+   "R14",
+   "R17",
+   "R21",
+   "R37",
+   "R68",
+   "R84",
+   "R125",
+   "D7",
+   "D11",
+   "D14",
+   "D18",
+   "D38",
+   "D41",
+   "D42",
+   "D49",
+   "D51",
+   "D60",
+   "D62",
+   "D63",
+   "D65",
+   "D67"
+  ],
+  "concerns": "C1.3 and the temporal meaning of 'only after'",
+  "id": "A8",
+  "statement": "Neither file order nor seq orders storage against a client, and WriteAccept lacks client and value. Even with one attempt, accept and success ack, the accepting operation and its precedence may be unobservable. The inputs do not say whether a key/token match suffices for PASS, whether uncertainty requires UNDETERMINED, or what causal matching is required."
+ },
+ {
+  "cites": [
+   "R12",
+   "R40",
+   "R44",
+   "R49",
+   "R60",
+   "R61",
+   "R62",
+   "R66",
+   "R79",
+   "R88",
+   "R93",
+   "R97",
+   "R102"
+  ],
+  "concerns": "C1.4 and Request/Grant matching",
+  "id": "A9",
+  "statement": "Request and Grant carry no request identifier. Counting by client and key leaves retries, repeated requests, post-crash requests, expired replies, and whether one grant covers every request from a client unspecified. 'Obtains a grant' also depends on whether Grant emission or arrival of the client reply counts."
+ },
+ {
+  "cites": [
+   "R12",
+   "R44",
+   "R49",
+   "R51",
+   "R60",
+   "R88",
+   "R93",
+   "R94",
+   "R97",
+   "R102",
+   "R126",
+   "D3",
+   "D4",
+   "D5",
+   "D10",
+   "D19",
+   "D20",
+   "D22",
+   "D27",
+   "D34",
+   "D40",
+   "D52",
+   "D58"
+  ],
+  "concerns": "C1.4, Rule E1 and End reasons",
+  "id": "A10",
+  "statement": "Finite-trace liveness verdicts are not defined. Readings differ on PASS when every request is granted but the run ends by trigger, FAIL versus UNDETERMINED for an unanswered request at a bound, and the treatment of empty traces. E1 also leaves whether bounded-wait expiry produces End quiescent or End bound insufficiently fixed."
+ },
+ {
+  "cites": [
+   "R43",
+   "R49",
+   "R60",
+   "R72",
+   "R88",
+   "R93",
+   "R97",
+   "R100",
+   "R102",
+   "R121",
+   "D8",
+   "D23",
+   "D29",
+   "D33",
+   "D39",
+   "D55",
+   "D64"
+  ],
+  "concerns": "C1.4, Rule A1 and Fault-record topology reconstruction",
+  "id": "A11",
+  "statement": "Fault actions retain aliases and the trace does not include the schedule. Without a cross-process clock, resolution of grantor, holder or non-grantor when the fault fired may be unrecoverable, and rest requires a roster. No single rule says whether to resolve aliases, enumerate all feasible resolutions, or report UNDETERMINED for the final connected component."
+ },
+ {
+  "cites": [
+   "R12",
+   "R44",
+   "R49",
+   "R60",
+   "R88",
+   "R93",
+   "R102",
+   "D6",
+   "D25",
+   "D35",
+   "D47"
+  ],
+  "concerns": "C1.4's false antecedent and an active final partition",
+  "id": "A12",
+  "statement": "When the final topology lacks the required connected majority and storage, some readings treat the conditional clause as vacuously PASS; others return UNDETERMINED because no eligible completed interval was observed. The contract and checker interface do not choose between these treatments."
+ },
+ {
+  "cites": [
+   "R40",
+   "R49",
+   "R51",
+   "R58",
+   "R60",
+   "R88",
+   "R93",
+   "R102",
+   "D12",
+   "D15",
+   "D44",
+   "D46"
+  ],
+  "concerns": "C1.4's 'stay up and connected ... for long enough'",
+  "id": "A13",
+  "statement": "No duration, clock or interval evidence is encoded. It is unclear whether a stable post-heal or post-restart interval can satisfy the premise or whether any fault makes the clause vacuous, and whether final state plus an End reason is enough to establish the required recovery interval."
+ },
+ {
+  "cites": [
+   "R3",
+   "R79",
+   "R95",
+   "R102"
+  ],
+  "concerns": "C1.4 and storage on the grant path",
+  "id": "A14",
+  "statement": "Storage appears in C1.4's environmental premise, but the inputs do not say whether a correct grant path may or must consult storage. Readings range from issuance needing only the requester and a lease quorum to an atomic grantor-storage finalization, affecting which schedules can make progress across implementations."
+ },
+ {
+  "cites": [
+   "R4",
+   "R23",
+   "R48",
+   "R54",
+   "R61",
+   "R63",
+   "R65",
+   "R71",
+   "R81",
+   "R98"
+  ],
+  "concerns": "F1.3, Grant expiry and lease exclusivity",
+  "id": "A15",
+  "statement": "The schedule rule calls a later Grant to another client an event that can only happen after expiry, while the contract does not expressly require exclusive leases or make the grantor wait for the prior lifetime. Whether such a Grant proves expiry, and whether a clock or one-live-lease model is required, remains unresolved."
+ },
+ {
+  "cites": [
+   "R16",
+   "R23",
+   "R25",
+   "R48",
+   "R61",
+   "R63",
+   "R80",
+   "R81",
+   "R85"
+  ],
+  "concerns": "F1.3 paused-client communication and clock semantics",
+  "id": "A16",
+  "statement": "'Continues as if no time had passed' does not fully define connectivity, buffering or dropping of incoming messages, or which clocks and state freeze. Builders variously buffer traffic until resume, treat the client as disconnected, and freeze only its local clock; these choices change which stale writes and acknowledgments can appear."
+ },
+ {
+  "cites": [
+   "R4",
+   "R11",
+   "R23",
+   "R27",
+   "R54",
+   "R61",
+   "R89",
+   "R118"
+  ],
+  "concerns": "Rule T3 and token: stale",
+  "id": "A17",
+  "statement": "The client's 'most recent' superseded token presupposes history whose retention is unspecified after a newer grant, local expiry, pause/resume and crash/restart. Readings also differ on whether a plain post-resume write may use that stale token or whether only an explicit token: stale write does so."
+ },
+ {
+  "cites": [
+   "R33",
+   "R43",
+   "R46",
+   "R73",
+   "R80",
+   "R85",
+   "R99",
+   "R115"
+  ],
+  "concerns": "F1.2 in-flight message loss and partition lifecycle",
+  "id": "A18",
+  "statement": "'Messages sent across the cut during the partition are lost' does not explicitly settle messages already in flight at activation or whether loss is judged at send, activation or delivery, especially if healing intervenes. Repeated partition/heal behavior\u2014replacement of an active partition versus injection only from a healed state\u2014is also merely a declared choice."
+ },
+ {
+  "cites": [
+   "R85",
+   "R91",
+   "R99",
+   "R115"
+  ],
+  "concerns": "F1.1 and messages sent before a crash",
+  "id": "A19",
+  "statement": "Restarting with durable state 'and nothing else' does not define the fate of messages sent before a crash. Some readings drop old transport traffic or an endpoint's in-flight message; another continues delivering pre-crash raft messages, while stored storage decisions may be freshly re-sent after restart."
+ },
+ {
+  "cites": [
+   "R1",
+   "R42",
+   "R54",
+   "R92"
+  ],
+  "concerns": "Rule T1 and Fault as a trigger",
+  "id": "A20",
+  "statement": "Triggers are defined in terms of contract observable events, and Fault is expressly not a service event, yet T1 mentions the predecessor's Fault among the synchronous events that can trigger the next step. Readings therefore both reject and accept at: {event: Fault}."
+ },
+ {
+  "cites": [
+   "R2",
+   "R29",
+   "R41",
+   "R54",
+   "R76"
+  ],
+  "concerns": "Rules A1 and A2 compile-time rejection",
+  "id": "A21",
+  "statement": "'Before any Grant can have occurred' is not a precise static test when requests may go unanswered and actions are delayed; the treatment of pre-grant non-grantor must also be inferred. A2 likewise requires compiler rejection of state-dependent lifecycle errors although alias targets and process state may only become known when the trigger fires."
+ },
+ {
+  "cites": [
+   "R36",
+   "R51",
+   "R126"
+  ],
+  "concerns": "Schedule bound: {events: N}",
+  "id": "A22",
+  "statement": "The schedule format never defines which records count toward the event bound. Readings count only the six contract service events, all non-End records, or service plus Fault records, yielding different bound and End behavior."
+ },
+ {
+  "cites": [
+   "R10",
+   "R11",
+   "R15",
+   "R22",
+   "R31",
+   "R72",
+   "R83",
+   "R121"
+  ],
+  "concerns": "Encoding validity beyond field and type schema",
+  "id": "A23",
+  "statement": "The INVALID rule does not explicitly classify duplicate, gapped or reset seq values, multiple or nonterminal End records, End not being last in env's sequence, non-positive or non-monotonic Fault steps, duplicate JSON fields, or empty lines. Builders consequently add different validity checks and restart/End-terminal policies."
+ },
+ {
+  "cites": [
+   "R24",
+   "R52"
+  ],
+  "concerns": "The v1 key's identity",
+  "id": "A24",
+  "statement": "V1 says there is exactly one key but never normatively fixes its string; examples use k and builders adopt that name. Without a shared convention, independently written schedules and cross-instance traces can disagree on the key field."
+ }
+]

@@ -185,6 +185,7 @@ def take(text, kind):
     v = json.loads(text[i:j + 1])
     for x in v:
         if not FIELDS[kind] <= set(x): raise ValueError(f"missing fields: {x}")
+        if kind in MARKS: x["mark"] = " ".join(str(x["mark"]).replace("_", " ").split())     # DOES_NOT is DOES NOT; nothing looser
         if kind in MARKS and x["mark"] not in MARKS[kind]: raise ValueError(f"unknown mark: {x}")
         if kind == "a" and (type(x["cites"]) is not list or not all(type(r) is str for r in x["cites"])): raise ValueError(f"cites: {x}")
     ids = [(x["id"], x.get("cite")) for x in v]
@@ -195,6 +196,7 @@ def take(text, kind):
 def ask(model, packet, out):
     out = Path(out); out.mkdir(parents=True); text = Path(packet).read_text()
     req = {"model": model, "messages": [{"role": "user", "content": text}], "temperature": 0}
+    if os.environ.get("REASONING_MAX"): req["reasoning"] = {"max_tokens": int(os.environ["REASONING_MAX"])}     # P1: a reviewer spent all 131072 on reasoning
     r = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=json.dumps(req).encode(),
                                headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"], "Content-Type": "application/json"})
     resp = json.load(urllib.request.urlopen(r, timeout=3600)); P.dump(out / "response.json", resp)

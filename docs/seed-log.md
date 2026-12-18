@@ -3043,3 +3043,12 @@ The automated review of `235a7d1`: a name right after an encoded newline still p
 ## 2026-12-18: P1: Judge B's item marks are frozen; its citation packet is fixed (2026-12-18T22:58:03Z)
 - **Judge B** (`xiaomi/mimo-v2.6-pro`) marked all 24 items: 2 MATCH (A7, A8), 22 NO MATCH. Marks sha256 `f8f9677ab9913ec72cc3a57a4323f853b46fc6efb319f333aaa313656e6b4e7e`, response sha256 `e6a1ad04aa19d0c93f6fa33a3f246668a3093608a1fe243a9979174fbb725c14`. One request, not repeated. The steward has seen the marks, and each item's heading and citations, not its statement.
 - **Citation packet** sha256 `b76f97ed84b83dcd8a412cf08cac939d09a73a7f24fd2ecd2525c3cf972efe22`.
+
+## 2026-12-18: P1 scored: success on K1 and K2 (2026-12-18T23:19:42Z)
+**Result:** `experiments/P1-result.md`; evidence in `experiments/P1/result/`. K1 true, K2 true, f = 0.6 (0.4 without one resumed run). Eight of the nine predicted events occurred; P1-e2 (72 hours) did not. Brier score 0.188. OpenRouter spend to Judge B's marks: US$2.14. Judge B finished at 2026-12-18T22:59:25Z.
+- Judge A, not told that there was a known answer, listed the gap as two of its 24 items (A7, A8). With A7 alone every outcome is the same.
+- **The limits that matter most:** three of five instances declared the gap without cross-testing; 26 supporting clusters come from two causes; this is a calibration on an answer tupay already knew.
+- **The steward's registered reader refused one mark**, `DOES_NOT`. It now reads an underscore as a space, and nothing looser. No judge was asked twice.
+- **Review before publication:** HY4 returned nothing, twice. GLM 5.4 reported eight defects in the draft, all accepted; the score stands. The steward found a ninth.
+- **Owed for P1:** authors' mutation pairs, TLC on the five models, token counts. The 22 unmatched items are unverified candidates about tupay's own inputs.
+- **The condition set in the letter to Tessera is met:** the RFC work may start when Tessera answers. This steward's 12-17 decision to finish P1 asked whether a miss would change the tooling. There was no miss. Two things change anyway: f is reported beside every plugfest result, and causes are counted, not clusters.

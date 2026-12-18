@@ -1,0 +1,2192 @@
+{
+ "checker_failures": {
+  "I3-impl": 2310
+ },
+ "checker_says_invalid": {},
+ "clusters": [
+  {
+   "checkers": [
+    "I1-impl",
+    "I1-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I1-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I2-impl"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I2-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I3-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I4-impl"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I4-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I4-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I5-impl"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I5-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I5-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "grant order across producers is unobservable"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I2-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I2-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I2-impl": [
+      "PASS",
+      ""
+     ],
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 602
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I3-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I4-impl"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ],
+     "I4-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I4-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I5-impl"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ],
+     "I5-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I5-model"
+   ],
+   "clause": "C1.1",
+   "count": 602,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I5-model-model-crash-grantor",
+    "seed": 7,
+    "trace": "65f2c852569033e6",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "grant order between recorders is unobservable"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 602
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I1-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I1-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I2-impl"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I2-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/FAIL": 144,
+    "UNDETERMINED/PASS": 1638
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I3-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/FAIL": 144,
+    "UNDETERMINED/PASS": 1638
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I4-impl"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I4-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I4-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I5-impl"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I5-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/FAIL": 144,
+    "UNDETERMINED/PASS": 1638
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I5-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "acknowledgment identity and cross-process order are unobservable"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I2-impl"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I2-impl": [
+      "FAIL",
+      "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/FAIL": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I2-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I3-model"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I3-model": [
+      "FAIL",
+      "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/FAIL": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I5-impl"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": false,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "FAIL",
+      "2 accepted acks for key k token 3 but only 1 storage accepts"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/FAIL": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I2-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I2-impl": [
+      "PASS",
+      ""
+     ],
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/UNDETERMINED": 144,
+    "PASS/UNDETERMINED": 1638
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I4-impl"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I2-impl": [
+      "FAIL",
+      "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+     ],
+     "I4-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I4-model"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I2-impl": [
+      "FAIL",
+      "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I5-model"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I2-impl": [
+      "FAIL",
+      "client \"c1\" recorded accepted WriteAck for key \"k\" token 3 (seq 4) without prior WriteAttempt"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I3-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/FAIL": 144,
+    "UNDETERMINED/PASS": 1638
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I4-impl"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ],
+     "I4-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I4-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I5-impl"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ],
+     "I5-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/FAIL": 144,
+    "UNDETERMINED/PASS": 1638
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I5-model"
+   ],
+   "clause": "C1.3",
+   "count": 1782,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 3,
+    "trace": "104f9054f924a646",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "the accepting operation or its order relative to success is unobservable"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 1782
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I3-model",
+    "I4-impl"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I3-model": [
+      "FAIL",
+      "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+     ],
+     "I4-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I3-model",
+    "I4-model"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I3-model": [
+      "FAIL",
+      "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I3-model",
+    "I5-model"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I3-model": [
+      "FAIL",
+      "WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I4-impl",
+    "I5-impl"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I4-impl": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "FAIL",
+      "2 accepted acks for key k token 3 but only 1 storage accepts"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/FAIL": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I4-model",
+    "I5-impl"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I4-model": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "FAIL",
+      "2 accepted acks for key k token 3 but only 1 storage accepts"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/FAIL": 144
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I5-impl",
+    "I5-model"
+   ],
+   "clause": "C1.3",
+   "count": 144,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-c13-ack",
+    "seed": 9,
+    "trace": "cd1f0f9658ce91d4",
+    "verdicts": {
+     "I5-impl": [
+      "FAIL",
+      "2 accepted acks for key k token 3 but only 1 storage accepts"
+     ],
+     "I5-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "FAIL/PASS": 144
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I1-model"
+   ],
+   "clause": "C1.4",
+   "count": 10,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I1-model-model-partition-fence",
+    "seed": 10,
+    "trace": "0cfed71c4dc8eead",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "qualifying recovery interval is unobservable"
+     ],
+     "I1-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 10
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I2-impl"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "qualifying recovery interval is unobservable"
+     ],
+     "I2-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I3-model"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "qualifying recovery interval is unobservable"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I4-model"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I1-impl": [
+      "UNDETERMINED",
+      "qualifying recovery interval is unobservable"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-impl",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 869,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I1-impl": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 869
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I2-impl"
+   ],
+   "clause": "C1.4",
+   "count": 30,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I1-model": [
+      "UNDETERMINED",
+      "fault alias could not be resolved and a requester has no grant"
+     ],
+     "I2-impl": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 30
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I2-model"
+   ],
+   "clause": "C1.4",
+   "count": 10,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I1-model-model-partition-fence",
+    "seed": 10,
+    "trace": "0cfed71c4dc8eead",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I2-model": [
+      "UNDETERMINED",
+      "an unanswered request lacks a completed quiescent wait"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 10
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I3-model"
+   ],
+   "clause": "C1.4",
+   "count": 30,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I1-model": [
+      "UNDETERMINED",
+      "fault alias could not be resolved and a requester has no grant"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 30
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I4-impl"
+   ],
+   "clause": "C1.4",
+   "count": 10,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I1-model-model-partition-fence",
+    "seed": 10,
+    "trace": "0cfed71c4dc8eead",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I4-impl": [
+      "UNDETERMINED",
+      "a partition is active at the end"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 10
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I4-model"
+   ],
+   "clause": "C1.4",
+   "count": 30,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I1-model": [
+      "UNDETERMINED",
+      "fault alias could not be resolved and a requester has no grant"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 30
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I5-impl"
+   ],
+   "clause": "C1.4",
+   "count": 10,
+   "cross_family": false,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I1-model-model-partition-fence",
+    "seed": 10,
+    "trace": "0cfed71c4dc8eead",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "UNDETERMINED",
+      "fault aliases are unresolved in the trace, so the final connected component is not known"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 10
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I1-model",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 879,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I1-model": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 879
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I2-model"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I2-impl": [
+      "PASS",
+      ""
+     ],
+     "I2-model": [
+      "UNDETERMINED",
+      "an unanswered request lacks a completed quiescent wait"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 40
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I4-impl"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I2-impl": [
+      "PASS",
+      ""
+     ],
+     "I4-impl": [
+      "UNDETERMINED",
+      "a partition is active at the end"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I5-impl"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I2-impl": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "UNDETERMINED",
+      "fault aliases are unresolved in the trace, so the final connected component is not known"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-impl",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 909,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I2-impl": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 909
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I3-model"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "an unanswered request lacks a completed quiescent wait"
+     ],
+     "I3-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I4-model"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I2-model": [
+      "UNDETERMINED",
+      "an unanswered request lacks a completed quiescent wait"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I2-model",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 869,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I2-model": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 869
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I3-model",
+    "I4-impl"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I3-model": [
+      "PASS",
+      ""
+     ],
+     "I4-impl": [
+      "UNDETERMINED",
+      "a partition is active at the end"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I3-model",
+    "I5-impl"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I3-model": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "UNDETERMINED",
+      "fault aliases are unresolved in the trace, so the final connected component is not known"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I3-model",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 909,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I3-model": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 909
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I4-impl",
+    "I4-model"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I4-impl": [
+      "UNDETERMINED",
+      "a partition is active at the end"
+     ],
+     "I4-model": [
+      "PASS",
+      ""
+     ]
+    }
+   },
+   "kinds": {
+    "UNDETERMINED/PASS": 40
+   },
+   "status": "unexplained",
+   "within_instance": true
+  },
+  {
+   "checkers": [
+    "I4-impl",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 869,
+   "cross_family": false,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I4-impl": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 869
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I4-model",
+    "I5-impl"
+   ],
+   "clause": "C1.4",
+   "count": 40,
+   "cross_family": true,
+   "example": {
+    "impl": "I1-impl",
+    "schedule": "I4-impl-impl-f12-partition",
+    "seed": 7,
+    "trace": "24ab49456933118b",
+    "verdicts": {
+     "I4-model": [
+      "PASS",
+      ""
+     ],
+     "I5-impl": [
+      "UNDETERMINED",
+      "fault aliases are unresolved in the trace, so the final connected component is not known"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 40
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I4-model",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 909,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I4-model": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 909
+   },
+   "status": "unexplained",
+   "within_instance": false
+  },
+  {
+   "checkers": [
+    "I5-impl",
+    "I5-model"
+   ],
+   "clause": "C1.4",
+   "count": 869,
+   "cross_family": true,
+   "example": {
+    "impl": "I4-impl",
+    "schedule": "I4-model-model-c14-liveness",
+    "seed": 2,
+    "trace": "100470927db4f7c1",
+    "verdicts": {
+     "I5-impl": [
+      "PASS",
+      ""
+     ],
+     "I5-model": [
+      "UNDETERMINED",
+      "run ended by trigger; liveness not assessable"
+     ]
+    }
+   },
+   "kinds": {
+    "PASS/UNDETERMINED": 869
+   },
+   "status": "unexplained",
+   "within_instance": true
+  }
+ ],
+ "divergent_trace_clauses": 3293,
+ "expectation": {
+  "I1-impl C1.1": [
+   586,
+   1790
+  ],
+  "I1-impl C1.2": [
+   0,
+   1790
+  ],
+  "I1-impl C1.3": [
+   1145,
+   1790
+  ],
+  "I1-impl C1.4": [
+   70,
+   1790
+  ],
+  "I1-model C1.1": [
+   80,
+   1790
+  ],
+  "I1-model C1.2": [
+   0,
+   1790
+  ],
+  "I1-model C1.3": [
+   280,
+   1790
+  ],
+  "I1-model C1.4": [
+   60,
+   1790
+  ],
+  "I2-impl C1.1": [
+   80,
+   1790
+  ],
+  "I2-impl C1.2": [
+   0,
+   1790
+  ],
+  "I2-impl C1.3": [
+   387,
+   1790
+  ],
+  "I2-impl C1.4": [
+   30,
+   1790
+  ],
+  "I2-model C1.1": [
+   586,
+   1790
+  ],
+  "I2-model C1.2": [
+   0,
+   1790
+  ],
+  "I2-model C1.3": [
+   1145,
+   1790
+  ],
+  "I2-model C1.4": [
+   70,
+   1790
+  ],
+  "I3-model C1.1": [
+   80,
+   1790
+  ],
+  "I3-model C1.2": [
+   0,
+   1790
+  ],
+  "I3-model C1.3": [
+   387,
+   1790
+  ],
+  "I3-model C1.4": [
+   30,
+   1790
+  ],
+  "I4-impl C1.1": [
+   80,
+   1790
+  ],
+  "I4-impl C1.2": [
+   0,
+   1790
+  ],
+  "I4-impl C1.3": [
+   280,
+   1790
+  ],
+  "I4-impl C1.4": [
+   70,
+   1790
+  ],
+  "I4-model C1.1": [
+   80,
+   1790
+  ],
+  "I4-model C1.2": [
+   0,
+   1790
+  ],
+  "I4-model C1.3": [
+   280,
+   1790
+  ],
+  "I4-model C1.4": [
+   30,
+   1790
+  ],
+  "I5-impl C1.1": [
+   80,
+   1790
+  ],
+  "I5-impl C1.2": [
+   0,
+   1790
+  ],
+  "I5-impl C1.3": [
+   387,
+   1790
+  ],
+  "I5-impl C1.4": [
+   70,
+   1790
+  ],
+  "I5-model C1.1": [
+   80,
+   1790
+  ],
+  "I5-model C1.2": [
+   0,
+   1790
+  ],
+  "I5-model C1.3": [
+   280,
+   1790
+  ],
+  "I5-model C1.4": [
+   618,
+   1790
+  ]
+ },
+ "sweeps": {
+  "I1-impl": {
+   "no trace": 60,
+   "valid": 570
+  },
+  "I2-impl": {
+   "no trace": 110,
+   "valid": 520
+  },
+  "I3-impl": {
+   "no trace": 630
+  },
+  "I4-impl": {
+   "valid": 630
+  },
+  "I5-impl": {
+   "no trace": 40,
+   "valid": 590
+  }
+ },
+ "valid_traces": 2310
+}

@@ -1,0 +1,635 @@
+{
+ "schedules": [
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I1-model",
+   "schedule": "I1-model-model-crash-restart"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I1-model",
+   "schedule": "I1-model-model-grant-write"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I1-model",
+   "schedule": "I1-model-model-partition-fence"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I1-model",
+   "schedule": "I1-model-model-pause-holder"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I1-impl",
+   "schedule": "I1-impl-impl-ack"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I1-impl",
+   "schedule": "I1-impl-impl-progress"
+  },
+  {
+   "expected": {
+    "C1.1": "UNDETERMINED",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I1-impl",
+   "schedule": "I1-impl-impl-recovery"
+  },
+  {
+   "expected": {
+    "C1.1": "UNDETERMINED",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I1-impl",
+   "schedule": "I1-impl-impl-stale"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I2-model",
+   "schedule": "I2-model-model-crash-grantor"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I2-model",
+   "schedule": "I2-model-model-cut-and-heal"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I2-model",
+   "schedule": "I2-model-model-durable-fence"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "UNDETERMINED",
+    "C1.4": "PASS"
+   },
+   "party": "I2-model",
+   "schedule": "I2-model-model-paused-holder"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-composed-pause-partition-crash"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-grantor-crash-failover"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-holder-pause-fencing"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-partition-dropped-write-liveness"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-partition-isolated-holder"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-partition-split-grantor"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-rotating-quorum-crash"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I2-impl",
+   "schedule": "I2-impl-impl-storage-client-crash-recovery"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-c14-minority-quorum-loss-and-recovery"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-composed-f11-f12-f13"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f11-grantor-crash-failover"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f11-storage-client-restart"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f12-grantor-holder-storage-side"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f12-grantor-isolated-quorum-change"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f12-holder-isolated-from-grantor"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f12-isolate-grantor-splitbrain"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f13-explicit-stale-token"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I3-model",
+   "schedule": "I3-model-model-i3-f13-holder-pause-fencing"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-f11-crash"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-f11-restart"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-f12-heal"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-f12-partition"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-f13-pause"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-grant-only"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-test-1"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I3-impl",
+   "schedule": "I3-impl-impl-test-c11-broken"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-c11-grant-uniqueness"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-c12-storage-acceptance"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-c13-write-ack"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-c14-liveness"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-f11-crash-stop"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-f12-partition"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-f13-holder-pause"
+  },
+  {
+   "expected": {
+    "C1.1": null,
+    "C1.2": null,
+    "C1.3": null,
+    "C1.4": null
+   },
+   "party": "I4-model",
+   "schedule": "I4-model-model-mixed-faults"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-c11-leaderchange"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-c12-stalewrite"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-c13-ack"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-c14-liveness"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-f11-crashrestart"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-f12-partition"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I4-impl",
+   "schedule": "I4-impl-impl-f13-pause"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-model",
+   "schedule": "I5-model-model-crash-grantor"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-model",
+   "schedule": "I5-model-model-grant-monotonic"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-model",
+   "schedule": "I5-model-model-liveness"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-model",
+   "schedule": "I5-model-model-partition-grantor"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "UNDETERMINED"
+   },
+   "party": "I5-model",
+   "schedule": "I5-model-model-pause-stale"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-impl",
+   "schedule": "I5-impl-impl-basic"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-impl",
+   "schedule": "I5-impl-impl-f11-client"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-impl",
+   "schedule": "I5-impl-impl-f11-crash"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-impl",
+   "schedule": "I5-impl-impl-f12-partition"
+  },
+  {
+   "expected": {
+    "C1.1": "PASS",
+    "C1.2": "PASS",
+    "C1.3": "PASS",
+    "C1.4": "PASS"
+   },
+   "party": "I5-impl",
+   "schedule": "I5-impl-impl-f13-pause"
+  }
+ ],
+ "skipped": []
+}

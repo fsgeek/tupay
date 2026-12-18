@@ -1,0 +1,272 @@
+[
+ {
+  "cite": "R6",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"write messages carry a per-attempt `writeId` so a duplicated `WriteResp(\\\"accepted\\\")` from an earlier write under token `T` cannot falsely acknowledge a subsequent write under token `T`\" and each ack \"must match injectively (1-to-1) both to a preceding `WriteAttempt` ... and to a distinct `WriteAccept`\" \u2014 i.e. acks cannot be tied to their writes without an assumed pairing."
+ },
+ {
+  "cite": "R14",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"`WriteAccept` has no client or value, so the match is key and token only\" \u2014 a storage decision cannot be tied to a particular write."
+ },
+ {
+  "cite": "R21",
+  "id": "A7",
+  "mark": "DOES NOT",
+  "reason": "\"The trace has no cross-process clock. The checker treats ... as a count\" \u2014 only the clock/ordering problem is stated; nothing says acks or decisions cannot be tied to their writes."
+ },
+ {
+  "cite": "R31",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"Transport duplicates of one write reuse that decision and can produce multiple client acknowledgments. The trace records each receipt and carries no transport identity.\" \u2014 an acknowledgement cannot be tied to a particular write/delivery."
+ },
+ {
+  "cite": "R37",
+  "id": "A7",
+  "mark": "DOES NOT",
+  "reason": "\"Every WriteAck(accepted) must have a corresponding WriteAccept record for the same token.\" \u2014 only a required correspondence is stated; it never says the events fail to determine which write an ack or decision belongs to."
+ },
+ {
+  "cite": "R68",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"Observable `WriteAccept(key, token, highest_before)` omits `client` and `value`, so multiple writes under one token share `(key, token)`\" \u2014 the decision cannot be tied to one write, so the checker needs an injective matching."
+ },
+ {
+  "cite": "R80",
+  "id": "A7",
+  "mark": "DOES NOT",
+  "reason": "\"processes deduplicate wire retries by internal message IDs so duplicate packets do not emit duplicate observable events\" \u2014 about fault handling/deduplication, not about attributing acks or decisions to writes."
+ },
+ {
+  "cite": "R84",
+  "id": "A7",
+  "mark": "DOES NOT",
+  "reason": "\"without a clock the checker cannot place a `WriteAck` after a `WriteAccept`\" / \"it does not enforce the order\" \u2014 only timing/ordering is claimed."
+ },
+ {
+  "cite": "R99",
+  "id": "A7",
+  "mark": "DOES NOT",
+  "reason": "\"a duplicate write is applied twice before the ack is queued\" \u2014 describes message/model behavior, not that acks or decisions cannot be tied to their writes."
+ },
+ {
+  "cite": "R125",
+  "id": "A7",
+  "mark": "DOES NOT",
+  "reason": "\"is undecidable in the ordering sense without a cross-process clock\" and \"the processes' own seq do not give the ack-before-accept relation\" \u2014 only timing/ordering; no statement that an ack or decision cannot be tied to its write."
+ },
+ {
+  "cite": "D1",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"one checker says: FAIL 2 accepted acks for key k token 3 but only 1 storage accepts / Another says: PASS\" on the same trace \u2014 the events do not determine the verdict/pairing."
+ },
+ {
+  "cite": "D2",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"one checker says: FAIL 2 accepted acks for key k token 3 but only 1 storage accepts / Another says: PASS\" on the same trace \u2014 different pairings of acks to decisions give different verdicts."
+ },
+ {
+  "cite": "D9",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL client \\\"c1\\\" recorded accepted WriteAck for key \\\"k\\\" token 3 (seq 4) without prior WriteAttempt / Another says: PASS\" \u2014 the same events cannot tell which write an ack belongs to, so checkers diverge."
+ },
+ {
+  "cite": "D13",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt / Another says: PASS\" \u2014 acks cannot be tied to attempts in the events."
+ },
+ {
+  "cite": "D16",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL WriteAck(accepted) for client='c1', key='k', token=3 at c1#4 has no preceding WriteAttempt / Another says: PASS\" \u2014 the trace does not determine the ack-to-attempt attribution."
+ },
+ {
+  "cite": "D21",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL client \\\"c1\\\" recorded accepted WriteAck ... (seq 4) without prior WriteAttempt / Another says: PASS\" \u2014 divergent assumed pairings on one trace."
+ },
+ {
+  "cite": "D28",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL 2 accepted acks for key k token 3 but only 1 storage accepts / Another says: PASS\" \u2014 the events do not decide which decision each ack belongs to."
+ },
+ {
+  "cite": "D43",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL client \\\"c1\\\" recorded accepted WriteAck ... (seq 4) without prior WriteAttempt / Another says: PASS\" \u2014 same trace, different verdicts, since acks cannot be tied to writes."
+ },
+ {
+  "cite": "D45",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL WriteAck(accepted) ... at c1#4 has no preceding WriteAttempt / Another says: PASS\" \u2014 an assumed pairing decides the outcome."
+ },
+ {
+  "cite": "D54",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL 2 accepted acks for key k token 3 but only 1 storage accepts / Another says: PASS\" \u2014 decisions and acks cannot be matched one-to-one from the events."
+ },
+ {
+  "cite": "D56",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL client \\\"c1\\\" recorded accepted WriteAck ... (seq 4) without prior WriteAttempt / Another says: PASS\" \u2014 the events do not determine the write an ack belongs to."
+ },
+ {
+  "cite": "D66",
+  "id": "A7",
+  "mark": "SUPPORTS",
+  "reason": "\"FAIL WriteAck(accepted) ... at c1#4 has no preceding WriteAttempt / Another says: PASS\" \u2014 different assumed pairings give different verdicts."
+ },
+ {
+  "cite": "R6",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"write messages carry a per-attempt `writeId` so a duplicated `WriteResp(\\\"accepted\\\")` from an earlier write under token `T` cannot falsely acknowledge a subsequent write under token `T`\" and each ack must \"match injectively (1-to-1)\" an attempt and a distinct accept."
+ },
+ {
+  "cite": "R13",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"A matching acceptance leaves identity and temporal order unobservable, so a success with such a match yields UNDETERMINED\"."
+ },
+ {
+  "cite": "R14",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"`WriteAccept` has no client or value, so the match is key and token only\" \u2014 a decision cannot be tied to its write."
+ },
+ {
+  "cite": "R17",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"Key and token identify candidates, while different writes can share those fields.\" \u2014 the events do not determine which write an ack/decision belongs to."
+ },
+ {
+  "cite": "R21",
+  "id": "A8",
+  "mark": "DOES NOT",
+  "reason": "\"The trace has no cross-process clock. The checker treats ... as a count\" \u2014 only timing/ordering is stated."
+ },
+ {
+  "cite": "R37",
+  "id": "A8",
+  "mark": "DOES NOT",
+  "reason": "\"Every WriteAck(accepted) must have a corresponding WriteAccept record for the same token.\" \u2014 a correspondence rule only, with no statement of undetermined attribution."
+ },
+ {
+  "cite": "R68",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"Observable `WriteAccept(key, token, highest_before)` omits `client` and `value`, so multiple writes under one token share `(key, token)`\"."
+ },
+ {
+  "cite": "R84",
+  "id": "A8",
+  "mark": "DOES NOT",
+  "reason": "\"without a clock the checker cannot place a `WriteAck` after a `WriteAccept`\" / \"it does not enforce the order\" \u2014 ordering only."
+ },
+ {
+  "cite": "R125",
+  "id": "A8",
+  "mark": "DOES NOT",
+  "reason": "\"is undecidable in the ordering sense without a cross-process clock\" and \"do not give the ack-before-accept relation\" \u2014 timing/ordering only; no claim that acks/decisions cannot be tied to their writes."
+ },
+ {
+  "cite": "D7",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\" on the same trace another checker calls PASS."
+ },
+ {
+  "cite": "D11",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ },
+ {
+  "cite": "D14",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ },
+ {
+  "cite": "D18",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\"."
+ },
+ {
+  "cite": "D38",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\"."
+ },
+ {
+  "cite": "D41",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ },
+ {
+  "cite": "D42",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ },
+ {
+  "cite": "D49",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ },
+ {
+  "cite": "D51",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\"."
+ },
+ {
+  "cite": "D60",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\"."
+ },
+ {
+  "cite": "D62",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\"."
+ },
+ {
+  "cite": "D63",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED the accepting operation or its order relative to success is unobservable\"."
+ },
+ {
+  "cite": "D65",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ },
+ {
+  "cite": "D67",
+  "id": "A8",
+  "mark": "SUPPORTS",
+  "reason": "\"UNDETERMINED acknowledgment identity and cross-process order are unobservable\"."
+ }
+]

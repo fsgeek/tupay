@@ -1,0 +1,10 @@
+{
+  "Request": {"proc": "str", "seq": "int", "client": "str", "key": "str"},
+  "Grant": {"proc": "str", "seq": "int", "client": "str", "key": "str", "token": "int", "lifetime": "number", "grantor_term": "int"},
+  "WriteAttempt": {"proc": "str", "seq": "int", "client": "str", "key": "str", "token": "int", "value": "str"},
+  "WriteAccept": {"proc": "str", "seq": "int", "key": "str", "token": "int", "highest_before": "int"},
+  "WriteReject": {"proc": "str", "seq": "int", "key": "str", "token": "int", "highest_before": "int"},
+  "WriteAck": {"proc": "str", "seq": "int", "client": "str", "key": "str", "token": "int", "outcome": ["accepted", "rejected"]},
+  "Fault": {"proc": "str", "seq": "int", "step": "int", "action": "object"},
+  "End": {"proc": "str", "seq": "int", "reason": ["quiescent", "trigger", "bound"]}
+}

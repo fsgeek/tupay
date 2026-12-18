@@ -2955,3 +2955,16 @@ Read from the RFC Editor's errata index today. **Only ids, sections, types, stat
 
 ## 2026-12-18: P1: I5 implementation (Grok) first version in and exported (2026-12-18T20:27:34Z)
 2026-12-18T19:50:08Z to 2026-12-18T20:27:23Z, exit 0. Export: every author commit after the pinned tip is `G`; `first version:` is `e91dc3f`. Model string most often seen in the transcript: grok-4.7-build (1 times). Not read beyond commit subjects. I5 model is still running.
+
+## 2026-12-18: the plugfest engine written and tested; operational choices fixed before any instance is run or read (2026-12-18T20:31:13Z)
+`plugfest/tools/plugfest.py` (reusable: parties, families, clauses, encoding and limits come from a config), `encoding-v1.json`, and `selftest.py`. The self-test runs three toy instances through the real sandbox: 11 checks pass, and 8 deliberately broken engines are each caught by the check named for them. Its first run caught 6 of 8: one mutant's planted symlink pointed at a file that was no schedule, and one check crashed where it should have failed. Both were faults of the test and are fixed.
+**Choices the registration leaves open, fixed now (not outcome-informed; no instance's work has been read or run):**
+1. **Validity** (§5.3) is decided by a mechanical reading of the encoding's "Validity" section. An invalid trace goes to no checker. A checker that prints `INVALID` on a valid trace gives no verdicts for it, and that is counted and reported per checker.
+2. **Schedules run in seed order**: every schedule gets seed 1 before any gets seed 2, so an exhausted one-hour budget costs repetitions before coverage. Runs not reached are recorded as such.
+3. **Caps per run:** 120 s for an implementation run, 60 s for a check. A run stopped by the cap that left a valid trace keeps it.
+4. **Parallel workers** (8), each run in its own sandbox with its own loopback network, so ports cannot collide. Load may shift timing; it is the same for every implementation.
+5. **Build steps:** the registered commands are run as committed. If one needs a build that its README documents, that documented step is run once and recorded. No other repair is made.
+6. **A checker sees an opaque trace name**, never the implementation or the schedule's source.
+7. **The example for a cluster** is its smallest trace in bytes, ties broken by name.
+8. **§6's build test** is applied to the registered conditions and reported separately from 1 to 7.
+**Still owed before reading:** the judge packets, the sealed key and its shuffle, with their own mutation pairs.

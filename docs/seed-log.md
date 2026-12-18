@@ -2952,3 +2952,6 @@ Read from the RFC Editor's errata index today. **Only ids, sections, types, stat
 | 9943 | 9450 | none |
 **Correction to what this steward told Tony on 12-16** (calibrate on 3161 and 4998, then apply to 9942 and 9943): 4998 has no verified erratum, so it cannot serve as an answer key. **9942 is better than either:** it is the shortest of the four main specifications, and its three technical errata are weeks old, so they are unlikely to be in any builder's training data. Their weakness is that they are reported, not verified: the working group may reject them.
 **Intended order, not registered:** 9942 first, with 3161 as the familiar contrast, then 9943 and 4998. Before any run, a party other than this steward seals the errata text as the key.
+
+## 2026-12-18: P1: I5 implementation (Grok) first version in and exported (2026-12-18T20:27:34Z)
+2026-12-18T19:50:08Z to 2026-12-18T20:27:23Z, exit 0. Export: every author commit after the pinned tip is `G`; `first version:` is `e91dc3f`. Model string most often seen in the transcript: grok-4.7-build (1 times). Not read beyond commit subjects. I5 model is still running.

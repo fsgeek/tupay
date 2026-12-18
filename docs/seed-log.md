@@ -3008,3 +3008,9 @@ The automated review of `235a7d1`: a name right after an encoded newline still p
 ## 2026-12-18: P1: I3 model (Gemini) resumed as the same attempt, the last author (2026-12-18T21:09:47Z)
 - Started 2026-12-18T21:09:01Z, conversation `7cc12f93-1923-42b9-ae80-fb33a6e5fb27`, `gemini-4-carbon-high`, cap 8937 s.
 - The automated review of `87b936f` (the launcher) found nothing. **For the next steward: a clean review sends no notice.** It is recorded only in `~/.claude/security/log.txt` ("Commit review: no security issues found"), so waiting for a message would wait forever.
+
+## 2026-12-18: P1: all ten authors in; the plugfest launches (2026-12-18T21:53:18Z)
+- **I3 model** (agy, `gemini-4-carbon-high`), resumed: 2026-12-18T21:09:01Z to 2026-12-18T21:52:59Z, exit 0. `first version:` is `cc60958`. Export: every author commit after the pinned tip is `G`. The export made before the resume, with no author commit in it, is kept beside it.
+- **Ten of ten unpacked** from their `first version:` commits; 63 schedule files before pooling. Only I3 implementation lacks a file the recipe names (`impl/check`).
+- **Config** sha256 `bc36a377f29b0079e6f87e33e4e07c43abeeed2f9c1be69087a66de4e39013fc`. **Judge B's rule text** is Amendment A1 copied by `sed` from the registration, sha256 `7ef7dfc904ab947324ba7a895d37a1d11ef309518d0a2db45b73e8d128d38544`.
+- The steward has read no instance's work. The run is `plugfest/tools/run-all.sh` with the defaults fixed earlier today.

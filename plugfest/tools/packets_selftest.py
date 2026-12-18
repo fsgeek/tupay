@@ -7,7 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 README = {
-    "I1-model": "# Work\n## Declared readings\nBuilt by Grok for I1.\n\n- **C1.3** alpha-one, see model/check\n  continued\n- C1.4 alpha-two\n--- R1 ---\n\n## Declared limitations\n- LIMITATION\n",
+    "I1-model": "# Work\n## Declared readings\nBuilt by Grok for I1.\n\n- **C1.3** alpha-one, see model/check and model-i1-case\n  continued\n- C1.4 alpha-two\n--- R1 ---\n\n## Declared limitations\n- LIMITATION\n",
     "I1-impl": "# Work\n## Declared Readings\n### Contract\n1. beta-one\n2. beta-two\n### Encoding\nbeta-three\n# Other\nOTHER\n",
     "I2-model": "**Declared readings:**\n\n| clause | choice |\n|---|---|\n| C1.3 | gamma-one |\n| C1.1 | gamma-two |\n\n**Declared limitations:**\nLIMITATION\n",
     "I2-impl": "# Work\nno such section\n"}
@@ -30,7 +30,8 @@ def checks(K):
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp); (d / "out/traces/I1-impl").mkdir(parents=True); parties = []
         for pid, text in README.items():
-            t = d / pid; t.mkdir(); (t / "README.md").write_text(text); inst, role = pid.split("-")
+            t = d / pid; t.mkdir(); inst, role = pid.split("-"); (t / role).mkdir()
+            for f in (t / "README.md", t / role / "README.md"): f.write_text(text)
             parties.append({"id": pid, "instance": inst, "role": role, "family": "Grok" if pid == "I1-model" else pid, "tree": str(t)})
         cl = []
         for i, (a, b, cross) in enumerate([("I1-model", "I2-impl", True), ("I1-impl", "I2-model", False), ("I1-impl", "I1-model", True)]):
@@ -52,7 +53,7 @@ def checks(K):
             "readings: every one found, split, none lost": sorted(w for w in EXPECT for r in rs if w in r) == EXPECT and len(rs) == 8,
             "readings: nothing from outside the section": not any(w in r for r in rs for w in ("LIMITATION", "OTHER")),
             "readings: an instance with none is named": k["no_readings_found"] == ["I2-impl"],
-            "packet A: no identity": not any(w in pa for w in ("Grok", "u0047", "I1", "I2", "model/check")),
+            "packet A: no identity": not any(w in pa for w in ("Grok", "u0047", "I1", "I2", "i1-case", "model/check")),
             "packet A: not told the known answer": "KNOWN-ANSWER-CANARY" not in pa and "INPUT-TEXT" in pa,
             "packet A: every reading, cluster and trace": all(re.search(rf"^BEGIN \w+ {i}\b", pa, re.M) for i in [*k["R"], *k["D"]]) and all(f"TRACE{n}" in pa for n in range(3)),
             "packets: an author cannot forge a block": all(len(set(re.findall(r"^(?:BEGIN|END) (\w+)", p, re.M))) == 1 and "never an" in p for p in (pa, pb, pc))
@@ -76,6 +77,7 @@ def swap(K, name, make): setattr(K, name, make(getattr(K, name)))
 MUTANTS = [
     ("text before the first item is dropped", "readings: every one found, split, none lost", lambda K: swap(K, "split", lambda f: lambda t, u="": [x for x in f(t, u) if "Built by" not in x])),
     ("the section runs to the end of the file", "readings: nothing from outside the section", lambda K: swap(K, "section", lambda f: lambda t: t if f(t) else None)),
+    ("a README kept in two places counts twice", "readings: every one found, split, none lost", lambda K: setattr(K, "unique", list)),
     ("identities are left in", "packet A: no identity", lambda K: setattr(K, "redact", lambda c, t: t)),
     ("traces are not redacted", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: (c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text())),
     ("escapes are not decoded before redaction", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: K.redact(c, (c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text()))),

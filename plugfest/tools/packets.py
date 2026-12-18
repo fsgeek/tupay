@@ -74,8 +74,13 @@ def split(text, under=""):
 def redact(c, text):
     """Remove what names an instance or a family. What a reading says about its own method (a model, a Go type) stays."""
     for w in sorted(c["redact"], key=len, reverse=True): text = re.sub(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])", "[x]", text, flags=re.I)
-    text = re.sub(r"\bI\d+-(?:model|impl)(?:-[\w.-]+)?|\bI[1-9]\b", "[x]", text)
+    text = re.sub(r"\bI\d+-(?:model|impl)(?:-[\w.-]+)?|\bI[1-9]\b", "[x]", text, flags=re.I)
     return re.sub(r"\b(?:model|impl)/", "work/", text)
+
+
+def unique(items):
+    """Each reading once per builder: some keep the same README in two places."""
+    return list(dict.fromkeys(items))
 
 
 # ---- the sealed key ------------------------------------------------------------------------------------------------
@@ -85,7 +90,7 @@ def key(c):
         got = []
         for sub in (".", p["role"]):
             got += [s for f in P.files_in(p["tree"], sub) if f.name.lower() == "readme.md" for s in [section(f.read_text(errors="replace"))] if s]
-        items = [i for s in got for i in split(s)]
+        items = unique(i for s in got for i in split(s))
         if not items: missing.append(p["id"])
         rs += [{"party": p["id"], "instance": p["instance"], "role": p["role"], "text": redact(c, i)} for i in items]
     ds = [{"cluster": k, "cross_family": k["cross_family"]} for k in reg["clusters"]]

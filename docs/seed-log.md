@@ -2940,3 +2940,15 @@ The rotation entry says the unit passed "at 11:17 local". That time was typed fr
 - **Launched** with the launcher unchanged: I5 model (hermes, `deepseek/deepseek-v4.1-flash`), started 2026-12-18T19:50:07Z, and I5 implementation (Grok), started 2026-12-18T19:50:08Z. I3 model's resume needs an agy resume path in the launcher, edited only when nothing is running.
 - **Tony's counsel (his words in khipumaq):** tupay itself probably is not the service that earns money yet; systems tupay can build may be. The record of what was done, success or failure, is kept, and customers who want only validation will go elsewhere, "which I think is exactly what we want".
 - **Steward's answer, given before that:** a possible service is showing a specification's owner where independent builders read it differently, with a concrete example of each. P1 tests whether the method can do that. Not decided.
+
+## 2026-12-18: the errata checked: RFC 9942 is the calibration target, and RFC 4998 is not (2026-12-18T19:50:54Z)
+Read from the RFC Editor's errata index today. **Only ids, sections, types, status and dates were read, not the text of any erratum**, so that this steward can still write the registration.
+| RFC | Words | Errata relevant here |
+|---|---|---|
+| 3161 | 7231 | three verified, all technical (1879, 2931, 2932), from 2009 and 2011; others held or rejected |
+| 5816 | 1317 | none |
+| 4998 | 9142 | one reported (7411, 2023), none verified |
+| 9942 | 4599 | three reported, all technical: 9316 and 9317 (2026-11-18), 9386 (2026-12-01); none verified yet |
+| 9943 | 9450 | none |
+**Correction to what this steward told Tony on 12-16** (calibrate on 3161 and 4998, then apply to 9942 and 9943): 4998 has no verified erratum, so it cannot serve as an answer key. **9942 is better than either:** it is the shortest of the four main specifications, and its three technical errata are weeks old, so they are unlikely to be in any builder's training data. Their weakness is that they are reported, not verified: the working group may reject them.
+**Intended order, not registered:** 9942 first, with 3161 as the familiar contrast, then 9943 and 4998. Before any run, a party other than this steward seals the errata text as the key.

@@ -41,7 +41,7 @@ def build(d, port):
             pid = f"{inst}-{role}"; t = d / "trees" / pid; (t / role).mkdir(parents=True); s = t / "testbed/schedules"; s.mkdir(parents=True)
             (s / f"{role}-a.yaml").write_text("schedule: a   # C1.3: PASS\nsteps: []\nend: quiescent\n")
             c14 = "FAIL no grant" if pid == "I3-impl" else "PASS"
-            extra = "grep -q /traces/ /proc/self/mountinfo && echo leak; grep -q I1 /trace.jsonl && echo leak; case \"$1\" in *I[1-3]*) echo leak;; esac"
+            extra = "echo progress >&2; grep -q /traces/ /proc/self/mountinfo && echo leak; grep -q I1 /trace.jsonl && echo leak; case \"$1\" in *I[1-3]*) echo leak;; esac"
             (t / role / "check").write_text(CHECK % (extra, c13[pid], c14)); (t / role / "check").chmod(0o755)
             if role == "impl":
                 body = {"I1": NET % ("127.0.0.1", port), "I2": 'EXTRA = ""\nif seed == "2": EXTRA = json.dumps({"proc":"s","seq":1,"event":"WriteAccept","key":"k","token":True,"highest_before":0}) + "\\n"',
@@ -108,6 +108,8 @@ MUTANTS = [
      lambda P: setattr(P, "shutil", type("S", (), {**vars(P.shutil), "copyfile": staticmethod(lambda a, b: (b.unlink(missing_ok=True), b.symlink_to(a)))}))),
     ("a checker is told which implementation it judges", "checkers: every checker answers in the grammar, and sees no identity",
      lambda P: swap(P, "sandbox", lambda f: lambda c, p, t, h, b, a: f(c, p, t, h, [(k, x, "/I1.jsonl" if i == "/trace.jsonl" else i) for k, x, i in b], [x.replace("/trace.jsonl", "/I1.jsonl") for x in a]))),
+    ("stderr is read as part of the answer", "checkers: every checker answers in the grammar, and sees no identity",
+     lambda P: swap(P, "run", lambda f: lambda *a: (lambda r: (r[0], r[3] + r[1], r[2], r[3]))(f(*a)))),
     ("UNDETERMINED is treated as PASS", "register: exactly the planted clusters",
      lambda P: swap(P, "parse", lambda f: lambda o, cl: f(o.replace("UNDETERMINED which write", "PASS"), cl))),
     ("only the first clause that differs is registered", "register: exactly the planted clusters",

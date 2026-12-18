@@ -91,18 +91,21 @@ def workspace(c, party, where, src=None):
 
 
 def run(argv, timeout, fsize=None, out_max=20000):
+    """(exit code or "timeout", stdout, seconds, stderr). The streams stay apart: a tool's progress messages on stderr are
+    not part of a checker's answer (P1, 2026-12-18: go's download lines cost one correct checker a trace)."""
     pre = ["prlimit", f"--fsize={fsize}"] if fsize else []
     t0 = time.monotonic()
-    p = subprocess.Popen(pre + argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    kept = bytearray()
-    def drain():
-        for b in iter(lambda: p.stdout.read(65536), b""):
-            if len(kept) < out_max: kept.extend(b[:out_max - len(kept)])
-    t = threading.Thread(target=drain, daemon=True); t.start()
+    p = subprocess.Popen(pre + argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    kept = {"out": bytearray(), "err": bytearray()}
+    def drain(f, k):
+        for b in iter(lambda: f.read(65536), b""):
+            if len(k) < out_max: k.extend(b[:out_max - len(k)])
+    ts = [threading.Thread(target=drain, args=a, daemon=True) for a in ((p.stdout, kept["out"]), (p.stderr, kept["err"]))]
+    for t in ts: t.start()
     try: rc = p.wait(timeout=max(0.1, timeout))
     except subprocess.TimeoutExpired: p.kill(); p.wait(); rc = "timeout"
-    t.join(5)
-    return rc, bytes(kept).decode(errors="replace"), round(time.monotonic() - t0, 2)
+    for t in ts: t.join(5)
+    return rc, bytes(kept["out"]).decode(errors="replace"), round(time.monotonic() - t0, 2), bytes(kept["err"]).decode(errors="replace")
 
 
 def prepare(c, party, work, sched):
@@ -114,8 +117,8 @@ def prepare(c, party, work, sched):
             if q.is_symlink(): q.unlink()
         shutil.rmtree(sd, ignore_errors=True); shutil.copytree(sched, sd)
     if party.get("build"):
-        rc, out, s = run(sandbox(c, party, base / "tree", base / "home", [], party["build"]), 900)
-        note = {"argv": party["build"], "rc": rc, "s": s, "tail": out[-2000:]}
+        rc, out, s, err = run(sandbox(c, party, base / "tree", base / "home", [], party["build"]), 900)
+        note = {"argv": party["build"], "rc": rc, "s": s, "tail": (out + err)[-2000:]}
     return base, note
 
 
@@ -135,8 +138,8 @@ def sweep(c, pid):
         else:
             od = ws / "out"; shutil.rmtree(od, ignore_errors=True); od.mkdir()
             argv = sandbox(c, party, ws / "tree", ws / "home", [("bind", od, "/out")], ["impl/run", name, str(seed), "/out/t.jsonl"])
-            rc, out, s = run(argv, min(left, c["run_s"]), c["trace_max"])
-            row.update(rc=rc, s=s, status="no trace", tail=out[-400:])
+            rc, out, s, err = run(argv, min(left, c["run_s"]), c["trace_max"])
+            row.update(rc=rc, s=s, status="no trace", tail=(out + err)[-400:])
             f = od / "t.jsonl"
             if plain(f) and f.stat().st_size:
                 data = f.read_bytes(); h = hashlib.sha256(data).hexdigest()
@@ -238,10 +241,10 @@ def check(c, pid):
         # A copy at a neutral path: the sandbox's /proc/self/mountinfo shows the source of every bind, and the original's
         # path names the implementation (security review of 449ee35, 2026-12-18).
         src = ws / "in.jsonl"; shutil.copyfile(c["out"] / "traces" / r["impl"] / f"{r['trace']}.jsonl", src)
-        rc, out, s = run(sandbox(c, party, ws / "tree", ws / "home", [("ro-bind", src, "/trace.jsonl")], [cmd, "/trace.jsonl"]), c["check_s"])
+        rc, out, s, err = run(sandbox(c, party, ws / "tree", ws / "home", [("ro-bind", src, "/trace.jsonl")], [cmd, "/trace.jsonl"]), c["check_s"])
         v = parse(out, c["clauses"]) if rc != "timeout" else None
         row = {"checker": pid, "trace": r["trace"], "rc": rc, "s": s, "verdicts": v}
-        if v is None: row["tail"] = out[-400:]
+        if v is None: row["tail"] = (out + err)[-400:]
         with lock: rows.append(row)
     if ts:
         one(base, ts[0]); spread(c, party, work, base, ts[1:], one)

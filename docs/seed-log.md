@@ -2997,3 +2997,10 @@ The automated review of `235a7d1`: a name right after an encoded newline still p
 - `deepseek/deepseek-v4.1-flash`: 2026-12-18T19:50:07Z to 2026-12-18T21:06:16Z, exit 0. `first version:` is `2e0231d`. Export: every author commit after the pinned tip is `G`. Not read beyond commit subjects.
 - **Launcher:** `RESUME` now takes an agy conversation id as well, with the prompt SMR used for a quota stop. Edited with nothing running. Tested in a fake home with `systemd-run` replaced by a stub: the resume passes `--conversation`, a cap of 8937 s and the pin; another harness, a malformed id, a cap over 3 h and a reused run name are each refused; a plain agy run is unchanged.
 - **I3 model** has 8937 s left of its 3 h. It is resumed when the automated review of this commit is back and answered.
+
+## 2026-12-18: P1's plugfest is ready to run once the tenth author is in (2026-12-18T21:08:42Z)
+- `plugfest/tools/p1-trees.sh` unpacks each author's `first version:` commit from its verified export, as data. Nine of ten are unpacked. **File existence only was checked, no content:** every `run` and `check` the recipe names is present and executable, except that **I3 implementation committed no `impl/check`**. Under §6 that checker contributes no verdicts. It is not repaired.
+- `experiments/P1/plugfest-config.py` writes the config (private, since it names private paths). The judge inputs are §3's files, without `ROLE`, which is one word and differs by author.
+- `plugfest/tools/run-all.sh` runs the stages from a copy taken at launch, each sweep and checker under its own 24 GB cap. It stops if a tree is missing or a stage fails, so no register is ever written over part of the data. Tested on the toy instances, both failures included.
+- The toolchains work inside the sandbox with no network (Go 1.22.4 with raft and yaml, TLC, uv with pyyaml, Python, loopback), checked on a toy project.
+- **Fixed before the run:** sweeps run two at a time, for memory, and checkers three at a time.

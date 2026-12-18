@@ -34,7 +34,7 @@ def checks(K):
             parties.append({"id": pid, "instance": inst, "role": role, "family": "Grok" if pid == "I1-model" else pid, "tree": str(t)})
         cl = []
         for i, (a, b, cross) in enumerate([("I1-model", "I2-impl", True), ("I1-impl", "I2-model", False), ("I1-impl", "I1-model", True)]):
-            (d / f"out/traces/I1-impl/t{i}.jsonl").write_text('{"v": "TRACE%d by Grok and \\u0047rok"}\n' % i)
+            (d / f"out/traces/I1-impl/t{i}.jsonl").write_text('{"v": "TRACE%d by Grok and \\u0047rok\\nGrok\\tI1\\nmodel/check", "Grok": [["\\fI2"]]}\n' % i)
             cl.append({"clause": "C1.3", "checkers": [a, b], "cross_family": cross, "example": {"trace": f"t{i}", "impl": "I1-impl",
                        "schedule": "I1-impl-x", "seed": 1, "verdicts": {a: ["PASS", ""], b: ["FAIL", f"Grok says {i}"]}}})
         (d / "out/register.json").write_text(json.dumps({"clusters": cl}))
@@ -79,6 +79,7 @@ MUTANTS = [
     ("identities are left in", "packet A: no identity", lambda K: setattr(K, "redact", lambda c, t: t)),
     ("traces are not redacted", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: (c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text())),
     ("escapes are not decoded before redaction", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: K.redact(c, (c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text()))),
+    ("the JSON text is redacted, not its strings", "packet A: no identity", lambda K: setattr(K, "trace_text", lambda c, d: K.redact(c, json.dumps(json.loads((c["out"] / "traces/I1-impl" / f"{d['cluster']['example']['trace']}.jsonl").read_text()))))),
     ("block marks are predictable", "packets: an author cannot forge a block", lambda K: setattr(K, "blocks", lambda items: [f"never an BEGIN\nBEGIN x {l}\n{t}\nEND x" for l, t in items])),
     ("Judge A is given the rule", "packet A: not told the known answer", lambda K: swap(K, "packet_a", lambda f: lambda c, k: f(c, k) + Path(c["match_rule"]).read_text())),
     ("items stay in party order", "key: shuffled, not in party order", lambda K: setattr(K, "random", type("N", (), {"Random": lambda s: type("M", (), {"shuffle": lambda self, x: None})()}))),

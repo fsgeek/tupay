@@ -2988,3 +2988,7 @@ Both self-tests pass (engine: 12 checks, 10 mutants; packets: 15 checks, 12 muta
 
 ## 2026-12-18: third review of the plugfest tools: an escaped name passed the redaction; fixed (2026-12-18T20:37:11Z)
 The automated review of `cf71301`: a family name written with JSON escapes in a trace would have reached a judge unredacted. Traces are now decoded and written out again before identities are removed, with a mutant for it (13 for the packets). Still before any instance is read or run.
+
+## 2026-12-18: fourth review: redaction now works on decoded strings; where this stops (2026-12-18T20:38:01Z)
+The automated review of `235a7d1`: a name right after an encoded newline still passed. Every decoded string and key is now redacted on its own, with a mutant (14 for the packets).
+**Declared residue:** the redaction is for builders who name themselves in passing. It does not stop one that sets out to be recognised (look-alike letters, hints, a distinctive style). Builders are not told that names are removed, and gain nothing by evading it. Further findings of that kind are logged against this residue, not chased.

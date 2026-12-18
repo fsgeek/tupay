@@ -2968,3 +2968,12 @@ Read from the RFC Editor's errata index today. **Only ids, sections, types, stat
 7. **The example for a cluster** is its smallest trace in bytes, ties broken by name.
 8. **§6's build test** is applied to the registered conditions and reported separately from 1 to 7.
 **Still owed before reading:** the judge packets, the sealed key and its shuffle, with their own mutation pairs.
+
+## 2026-12-18: judge packets, sealed key and score written; the engine's security review answered (2026-12-18T20:34:06Z)
+**`plugfest/tools/packets.py`**, with `packets_selftest.py` (14 checks, 10 mutants, all as expected): declared readings split by rule, identities removed, the sealed shuffle, Judge A's packet (never holds the MATCH rule), Judge B's two packets, and the registered score. It asks and reads judges too; a mark of the wrong shape is refused, never guessed.
+**The automated review of `449ee35` found three defects. All three were real and are fixed, with a check for the first and third:**
+1. **The checker blinding leaked.** The sandbox's `/proc/self/mountinfo` shows the host path of every bind, and the trace's path named the implementation. Operational choice 6, recorded an hour earlier, was therefore not true of the code. The trace is now copied to a neutral path first.
+2. A schedule's name was used before it was validated, and as a regex template. Now validated first and inserted literally.
+3. **JSON that parsers read differently** (repeated keys, NaN, infinities) counted as valid, so two checkers could have diverged because of their JSON libraries. Such a trace is now invalid. This refines operational choice 1, before any run.
+**Choices fixed for the packets, also before any instance is read:** a reading is a table row, else a top-level list item, else a paragraph, under its sub-heading; text before the first item counts as its own reading; instance ids and family, model and harness names become `[x]`, and `model/` and `impl/` become `work/`. **Residue:** a reading's own method (a TLA+ model, a Go type) can still show its author's role, never its family.
+**Engine self-test:** now 12 checks and 10 mutants. **The steward has read no instance's work.** I5 model is still running.

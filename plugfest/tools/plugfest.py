@@ -14,7 +14,7 @@ Config: {"out": dir, "clauses": [...], "encoding": json file, "seeds": [...], "w
 import collections, concurrent.futures as cf, hashlib, json, os, queue, re, shutil, stat, subprocess, sys, threading, time
 from pathlib import Path
 
-SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,150}$")
+SAFE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,150}")
 
 
 def load(path):
@@ -47,10 +47,10 @@ def pool(c):
         for f in files_in(p["tree"], "testbed/schedules"):
             if f.suffix != ".yaml": continue
             name = f"{p['id']}-{f.stem}"
+            if not SAFE.fullmatch(name): skipped.append({"party": p["id"], "file": f.name, "why": "unsafe name"}); continue
             text = f.read_text(errors="replace")
-            new, n = re.subn(r"^schedule:[ \t]*[^\s#]+", f"schedule: {name}", text, flags=re.M)
-            if not SAFE.match(name) or n != 1:
-                skipped.append({"party": p["id"], "file": f.name, "why": f"{n} schedule: fields, or an unsafe name"}); continue
+            new, n = re.subn(r"^schedule:[ \t]*[^\s#]+", lambda _: f"schedule: {name}", text, flags=re.M)
+            if n != 1: skipped.append({"party": p["id"], "file": f.name, "why": f"{n} schedule: fields"}); continue
             (dst / f"{name}.yaml").write_text(new)
             index.append({"schedule": name, "party": p["id"], "expected": expected(text, c["clauses"])})
     dump(c["out"] / "schedules.json", {"schedules": index, "skipped": skipped})
@@ -172,13 +172,27 @@ TYPES = {"int": lambda v: type(v) is int, "number": lambda v: type(v) in (int, f
          "object": lambda v: type(v) is dict}
 
 
+def strict(line):
+    """JSON that every parser reads the same way: UTF-8, no repeated key, no NaN or infinity. Otherwise two checkers
+    could differ because of their JSON libraries, and the register would blame the contract."""
+    def pairs(ps):
+        if len({k for k, _ in ps}) != len(ps): raise ValueError("repeated key")
+        return dict(ps)
+    def number(x):
+        v = float(x)
+        if v in (float("inf"), float("-inf")): raise ValueError("not finite")
+        return v
+    def const(x): raise ValueError(x)
+    return json.loads(line.decode("utf-8"), object_pairs_hook=pairs, parse_constant=const, parse_float=number)
+
+
 def invalid(data, enc):
     """None for a valid trace, else the first reason it is not. enc: {event: {field: type name or list of values}}."""
     lines = [l for l in data.split(b"\n") if l.strip()]
     if not lines: return "empty"
     for i, l in enumerate(lines, 1):
-        try: r = json.loads(l)
-        except (ValueError, RecursionError): return f"line {i}: not JSON"
+        try: r = strict(l)
+        except (ValueError, RecursionError) as e: return f"line {i}: not strict JSON ({str(e)[:60]})"
         if type(r) is not dict: return f"line {i}: not an object"
         want = enc.get(r.get("event")) if type(r.get("event")) is str else None
         if want is None: return f"line {i}: unknown event"
@@ -215,7 +229,9 @@ def check(c, pid):
     work = c["out"] / "work" / f"check-{pid}"; base, build = prepare(c, party, work, None)
     cmd = f"{party['role']}/check"
     def one(ws, r):
-        src = c["out"] / "traces" / r["impl"] / f"{r['trace']}.jsonl"
+        # A copy at a neutral path: the sandbox's /proc/self/mountinfo shows the source of every bind, and the original's
+        # path names the implementation (security review of 449ee35, 2026-12-18).
+        src = ws / "in.jsonl"; shutil.copyfile(c["out"] / "traces" / r["impl"] / f"{r['trace']}.jsonl", src)
         rc, out, s = run(sandbox(c, party, ws / "tree", ws / "home", [("ro-bind", src, "/trace.jsonl")], [cmd, "/trace.jsonl"]), c["check_s"])
         v = parse(out, c["clauses"]) if rc != "timeout" else None
         row = {"checker": pid, "trace": r["trace"], "rc": rc, "s": s, "verdicts": v}

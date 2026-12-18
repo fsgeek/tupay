@@ -12,6 +12,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CL = ["C1.1", "C1.2", "C1.3", "C1.4"]
 GOOD = '{"proc":"c1","seq":1,"event":"Request","client":"c1","key":"k"}'
+GRANT = '{"proc":"n1","seq":1,"event":"Grant","client":"c1","key":"k","token":1,"lifetime":%s,"grantor_term":1}'
 RUN = """#!/usr/bin/env python3
 import json, os, socket, sys, time
 name, seed, out = sys.argv[1:]
@@ -40,7 +41,7 @@ def build(d, port):
             pid = f"{inst}-{role}"; t = d / "trees" / pid; (t / role).mkdir(parents=True); s = t / "testbed/schedules"; s.mkdir(parents=True)
             (s / f"{role}-a.yaml").write_text("schedule: a   # C1.3: PASS\nsteps: []\nend: quiescent\n")
             c14 = "FAIL no grant" if pid == "I3-impl" else "PASS"
-            extra = "grep -q I1 /trace.jsonl && echo leak; case \"$1\" in *I[1-3]*) echo leak;; esac"
+            extra = "grep -q /traces/ /proc/self/mountinfo && echo leak; grep -q I1 /trace.jsonl && echo leak; case \"$1\" in *I[1-3]*) echo leak;; esac"
             (t / role / "check").write_text(CHECK % (extra, c13[pid], c14)); (t / role / "check").chmod(0o755)
             if role == "impl":
                 body = {"I1": NET % ("127.0.0.1", port), "I2": 'EXTRA = ""\nif seed == "2": EXTRA = json.dumps({"proc":"s","seq":1,"event":"WriteAccept","key":"k","token":True,"highest_before":0}) + "\\n"',
@@ -79,6 +80,8 @@ def checks(P, port):
             "sweep: every implementation runs every schedule and seed": len(rows) == 3 * 6 * 2,
             "sandbox: no network": ("I1-impl", 1, "valid") in st and not any(r["impl"] == "I1-impl" and r["status"] != "valid" for r in rows),
             "validity: a boolean token is invalid": {r["status"] for r in rows if r["impl"] == "I2-impl" and r["seed"] == 2} == {"invalid"},
+            "validity: JSON that parsers could read differently is invalid": P.invalid(GOOD.encode(), c["enc"]) is None and all(P.invalid(x.encode(), c["enc"])
+                for x in (GOOD.replace('"seq":1', '"seq":1,"seq":2'), GRANT % "NaN", GRANT % "1e999")) and P.invalid((GRANT % "1.5").encode(), c["enc"]) is None,
             "sweep: a hung run is stopped, not counted as valid": {r["status"] for r in rows if r["impl"] == "I3-impl" and r["seed"] == 2} == {"no trace"},
             "checkers: every checker answers in the grammar, and sees no identity": not reg["checker_failures"] and not reg["checker_says_invalid"],
             "register: exactly the planted clusters": keys == want,
@@ -100,6 +103,9 @@ MUTANTS = [
     ("the network is shared", "sandbox: no network",
      lambda P: swap(P, "sandbox", lambda f: lambda *a: [x for y in f(*a) for x in ((y, "--share-net") if y == "--unshare-all" else (y,))])),
     ("validity accepts a boolean as an integer", "validity: a boolean token is invalid", lambda P: P.TYPES.update(int=lambda v: isinstance(v, int))),
+    ("repeated keys are accepted", "validity: JSON that parsers could read differently is invalid", lambda P: setattr(P, "strict", json.loads)),
+    ("the trace's host path is visible to the checker", "checkers: every checker answers in the grammar, and sees no identity",
+     lambda P: setattr(P, "shutil", type("S", (), {**vars(P.shutil), "copyfile": staticmethod(lambda a, b: (b.unlink(missing_ok=True), b.symlink_to(a)))}))),
     ("a checker is told which implementation it judges", "checkers: every checker answers in the grammar, and sees no identity",
      lambda P: swap(P, "sandbox", lambda f: lambda c, p, t, h, b, a: f(c, p, t, h, [(k, x, "/I1.jsonl" if i == "/trace.jsonl" else i) for k, x, i in b], [x.replace("/trace.jsonl", "/I1.jsonl") for x in a]))),
     ("UNDETERMINED is treated as PASS", "register: exactly the planted clusters",

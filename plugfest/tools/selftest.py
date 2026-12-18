@@ -16,6 +16,8 @@ GRANT = '{"proc":"n1","seq":1,"event":"Grant","client":"c1","key":"k","token":1,
 RUN = """#!/usr/bin/env python3
 import json, os, socket, sys, time
 name, seed, out = sys.argv[1:]
+os.makedirs(os.path.expanduser("~/cache/ro"), exist_ok=True); open(os.path.expanduser("~/cache/ro/f"), "a").close() if os.access(os.path.expanduser("~/cache/ro"), os.W_OK) else None
+os.chmod(os.path.expanduser("~/cache/ro"), 0o500)      # as Go leaves its module cache
 assert os.path.exists(f"testbed/schedules/{name}.yaml"), name
 assert f"schedule: {name}" in open(f"testbed/schedules/{name}.yaml").read()
 %s
@@ -75,6 +77,7 @@ def checks(P, port):
         others = [p["id"] for p in c["parties"]]
         want = {("C1.3", *sorted((o, "I2-impl"))) for o in others if o != "I2-impl"} | {("C1.4", *sorted((o, "I3-impl"))) for o in others if o != "I3-impl"}
         return {
+            "cleanup: no workspace is left behind": not any((c["out"] / "work").iterdir()),
             "pool: six schedules, prefixed, none through a symlink": len(idx) == 6 and not any("evil" in s["schedule"] for s in idx),
             "pool: the ambiguous schedule is skipped and reported": [s["file"] for s in skipped] == ["two.yaml"],
             "sweep: every implementation runs every schedule and seed": len(rows) == 3 * 6 * 2,
@@ -100,6 +103,7 @@ MUTANTS = [
     ("pool follows symlinks", "pool: six schedules, prefixed, none through a symlink",
      lambda P: setattr(P, "plain", lambda p: Path(p).is_file())),
     ("skipped schedules are not reported", "pool: the ambiguous schedule is skipped and reported", lambda P: swap(P, "pool", lambda f: lambda c: (f(c)[0], []))),
+    ("cleanup hides its failures", "cleanup: no workspace is left behind", lambda P: setattr(P, "clear", lambda d: P.shutil.rmtree(d, ignore_errors=True))),
     ("the network is shared", "sandbox: no network",
      lambda P: swap(P, "sandbox", lambda f: lambda *a: [x for y in f(*a) for x in ((y, "--share-net") if y == "--unshare-all" else (y,))])),
     ("validity accepts a boolean as an integer", "validity: a boolean token is invalid", lambda P: P.TYPES.update(int=lambda v: isinstance(v, int))),

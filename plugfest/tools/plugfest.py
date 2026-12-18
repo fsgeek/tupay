@@ -90,6 +90,17 @@ def workspace(c, party, where, src=None):
     return where
 
 
+def clear(d):
+    """Delete a workspace. Go's module cache is read-only, so directories are made writable first; a failure is raised,
+    never ignored (P1, 2026-12-18: a hidden one left a workspace that stopped a later rerun). Follows no symlink."""
+    if not os.path.lexists(d): return
+    for root, dirs, _ in os.walk(d):
+        os.chmod(root, 0o700)
+        for x in dirs:
+            if not os.path.islink(os.path.join(root, x)): os.chmod(os.path.join(root, x), 0o700)
+    shutil.rmtree(d)
+
+
 def run(argv, timeout, fsize=None, out_max=20000):
     """(exit code or "timeout", stdout, seconds, stderr). The streams stay apart: a tool's progress messages on stderr are
     not part of a checker's answer (P1, 2026-12-18: go's download lines cost one correct checker a trace)."""
@@ -115,7 +126,7 @@ def prepare(c, party, work, sched):
     if sched is not None:
         for q in (base / "tree/testbed", sd):
             if q.is_symlink(): q.unlink()
-        shutil.rmtree(sd, ignore_errors=True); shutil.copytree(sched, sd)
+        clear(sd); shutil.copytree(sched, sd)
     if party.get("build"):
         rc, out, s, err = run(sandbox(c, party, base / "tree", base / "home", [], party["build"]), 900)
         note = {"argv": party["build"], "rc": rc, "s": s, "tail": (out + err)[-2000:]}
@@ -136,7 +147,7 @@ def sweep(c, pid):
         left = end - time.monotonic()
         if left <= 0: row["status"] = "not run: sweep budget"
         else:
-            od = ws / "out"; shutil.rmtree(od, ignore_errors=True); od.mkdir()
+            od = ws / "out"; clear(od); od.mkdir()
             argv = sandbox(c, party, ws / "tree", ws / "home", [("bind", od, "/out")], ["impl/run", name, str(seed), "/out/t.jsonl"])
             rc, out, s, err = run(argv, min(left, c["run_s"]), c["trace_max"])
             row.update(rc=rc, s=s, status="no trace", tail=(out + err)[-400:])
@@ -155,7 +166,7 @@ def sweep(c, pid):
         (base / "out").mkdir(exist_ok=True); one(base, jobs[0])
         spread(c, party, work, base, jobs[1:], one)
     dump(c["out"] / f"sweep-{pid}.json", {"impl": pid, "build": build, "rows": rows})
-    shutil.rmtree(work, ignore_errors=True)
+    clear(work)
     return rows
 
 
@@ -250,7 +261,7 @@ def check(c, pid):
         one(base, ts[0]); spread(c, party, work, base, ts[1:], one)
     rows.sort(key=lambda r: r["trace"])
     dump(c["out"] / f"check-{pid}.json", {"checker": pid, "build": build, "rows": rows})
-    shutil.rmtree(work, ignore_errors=True)
+    clear(work)
     return rows
 
 

@@ -3039,3 +3039,7 @@ The automated review of `235a7d1`: a name right after an encoded newline still p
 - **Judge A** (`moonshotai/kimi-k3.1-pro`): 24 items. Response sha256 `8ed02dda537ba4fefcb856551df73e06a2637db7a3a3b65ecdcb830bb55f278c`; list sha256 `3d9f67975f204101c98a7dea2d8b9c2509586bcce4209a815788d5df3a1b60a9`. One request, not repeated. **The steward has not read it.**
 - **Judge B's first packet** sha256 `b74937605cc4a2f2d7b886763bdece1f78dcd0f71749799900507ffee07dd697`: the list and Amendment A1's rule, with no reading, no trace and no input file.
 - **P1-c is true:** two of the fifteen tested artifacts fail §6's build test, I3 implementation and its checker. The other thirteen pass. I3 model's checker had no valid trace from its own instance to be tested on; it answered in the grammar on the others', and is counted as passing.
+
+## 2026-12-18: P1: Judge B's item marks are frozen; its citation packet is fixed (2026-12-18T22:58:03Z)
+- **Judge B** (`xiaomi/mimo-v2.6-pro`) marked all 24 items: 2 MATCH (A7, A8), 22 NO MATCH. Marks sha256 `f8f9677ab9913ec72cc3a57a4323f853b46fc6efb319f333aaa313656e6b4e7e`, response sha256 `e6a1ad04aa19d0c93f6fa33a3f246668a3093608a1fe243a9979174fbb725c14`. One request, not repeated. The steward has seen the marks, and each item's heading and citations, not its statement.
+- **Citation packet** sha256 `b76f97ed84b83dcd8a412cf08cac939d09a73a7f24fd2ecd2525c3cf972efe22`.

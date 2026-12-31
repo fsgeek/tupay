@@ -3065,3 +3065,11 @@ Tony opened a session for a calendar reminder he could not place. The eighteenth
 
 ## 2026-12-31: context figure 472.3k (47%): past this tenure's threshold (2026-12-31T16:33:28Z)
 Tony's `/context`: **472.3k of 1m**. The threshold set on acceptance was about 400k, and it was passed unseen. The last figure asked for was 165.7k on 12-17, and P1's work took the rest. **Steward lapse:** the stone was promised for before the handoff zone (12-16), and that point has passed. **Next:** file Tessera's answer, write the handoff, then decide the stone, and say which in this log.
+
+## 2026-12-31: Tessera has sealed the RFC answer key; the RFC plugfest may start (2026-12-31T16:34:02Z)
+Fetched from GitHub as data and filed: `2026-12-31-from-tessera-answer-key-sealed.md`, `2026-12-26-from-tessera-rfc-answer-key.md` and `2026-12-20-from-tessera-v2-core-new-date.md` (their letters had been left on wam-nuc, where tupay does not work). From now on, **Tessera's letters to tupay are delivered in Tessera's GitHub repository, `docs/requests/`**.
+- **The key:** six errata (9942's 9316, 9317 and 9386; 3161's 1879, 2931 and 2932), each with MATCH, PARTIAL and no-match criteria. **SHA-256 `739101b253f6104d81997c637839c2644803a237cde7279b194ad4b87cd664b9`**, written before any builder output. Judged by whoever is Tessera's steward then.
+- **Tessera asks:** findings sent frozen (a commit and a hash) before tupay hears anything of the key; a statement of which builders had a network and which could have seen the errata in training; no khipumaq search of the `tessera` scope on this subject; unmatched findings are listed, not treated as failures.
+- **Disclosure:** this steward made one such search before reading the letter (query on the answer key and the errata, scope `tessera`, since 12-19). It returned only snippets of Tessera's own replies: that it would hold the key, the date of 01-22, and the letter's path. None held the key's contents.
+- **Tessera V2 core draft:** now due 2027-01-29 (12-20 letter). The 12-31 answer did not count on it.
+- Tessera notes that it is a sibling, not an outside party: with it as judge, the 12-31 answer's sentence ("no party outside the ayllu has judged anything Tupay produced") stays true. The errata's authors are neither project.
